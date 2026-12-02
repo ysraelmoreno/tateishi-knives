@@ -1,0 +1,330 @@
+/* Orçamentos do painel: CSS do protótipo docs/pages/admin/index.html (seção Orçamentos). */
+.qwrap {
+  display: grid;
+  gap: 20px;
+}
+.qdetail {
+  display: none;
+}
+.hasDetail .qside {
+  display: none;
+}
+.hasDetail .qdetail {
+  display: block;
+}
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--sumi-3);
+  border: 1px dashed var(--line-2);
+  list-style: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0 -16px 12px;
+  padding: 0 16px;
+  scrollbar-width: none;
+}
+.tabs a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.tabs a[aria-current="page"] {
+  background: var(--sumi);
+  color: var(--washi);
+  border-color: var(--sumi);
+}
+.tabs i {
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+
+.qlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.qlist li + li {
+  border-top: 1px solid var(--line);
+}
+.qrow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+}
+.qrow:hover,
+.qrow[aria-current="true"] {
+  background: var(--washi-2);
+}
+.qrow[aria-current="true"] {
+  box-shadow: inset 2px 0 var(--hanko);
+}
+.qrow b {
+  font-size: 15px;
+}
+.qrow time {
+  font-size: 12px;
+  color: var(--sumi-3);
+  justify-self: end;
+}
+.what {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--sumi-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.isNovo b::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hanko);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.rowpill {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 2px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  font: 700 10px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-2);
+  white-space: nowrap;
+  background: var(--paper);
+}
+.novo {
+  background: var(--hanko);
+  border-color: var(--hanko);
+  color: #fff;
+}
+.fechado {
+  background: var(--sumi);
+  border-color: var(--sumi);
+  color: var(--washi);
+}
+.perdido {
+  color: var(--sumi-3);
+  border-color: var(--line);
+}
+.respondido {
+}
+
+.qcard {
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.qcard h2 {
+  font-size: 24px;
+  margin: 0;
+}
+.qback {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: 14px;
+  padding: 0 12px;
+  border: 1px solid var(--sumi);
+  font: 700 11px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--sumi);
+}
+.qhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.qhead p {
+  color: var(--sumi-3);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.fields > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.fields > div:nth-child(odd) {
+  padding-right: 12px;
+}
+.fields > div:nth-child(even) {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.fields > div.wide {
+  grid-column: 1 / -1;
+  padding-left: 0;
+  border-left: 0;
+}
+.fields dt {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sumi-3);
+}
+.fields dd {
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.qacts {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.waBtn,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font: 700 12px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--sumi);
+  background: var(--sumi);
+  color: var(--washi);
+  cursor: pointer;
+}
+.waBtn {
+  background: #1f6b43;
+  border-color: #1f6b43;
+}
+.waBtn:hover {
+  background: #17553a;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.flabel {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sumi-3);
+}
+.flabel span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.seg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line-2);
+}
+.seg button {
+  min-height: 40px;
+  border: 0;
+  border-left: 1px solid var(--line-2);
+  background: var(--paper);
+  font: 700 12px var(--sans);
+  cursor: pointer;
+}
+.seg button:first-child {
+  border-left: 0;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--sumi);
+  color: var(--washi);
+}
+.nota {
+  display: grid;
+  gap: 8px;
+}
+.nota textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.nota .btn {
+  justify-self: start;
+}
+.tabs a:focus-visible,
+.qrow:focus-visible,
+.qback:focus-visible,
+.waBtn:focus-visible,
+.btn:focus-visible,
+.seg button:focus-visible,
+.nota textarea:focus-visible {
+  outline: 2px solid var(--hanko);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .tabs {
+    margin: 0 0 12px;
+    padding: 0;
+  }
+  .qwrap {
+    grid-template-columns: minmax(300px, 380px) 1fr;
+    align-items: start;
+  }
+  .qwrap .qside,
+  .hasDetail .qside {
+    display: block;
+  }
+  .qdetail {
+    display: block;
+    position: sticky;
+    top: calc(var(--top, 56px) + 20px);
+  }
+  .qback {
+    display: none;
+  }
+}
