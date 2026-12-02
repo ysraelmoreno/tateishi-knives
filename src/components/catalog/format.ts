@@ -1,4 +1,4 @@
-import { normalize } from "@/lib/catalog/rules";
+import { typeSlug } from "@/lib/catalog/types";
 import type { Knife } from "@/lib/catalog/schema";
 
 export const BRL = new Intl.NumberFormat("pt-BR", {
@@ -8,9 +8,8 @@ export const BRL = new Intl.NumberFormat("pt-BR", {
 });
 export const NUM = new Intl.NumberFormat("pt-BR");
 
-/** Slug da landing do tipo (/catalogo/<slug>, T25). "Sob encomenda" não tem landing. */
-export const typeSlug = (tipo: string): string | null =>
-  tipo === "Sob encomenda" ? null : normalize(tipo).replace(/[^a-z0-9]+/g, "-");
+/** Slug da landing do tipo (/catalogo/<slug>, T25): fonte única em lib/catalog/types.ts. */
+export { typeSlug };
 
 /** Link da landing do tipo, ou o catálogo quando o tipo não tem landing. */
 export const typeHref = (tipo: string) => {

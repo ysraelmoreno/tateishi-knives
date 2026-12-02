@@ -1,6 +1,6 @@
 import { QUOTE_LABELS, type QuoteInput } from "./quotes/schema";
 
-export const INTEREST_ORIGINS = ["home", "catalogo", "faca"] as const;
+export const INTEREST_ORIGINS = ["home", "catalogo", "tipo", "faca"] as const;
 export type InterestOrigin = (typeof INTEREST_ORIGINS)[number];
 
 /** Só dígitos (DDI + DDD + número). */

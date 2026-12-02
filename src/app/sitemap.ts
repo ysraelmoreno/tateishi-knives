@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { all } from "@/lib/db";
+import { typeSlug } from "@/lib/catalog/types";
 import { SITE_URL } from "@/lib/seo/meta";
 
 // Estático; o painel revalida /sitemap.xml ao mudar facas (T14) e páginas (T19).
@@ -27,9 +28,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       env.DB,
       "SELECT page, updated_at FROM page_content WHERE state = 'published'",
     ),
-    all<{ id: string; updated_at: string; fotos: string }>(
+    all<{ id: string; tipo: string; updated_at: string; fotos: string }>(
       env.DB,
-      "SELECT id, updated_at, fotos FROM knives WHERE publicado = 1 ORDER BY ordem, id",
+      "SELECT id, tipo, updated_at, fotos FROM knives WHERE publicado = 1 ORDER BY ordem, id",
     ),
   ]);
   const pageDate = new Map(pages.map((p) => [p.page, p.updated_at]));
@@ -37,10 +38,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const newest = knives.reduce((m, k) => (k.updated_at > m ? k.updated_at : m), "");
   const fallback = newest ? new Date(newest) : new Date();
 
+  // Landings de tipo (T25): só tipos com alguma peça publicada (catálogo ou portfólio); data = a mais recente.
+  const typeDate = new Map<string, string>();
+  for (const k of knives) {
+    const slug = typeSlug(k.tipo);
+    if (slug && k.updated_at > (typeDate.get(slug) ?? "")) typeDate.set(slug, k.updated_at);
+  }
+
   return [
     ...STATIC_PAGES.map(({ path, page }) => ({
       url: SITE_URL + path,
       lastModified: page && pageDate.has(page) ? new Date(pageDate.get(page)!) : fallback,
+    })),
+    ...[...typeDate].map(([slug, date]) => ({
+      url: `${SITE_URL}/catalogo/${slug}`,
+      lastModified: new Date(date),
     })),
     ...knives.map((k) => {
       let fotos: unknown = [];

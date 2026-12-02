@@ -92,7 +92,7 @@ p{margin:0}
 .social a:hover{border-color:var(--sumi);background:var(--sumi);color:var(--washi)}
 .social svg{width:18px;height:18px}
 .f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--sumi-3)}
-@media(min-width:800px){.f-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+@media(min-width:800px){.f-grid{grid-template-columns:2fr repeat(4,1fr)}}
 
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:var(--sumi);color:var(--washi);display:grid;place-items:center;box-shadow:var(--shadow-float);transition:transform .3s var(--ease),background .3s}
 .float-wa:hover{transform:scale(1.06);background:var(--hanko)}

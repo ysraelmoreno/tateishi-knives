@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+import { typeRedirects } from "./src/lib/catalog/types";
 
 const nextConfig: NextConfig = {
   // Há um pnpm-lock.yaml acima da raiz: fixa a raiz do projeto.
@@ -10,6 +11,8 @@ const nextConfig: NextConfig = {
     loaderFile: "./src/lib/images.ts",
     deviceSizes: [480, 960, 1600],
   },
+  // T25: /catalogo?tipo=<Tipo> → 308 para a landing /catalogo/<slug>.
+  redirects: async () => typeRedirects(),
 };
 
 export default nextConfig;

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TextLines } from "@/components/pages/PageRenderer";
+import { TYPE_SLUGS } from "@/lib/catalog/types";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/seo/meta";
 import { WhatsAppIcon } from "./FloatWhatsApp";
 
@@ -94,6 +95,17 @@ export function Footer({
               <li>
                 <Link href="/#guia">Qual faca escolher</Link>
               </li>
+            </ul>
+          </div>
+          <div>
+            <h4>Tipos de faca</h4>
+            {/* ponytail: as 9 landings sempre (o layout é estático e não sabe quais têm peça); landing sem peça é noindex. */}
+            <ul>
+              {Object.entries(TYPE_SLUGS).map(([slug, tipo]) => (
+                <li key={slug}>
+                  <Link href={`/catalogo/${slug}`}>{tipo}</Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>
