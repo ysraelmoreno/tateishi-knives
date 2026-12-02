@@ -27,9 +27,15 @@ export async function createQuote(
     return {
       ok: false,
       erro: "turnstile",
-      mensagem: "Não conseguimos confirmar o envio. Marque a verificação de novo e tente outra vez.",
+      mensagem:
+        "Não conseguimos confirmar o envio. Marque a verificação de novo e tente outra vez.",
     };
-  const limite = await hit(db, await ipKey("quote:", ctx.ip, ctx.salt), QUOTE_LIMIT, QUOTE_WINDOW_SEC);
+  const limite = await hit(
+    db,
+    await ipKey("quote:", ctx.ip, ctx.salt),
+    QUOTE_LIMIT,
+    QUOTE_WINDOW_SEC,
+  );
   if (!limite.ok)
     return {
       ok: false,

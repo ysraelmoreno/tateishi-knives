@@ -2,7 +2,15 @@
 
 import Script from "next/script";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useTransition,
+  type FormEvent,
+} from "react";
 import { WhatsAppIcon } from "@/components/site/FloatWhatsApp";
 import { quoteFromForm } from "@/lib/quotes/form";
 import { REFERENCIAS_TEXTO } from "@/lib/quotes/repo";
@@ -99,7 +107,7 @@ export function QuoteForm() {
     });
   }, [step, tsReady]);
 
-  const applyFaca = useRef((f: string) => {
+  const applyFaca = useCallback((f: string) => {
     setFaca(f);
     const el = form.current;
     if (!el) return;
@@ -113,7 +121,7 @@ export function QuoteForm() {
       msg.value = `Gostaria de uma faca parecida com a ${f}.`;
       setCount(msg.value.length);
     }
-  }).current;
+  }, []);
 
   /** Erros do zod só dos campos do passo; vazio = pode seguir. */
   function check(upTo: number): Record<string, string> {
@@ -188,7 +196,8 @@ export function QuoteForm() {
         {errs[k]}
       </p>
     ) : null;
-  const inv = (k: string) => (errs[k] ? { "aria-invalid": true as const, "aria-describedby": `e-${k}` } : {});
+  const inv = (k: string) =>
+    errs[k] ? { "aria-invalid": true as const, "aria-describedby": `e-${k}` } : {};
 
   return (
     <>
@@ -364,7 +373,9 @@ export function QuoteForm() {
 
         <fieldset className="step" hidden={step !== 1}>
           <legend>Orçamento e prazo</legend>
-          <p className="step-sub">Ajuda a propor algo que caiba no seu plano. Nada aqui é definitivo.</p>
+          <p className="step-sub">
+            Ajuda a propor algo que caiba no seu plano. Nada aqui é definitivo.
+          </p>
 
           <fieldset className="field" {...(errs.faixa ? { "aria-describedby": "e-faixa" } : {})}>
             <legend>Faixa de investimento</legend>
@@ -493,7 +504,13 @@ export function QuoteForm() {
               <label className="lbl" htmlFor="uf">
                 UF
               </label>
-              <select id="uf" name="uf" autoComplete="address-level1" defaultValue="" {...inv("uf")}>
+              <select
+                id="uf"
+                name="uf"
+                autoComplete="address-level1"
+                defaultValue=""
+                {...inv("uf")}
+              >
                 <option value="">—</option>
                 {UFS.map((u) => (
                   <option key={u}>{u}</option>
@@ -508,7 +525,12 @@ export function QuoteForm() {
             <div className="chips">
               {QUOTE_CONTATOS.map((c) => (
                 <label className="choice" key={c}>
-                  <input type="radio" name="contato_pref" value={c} defaultChecked={c === "WhatsApp"} />
+                  <input
+                    type="radio"
+                    name="contato_pref"
+                    value={c}
+                    defaultChecked={c === "WhatsApp"}
+                  />
                   <span className="chip">{c}</span>
                 </label>
               ))}
@@ -519,8 +541,8 @@ export function QuoteForm() {
             <label className="check">
               <input type="checkbox" name="lgpd" {...inv("lgpd")} />
               <span>
-                Autorizo o uso destes dados apenas para responder a este pedido, conforme a LGPD (Lei
-                13.709/2018). Posso pedir a exclusão a qualquer momento.
+                Autorizo o uso destes dados apenas para responder a este pedido, conforme a LGPD
+                (Lei 13.709/2018). Posso pedir a exclusão a qualquer momento.
               </span>
             </label>
             {err("lgpd")}
@@ -550,7 +572,12 @@ export function QuoteForm() {
               </span>
             </button>
           ) : (
-            <button type="submit" className="btn red" disabled={pending} aria-busy={pending || undefined}>
+            <button
+              type="submit"
+              className="btn red"
+              disabled={pending}
+              aria-busy={pending || undefined}
+            >
               {pending ? "Enviando…" : "Enviar pedido"}
             </button>
           )}

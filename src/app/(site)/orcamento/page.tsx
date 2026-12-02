@@ -11,7 +11,11 @@ export const metadata = pageMetadata({
 });
 
 const HOW = [
-  ["一", "Você conta a ideia", "Tipo, uso, aço, cabo. O que souber — o resto a gente decide junto."],
+  [
+    "一",
+    "Você conta a ideia",
+    "Tipo, uso, aço, cabo. O que souber — o resto a gente decide junto.",
+  ],
   ["二", "Resposta em até 48h", "Rafael envia proposta com valor, esboço e prazo."],
   ["三", "Sinal e produção", "Com o sinal, a faca entra na forja. Você acompanha por fotos."],
   ["四", "Entrega", "Afiada, embalada e enviada para todo o Brasil."],
