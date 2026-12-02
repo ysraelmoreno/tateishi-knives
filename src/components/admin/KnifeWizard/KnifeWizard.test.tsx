@@ -5,7 +5,7 @@ import type { Knife } from "@/lib/catalog/schema";
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 const saveKnife = vi.fn();
-vi.mock("@/app/admin/(painel)/catalogo/actions", () => ({ saveKnife: (...a: unknown[]) => saveKnife(...a) }));
+vi.mock("@/app/admin/(painel)/catalogo/nova/actions", () => ({ saveKnife: (...a: unknown[]) => saveKnife(...a) }));
 const resizeInBrowser = vi.fn();
 vi.mock("@/lib/images", () => ({
   resizeInBrowser: (...a: unknown[]) => resizeInBrowser(...a),

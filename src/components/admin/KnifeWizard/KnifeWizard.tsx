@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
-import { saveKnife } from "@/app/admin/(painel)/catalogo/actions";
+import { saveKnife } from "@/app/admin/(painel)/catalogo/nova/actions";
 import { useToast } from "@/components/admin/Toast";
 import { BRL, photoAlt, photoUrl } from "@/components/catalog/format";
 import { KNIFE_TYPES, type Knife, type KnifeStatus } from "@/lib/catalog/schema";
