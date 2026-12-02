@@ -1,0 +1,51 @@
+/* Base comum das páginas do builder (home, catálogo, portfólio, cuteleiro). Tudo sob [data-page] (wrapper do
+   PageRenderer): nada vaza para /faca, /orcamento, /privacidade… depois de navegar pelo cliente. */
+[data-page]>section{padding-block:clamp(72px,11vw,140px)}
+[data-page]>section.pt0{padding-top:0}
+/* seção reordenada para o topo: não fica sob o header fixo */
+[data-page]>[data-section]:not(.hero):first-child{padding-top:calc(var(--header-h) + clamp(40px,6vw,72px))!important}
+[data-page] .ruled{border-top:1px solid var(--line)}
+[data-page] .empty{color:var(--sumi-3);grid-column:1/-1}
+
+/* cabeçalho de seção */
+.sec-head{display:grid;gap:20px;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head h2{font-size:clamp(30px,4.6vw,52px)}
+.sec-head p{color:var(--sumi-2);max-width:52ch}
+.sec-num{font:400 13px/1 var(--serif);color:var(--hanko);letter-spacing:.1em}
+@media(min-width:960px){.sec-head{grid-template-columns:120px 1fr 1fr;align-items:end}.sec-head p{justify-self:end}}
+.more-row{margin-top:clamp(40px,6vw,64px);display:flex;justify-content:center}
+
+/* kanji 立石 recortado do logo-claro.png (fundo decorativo) */
+.brush{--s:.025;display:block;flex:none;background:url(/logo-claro.png) no-repeat calc(-922px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(880px*var(--s));height:calc(1536px*var(--s));mix-blend-mode:multiply}
+.vert{writing-mode:vertical-rl;font:500 12px/1 var(--serif);letter-spacing:.5em;color:var(--sumi-3)}
+
+/* processo (home e cuteleiro) */
+.process{background:var(--sumi);color:var(--washi)}
+.process .sec-head p{color:#b9b3a8}
+.process .eyebrow{color:#8f897f}
+.process .sec-num{color:#e0786f}
+.steps{display:grid;list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:28px 0;border-top:1px solid rgba(244,241,234,.16)}
+.step .k{font:400 40px/1 var(--serif);color:var(--washi)}
+.step h3{font-size:22px;display:flex;gap:12px;align-items:baseline}
+.step h3 small{font:500 11px var(--sans);letter-spacing:.16em;color:#8f897f}
+.step p{color:#b9b3a8;font-size:15px;margin-top:8px;max-width:38ch}
+.step:hover .k{color:#e0786f}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:0}.step{grid-template-columns:1fr;padding:36px 28px 0 0;border-top:0;border-left:1px solid rgba(244,241,234,.16);padding-left:24px}.step .k{font-size:56px;margin-bottom:36px}}
+.proc-img{margin:0 0 clamp(40px,6vw,72px);aspect-ratio:16/7;overflow:hidden}
+.proc-img img{width:100%;height:100%;object-fit:cover;object-position:center 68%}
+@media(max-width:640px){.proc-img{aspect-ratio:4/3}}
+
+/* chamada sob encomenda (home e cuteleiro) */
+.cta{position:relative;overflow:hidden;border:1px solid var(--sumi);padding:clamp(40px,7vw,88px) clamp(24px,6vw,80px);display:grid;gap:32px}
+.cta h2{font-size:clamp(32px,5vw,60px);max-width:16ch;margin:20px 0}
+.cta p{color:var(--sumi-2);max-width:48ch}
+.cta .k{position:absolute;right:4%;bottom:-18%;opacity:.08;pointer-events:none}
+.cta ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px}
+.cta li::before{content:"—";color:var(--hanko);margin-right:10px}
+.cta-side{display:grid;gap:28px;position:relative}
+.cta-side svg{width:16px;height:16px}
+@media(min-width:900px){.cta{grid-template-columns:1.3fr 1fr;align-items:end}}
+
+/* carimbo 立石 sobre foto (home "sobre" e cuteleiro) */
+.stamp{position:absolute;right:-12px;bottom:28px;width:84px;height:84px;border:2px solid var(--hanko);color:var(--hanko);border-radius:4px;display:grid;place-items:center;font:700 26px/1.05 var(--serif);text-align:center;transform:rotate(-6deg);background:rgba(244,241,234,.85)}

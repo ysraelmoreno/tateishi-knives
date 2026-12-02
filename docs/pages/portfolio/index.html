@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio — R. Tateishi — Cutelaria Artesanal</title>
+<meta name="description" content="Peças já forjadas por Rafael Tateishi: facas vendidas e encomendas especiais, cada uma com sua história.">
+<link rel="stylesheet" href="collie-lib://fonts/css?family=Manrope">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&display=swap">
+<style>
+:root{
+  --washi:#f4f1ea; --washi-2:#ebe6db; --sumi:#1a1a1a; --sumi-2:#4a4743; --sumi-3:#8a857c;
+  --line:rgba(26,26,26,.14); --hanko:#b3261e;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
+  --sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--washi);color:var(--sumi);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(26,26,26,.035) 1px,transparent 1px);background-size:3px 3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sumi);color:var(--washi);padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--hanko);outline-offset:3px}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sumi-3);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--sumi);background:var(--sumi);color:var(--washi);transition:background .3s var(--ease),color .3s var(--ease)}
+.btn:hover{background:transparent;color:var(--sumi)}
+.btn.ghost{background:transparent;color:var(--sumi)}
+.btn.ghost:hover{background:var(--sumi);color:var(--washi)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px/1 var(--serif);letter-spacing:.04em}
+/* ponytail: recortes do PNG via background-position; coordenadas medidas no logo-claro.png (2381×3367). Trocar por SVG se a marca entregar vetor. */
+.mark,.brush{--s:.025;display:block;flex:none;background:url(../assets/logo-claro.png) no-repeat calc(-922px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(880px*var(--s));height:calc(1536px*var(--s));mix-blend-mode:multiply}
+.logo .name{display:flex;flex-direction:column;gap:5px}
+.logo .name small{font:600 9px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sumi-3)}
+.lockup{display:block;background:url(../assets/logo-claro.png) no-repeat calc(-300px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(2081px*var(--s));height:calc(2251px*var(--s));mix-blend-mode:multiply}
+.menu{display:none;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:var(--sumi-2);position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--hanko);transition:width .3s var(--ease)}
+.menu a:hover::after{width:100%}
+.nav-cta{display:none}
+.burger{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:22px;height:1px;background:var(--sumi);box-shadow:0 -6px 0 var(--sumi),0 6px 0 var(--sumi);transition:.3s}
+.burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+.drawer{position:fixed;inset:68px 0 0;background:var(--washi);padding:32px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer li{border-bottom:1px solid var(--line)}
+
+.drawer a{display:flex;justify-content:space-between;padding:18px 0;text-decoration:none;font:500 22px/1 var(--serif)}
+.drawer a small{font:12px var(--sans);color:var(--sumi-3)}
+@media(min-width:960px){.menu,.nav-cta{display:flex}.burger,.drawer{display:none}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:56px 32px;font-size:14px}
+.f-grid{display:grid;gap:40px}
+.f-grid h4{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sumi-3);margin:0 0 16px}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f-grid a{text-decoration:none;color:var(--sumi-2)}
+.f-grid a:hover{color:var(--hanko)}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.social a:hover{border-color:var(--sumi);background:var(--sumi);color:var(--washi)}
+.social svg{width:18px;height:18px}
+.f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--sumi-3)}
+@media(min-width:800px){.f-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.menu a[aria-current=page]{color:var(--sumi)}
+.menu a[aria-current=page]::after{width:100%}
+.drawer a[aria-current=page]{color:var(--hanko)}
+
+/* intro */
+.intro{padding:calc(68px + clamp(48px,9vw,120px)) 0 clamp(40px,6vw,64px);display:grid;gap:24px}
+.intro h1{font-size:clamp(40px,7vw,84px);letter-spacing:-.01em;max-width:14ch}
+.intro h1 em{font-style:normal;color:var(--hanko)}
+.intro p{color:var(--sumi-2);font-size:17px;max-width:52ch}
+@media(min-width:960px){.intro{grid-template-columns:1.3fr 1fr;align-items:end;gap:72px}.intro .eyebrow{grid-column:1/-1}}
+
+/* filtros */
+.filters{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;color:var(--sumi-3)}
+.filters label{display:flex;align-items:center;gap:8px;letter-spacing:.06em}
+.filters select{font:500 14px var(--sans);color:var(--sumi);background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 4px;min-height:44px;cursor:pointer}
+.filters select:hover{border-color:var(--sumi)}
+.filters output{margin-left:auto;font:400 14px var(--serif);color:var(--sumi-2)}
+
+/* grid editorial: masonry em colunas */
+.works{columns:1;column-gap:clamp(20px,3vw,40px);padding-block:clamp(40px,6vw,72px) clamp(72px,10vw,120px)}
+@media(min-width:640px){.works{columns:2}}
+@media(min-width:1100px){.works{columns:3}}
+.work{break-inside:avoid;margin:0 0 clamp(36px,5vw,64px)}
+.work button{all:unset;display:block;width:100%;cursor:pointer}
+.work button:focus-visible{outline:2px solid var(--hanko);outline-offset:6px}
+.work .media{overflow:hidden;background:var(--washi-2);aspect-ratio:4/5}
+.work:nth-child(3n+2) .media{aspect-ratio:1/1}
+.work:nth-child(4n+3) .media{aspect-ratio:3/4}
+.work:nth-child(5n) .media{aspect-ratio:4/3}
+.work img{width:100%;height:100%;object-fit:cover;filter:grayscale(.12) contrast(1.02);transition:transform 1.2s var(--ease),filter .6s}
+.work button:hover img,.work button:focus-visible img{transform:scale(1.035);filter:none}
+.work .cap{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding-top:16px;align-items:baseline}
+.work h2{font-size:clamp(20px,2.2vw,24px)}
+.work .yr{font:400 14px var(--serif);color:var(--hanko)}
+.work .meta{grid-column:1/-1;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sumi-3)}
+.empty{padding:72px 0;text-align:center;color:var(--sumi-3);font-family:var(--serif);font-size:20px}
+
+/* detalhe */
+dialog.detail{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--washi);color:var(--sumi)}
+dialog.detail::backdrop{background:rgba(26,26,26,.55)}
+.d-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;padding:0 var(--pad);background:rgba(244,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.d-bar .pos{font:400 13px var(--serif);color:var(--sumi-3);margin-right:auto}
+.d-bar button{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--sumi);font:400 18px/1 var(--sans);cursor:pointer;transition:.3s var(--ease)}
+.d-bar button:hover{border-color:var(--sumi);background:var(--sumi);color:var(--washi)}
+.d-body{display:grid;gap:clamp(28px,5vw,64px);padding:clamp(24px,4vw,56px) var(--pad) 72px;max-width:var(--max);margin:0 auto}
+.d-photos{display:grid;gap:12px;margin:0}
+.d-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--washi-2)}
+.d-photos img:first-child{aspect-ratio:4/5}
+.d-txt{display:flex;flex-direction:column;gap:24px}
+.d-txt h2{font-size:clamp(32px,4.4vw,52px)}
+#d-title:focus{outline:none}
+.d-txt .sub{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sumi-3)}
+.d-txt .hist{font:400 clamp(17px,1.6vw,19px)/1.75 var(--serif);color:var(--sumi-2)}
+.d-txt .hist p+p{margin-top:1em}
+.ficha{display:grid;grid-template-columns:repeat(2,1fr);margin:0;border-top:1px solid var(--line)}
+.ficha div{padding:12px 0;border-bottom:1px solid var(--line)}
+.ficha div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.ficha dt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sumi-3)}
+.ficha dd{margin:2px 0 0;font-size:15px;font-weight:600}
+@media(min-width:960px){.d-body{grid-template-columns:1.2fr 1fr;align-items:start}.d-txt{position:sticky;top:92px}}
+
+/* faixa final */
+.next{background:var(--sumi);color:var(--washi);padding-block:clamp(64px,10vw,120px)}
+.next .wrap{display:grid;gap:28px}
+.next h2{font-size:clamp(32px,5vw,60px);max-width:16ch}
+.next p{color:#b9b3a8;max-width:46ch}
+.next .btn{background:var(--washi);color:var(--sumi);border-color:var(--washi);justify-self:start}
+.next .btn:hover{background:transparent;color:var(--washi)}
+@media(min-width:900px){.next .wrap{grid-template-columns:1.4fr 1fr;align-items:end}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
+</svg>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Principal">
+    <a href="../opcao-2-washi/index.html" class="logo" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="mark" style="--s:.026" aria-hidden="true"></span><span class="name">R. Tateishi<small>Cutelaria Artesanal</small></span></a>
+    <ul class="menu">
+      <li><a href="../opcao-2-washi/index.html">Início</a></li>
+      <li><a href="../catalogo/index.html">Catálogo</a></li>
+      <li><a href="../portfolio/index.html" aria-current="page">Portfólio</a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro</a></li>
+      <li><a href="../orcamento/index.html">Orçamento</a></li>
+    </ul>
+    <a class="btn nav-cta" href="../orcamento/index.html">Encomendar</a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </nav>
+  <div class="drawer" id="drawer">
+    <ul>
+      <li><a href="../opcao-2-washi/index.html">Início <small>01</small></a></li>
+      <li><a href="../catalogo/index.html">Catálogo <small>02</small></a></li>
+      <li><a href="../portfolio/index.html" aria-current="page">Portfólio <small>03</small></a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro <small>04</small></a></li>
+      <li><a href="../orcamento/index.html">Orçamento <small>05</small></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Portfólio · 作品</p>
+      <h1>Peças que já têm <em>dono</em>.</h1>
+      <p>Facas vendidas e encomendas especiais que saíram da oficina. Cada uma nasceu de uma conversa: para quem era, o que precisava cortar, que madeira pedia o cabo. Aqui ficam registradas como numa galeria.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar peças">
+      <label>Tipo <select id="f-tipo"><option value="">Todos</option></select></label>
+      <label>Ano <select id="f-ano"><option value="">Todos</option></select></label>
+      <output id="count" aria-live="polite"></output>
+    </div>
+
+    <div class="works" id="works"></div>
+  </div>
+
+  <section class="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:#8f897f">Encomenda</p>
+        <h2 id="next-h" style="margin-top:20px">Sua peça pode ser a próxima.</h2>
+      </div>
+      <div style="display:grid;gap:24px">
+        <p>Conte o que você cozinha, como segura a faca e que madeira te agrada. O Rafael responde com um desenho e um orçamento.</p>
+        <a class="btn" href="../orcamento/index.html">Pedir orçamento <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="detail" id="detail" aria-labelledby="d-title">
+  <div class="d-bar">
+    <span class="pos" id="d-pos"></span>
+    <button type="button" id="d-prev" aria-label="Peça anterior">←</button>
+    <button type="button" id="d-next" aria-label="Próxima peça">→</button>
+    <button type="button" id="d-close" aria-label="Fechar detalhe">✕</button>
+  </div>
+  <div class="d-body">
+    <div class="d-photos" id="d-photos"></div>
+    <div class="d-txt">
+      <p class="sub" id="d-sub"></p>
+      <h2 id="d-title" tabindex="-1"></h2>
+      <div class="hist" id="d-hist"></div>
+      <dl class="ficha" id="d-ficha"></dl>
+      <a class="btn" id="d-cta" href="../orcamento/index.html" style="align-self:flex-start">Quero uma parecida <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="../opcao-2-washi/index.html" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="lockup" style="--s:.11" role="img" aria-label="Logo R. Tateishi — Cutelaria Artesanal"></span></a>
+        <p style="color:var(--sumi-3);margin-top:16px;max-width:34ch">Facas forjadas à mão no Brasil. Inspiração japonesa, alma de fogo de chão.</p>
+        <div class="social">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Facas</h4><ul><li><a href="../catalogo/index.html">Catálogo</a></li><li><a href="../portfolio/index.html">Portfólio</a></li><li><a href="../orcamento/index.html">Sob encomenda</a></li></ul></div>
+      <div><h4>Oficina</h4><ul><li><a href="../cuteleiro/index.html">O cuteleiro</a></li><li><a href="../opcao-2-washi/index.html">Início</a></li></ul></div>
+      <div><h4>Contato</h4><ul>
+        <li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener">@rtateishi.cutelaria</a></li>
+        <li><a href="mailto:contato@exemplo.com.br">contato@exemplo.com.br</a></li>
+        <li><span style="color:var(--sumi-3)">Atendimento seg–sex</span></li>
+      </ul></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr">2026</span> R. Tateishi — Cutelaria Artesanal. Feito à mão.</span><span lang="ja">立石</span></div>
+  </div>
+</footer>
+
+<script src="../assets/catalogo.js"></script>
+<script>
+// ponytail: mock no formato do CONTRATO.md, usado só se assets/catalogo.js não carregar. Apagar quando o catálogo estiver estável.
+const RT_MOCK = [
+  {id:'gyuto-kiri-210',nome:'Gyuto Kiri 210mm',tipo:'Gyuto',aco:'Aogami #2',comprimento:210,hrc:61,cabo:'Ébano e búfalo',preco:2400,status:'vendida',publicado:true,destaque:false,portfolio:false,descricao:'Gyuto de uso diário.',historia:'Feita para uma chef de São Paulo que queria uma gyuto leve para o serviço da noite.\n\nO desafio foi o equilíbrio: o ponto de apoio tinha que ficar bem na virola. O cabo é de ébano com virola de chifre de búfalo.',ano:2025,fotos:['../assets/fotos/gyuto.jpg','../assets/fotos/tabua.jpg'],detalhes:{peso:180,espessura:2.5,chanfro:'50/50',saya:false}},
+  {id:'santoku-mori-170',nome:'Santoku Mori 170mm',tipo:'Santoku',aco:'VG-10 damasco',comprimento:170,hrc:60,cabo:'Imbuia',preco:1290,status:'vendida',publicado:true,destaque:false,portfolio:false,descricao:'',historia:'Presente de aniversário de casamento. O casal cozinha junto todo domingo, e a madeira do cabo veio de uma mesa antiga da família.',ano:2024,fotos:['../assets/fotos/santoku.jpg','../assets/fotos/ervas.jpg'],detalhes:{peso:160,espessura:2,chanfro:'50/50',saya:true}},
+  {id:'yanagiba-ryu-270',nome:'Yanagiba Ryu 270mm',tipo:'Yanagiba',aco:'Aço 1095',comprimento:270,hrc:62,cabo:'Jacarandá',preco:null,status:'encomenda',publicado:true,destaque:false,portfolio:true,descricao:'',historia:'Encomenda de um sushiman de Curitiba. Fio de um lado só, polido à mão por três dias.',ano:2025,fotos:['../assets/fotos/yanagiba.jpg'],detalhes:{peso:190,espessura:3,chanfro:'Monochanfro',saya:true}},
+  {id:'pampa-8',nome:'Pampa 8"',tipo:'Churrasco',aco:'Aço 5160',comprimento:200,hrc:58,cabo:'Pau-ferro',preco:890,status:'vendida',publicado:true,destaque:false,portfolio:false,descricao:'',historia:'Para um assador gaúcho que cansou de faca que não aguenta costela. Lâmina mais grossa, cabo que não escorrega com gordura.',ano:2023,fotos:['../assets/fotos/churrasco.jpg','../assets/fotos/corte-churrasco.jpg','../assets/fotos/brisket.jpg'],detalhes:{peso:240,espessura:4,chanfro:'50/50',saya:false}},
+  {id:'campo-damasco-130',nome:'Campo Damasco 130mm',tipo:'Campo',aco:'Damasco 1095/15N20',comprimento:130,hrc:59,cabo:'Cervo',preco:1350,status:'vendida',publicado:true,destaque:false,portfolio:false,descricao:'',historia:'',ano:2024,fotos:['../assets/fotos/campo-damasco.jpg'],detalhes:{peso:150,espessura:3.5,chanfro:'Escandinavo',saya:false}},
+  {id:'petty-ko-135',nome:'Petty Ko 135mm',tipo:'Petty',aco:'AEB-L inox',comprimento:135,hrc:61,cabo:'Ébano',preco:640,status:'disponivel',publicado:true,destaque:false,portfolio:false,descricao:'',historia:'',ano:2025,fotos:['../assets/fotos/petty.jpg'],detalhes:{peso:80,espessura:1.8,chanfro:'50/50',saya:false}},
+];
+const RT_CATALOGO = JSON.parse(localStorage.getItem('rt-catalogo') || 'null') || window.RT_CATALOGO_PADRAO || RT_MOCK;
+const pecas = RT_CATALOGO.filter(f => f.publicado && (f.status === 'vendida' || f.portfolio))
+  .sort((a, b) => (b.ano || 0) - (a.ano || 0));
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statusTxt = f => f.status === 'vendida' ? 'Vendida' : 'Encomenda especial';
+
+// Filtros
+const uniq = k => [...new Set(pecas.map(f => f[k]).filter(Boolean))];
+uniq('tipo').sort().forEach(v => $('f-tipo').add(new Option(v, v)));
+uniq('ano').sort((a, b) => b - a).forEach(v => $('f-ano').add(new Option(v, v)));
+let visiveis = pecas;
+
+function render() {
+  const t = $('f-tipo').value, a = $('f-ano').value;
+  visiveis = pecas.filter(f => (!t || f.tipo === t) && (!a || String(f.ano) === a));
+  $('count').textContent = `${visiveis.length} ${visiveis.length === 1 ? 'peça' : 'peças'}`;
+  $('works').innerHTML = visiveis.length ? visiveis.map(f => `
+    <article class="work">
+      <button type="button" data-id="${esc(f.id)}" aria-haspopup="dialog">
+        <div class="media"><img src="${esc(f.fotos?.[0])}" alt="${esc(f.nome)}, faca em ${esc(f.aco)}" loading="lazy"></div>
+        <div class="cap">
+          <h2>${esc(f.nome)}</h2><span class="yr">${esc(f.ano)}</span>
+          <span class="meta">${esc(f.tipo)} · ${esc(f.aco)}</span>
+        </div>
+      </button>
+    </article>`).join('') : '<p class="empty">Nenhuma peça com esses filtros.</p>';
+}
+$('f-tipo').onchange = $('f-ano').onchange = render;
+render();
+$('works').addEventListener('click', e => {
+  const b = e.target.closest('[data-id]');
+  if (b) location.hash = b.dataset.id;
+});
+
+// Detalhe: <dialog> modal = foco preso no diálogo e Esc nativos
+const dlg = $('detail');
+let atual = null, voltarPara = null;
+const lista = () => visiveis.some(f => f.id === atual?.id) ? visiveis : pecas;
+
+function abrir(id) {
+  const f = pecas.find(x => x.id === id);
+  if (!f) return fechar();
+  atual = f;
+  const l = lista(), i = l.indexOf(f);
+  $('d-pos').textContent = `${i + 1} / ${l.length}`;
+  $('d-sub').textContent = `${f.tipo} · ${f.ano} · ${statusTxt(f)}`;
+  $('d-title').textContent = f.nome;
+  $('d-photos').innerHTML = (f.fotos || []).map((src, n) =>
+    `<img src="${esc(src)}" alt="${esc(f.nome)}, foto ${n + 1} de ${f.fotos.length}" loading="lazy">`).join('');
+  const hist = f.historia || f.descricao || 'Peça feita à mão na oficina, do aço bruto ao fio.';
+  $('d-hist').innerHTML = hist.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('');
+  const d = f.detalhes || {};
+  const ficha = [
+    ['Aço', f.aco], ['Dureza', f.hrc && `${f.hrc} HRC`], ['Lâmina', f.comprimento && `${f.comprimento} mm`],
+    ['Cabo', f.cabo], ['Peso', d.peso && `${d.peso} g`], ['Chanfro', d.chanfro],
+  ].filter(([, v]) => v);
+  $('d-ficha').innerHTML = ficha.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('d-cta').href = `../orcamento/index.html?faca=${encodeURIComponent(f.nome)}`;
+  $('d-prev').hidden = $('d-next').hidden = l.length < 2;
+  if (!dlg.open) {
+    voltarPara = document.activeElement;
+    dlg.showModal();
+    document.body.style.overflow = 'hidden';
+  }
+  dlg.scrollTop = 0;
+  $('d-title').focus();
+}
+function fechar() {
+  if (dlg.open) dlg.close();
+}
+dlg.addEventListener('close', () => {
+  document.body.style.overflow = '';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  const card = atual && document.querySelector(`[data-id="${CSS.escape(atual.id)}"]`);
+  (card || voltarPara)?.focus();
+  atual = null;
+});
+const passo = n => {
+  const l = lista(), i = l.indexOf(atual);
+  const prox = l[(i + n + l.length) % l.length];
+  history.replaceState(null, '', '#' + prox.id);
+  abrir(prox.id);
+};
+$('d-prev').onclick = () => passo(-1);
+$('d-next').onclick = () => passo(1);
+$('d-close').onclick = fechar;
+dlg.addEventListener('click', e => e.target === dlg && fechar());
+dlg.addEventListener('keydown', e => {
+  if (e.target.closest('select,input,textarea')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); passo(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); passo(1); }
+});
+const doHash = () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  id && id !== 'main' && id !== 'top' ? abrir(id) : fechar();
+};
+addEventListener('hashchange', doHash);
+doHash();
+
+// Header (igual à home Washi)
+const header = document.querySelector('header');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const burger = document.querySelector('.burger'), drawer = $('drawer');
+const setMenu = open => {
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  drawer.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+drawer.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+addEventListener('keydown', e => e.key === 'Escape' && !dlg.open && setMenu(false));
+$('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

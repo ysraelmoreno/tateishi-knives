@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faca artesanal — R. Tateishi — Cutelaria Artesanal</title>
+<meta name="description" content="Faca artesanal forjada à mão por R. Tateishi — Cutelaria Artesanal.">
+<link rel="stylesheet" href="collie-lib://fonts/css?family=Manrope">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&display=swap">
+<style>
+/* ===== Base Washi (copiada de opcao-2-washi) ===== */
+:root{
+  --washi:#f4f1ea; --washi-2:#ebe6db; --sumi:#1a1a1a; --sumi-2:#4a4743; --sumi-3:#8a857c;
+  --line:rgba(26,26,26,.14); --hanko:#b3261e;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
+  --sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--washi);color:var(--sumi);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(26,26,26,.035) 1px,transparent 1px);background-size:3px 3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sumi);color:var(--washi);padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--hanko);outline-offset:3px}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sumi-3);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--sumi);background:var(--sumi);color:var(--washi);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.btn:hover{background:transparent;color:var(--sumi)}
+.btn.ghost{background:transparent;color:var(--sumi)}
+.btn.ghost:hover{background:var(--sumi);color:var(--washi)}
+
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px/1 var(--serif);letter-spacing:.04em}
+.mark{--s:.025;display:block;flex:none;background:url(../assets/logo-claro.png) no-repeat calc(-922px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(880px*var(--s));height:calc(1536px*var(--s));mix-blend-mode:multiply}
+.logo .name{display:flex;flex-direction:column;gap:5px}
+.logo .name small{font:600 9px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sumi-3)}
+.lockup{--s:.11;display:block;background:url(../assets/logo-claro.png) no-repeat calc(-300px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(2081px*var(--s));height:calc(2251px*var(--s));mix-blend-mode:multiply}
+.menu{display:none;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:var(--sumi-2);position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--hanko);transition:width .3s var(--ease)}
+.menu a:hover::after,.menu a[aria-current]::after{width:100%}
+.menu a[aria-current]{color:var(--sumi)}
+.nav-cta{display:none}
+.burger{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:22px;height:1px;background:var(--sumi);box-shadow:0 -6px 0 var(--sumi),0 6px 0 var(--sumi);transition:.3s}
+.burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+.drawer{position:fixed;inset:68px 0 0;background:var(--washi);padding:32px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer li{border-bottom:1px solid var(--line)}
+.drawer a{display:flex;justify-content:space-between;padding:18px 0;text-decoration:none;font:500 22px/1 var(--serif)}
+.drawer a small{font:12px var(--sans);color:var(--sumi-3)}
+.drawer a[aria-current]{color:var(--hanko)}
+@media(min-width:960px){.menu,.nav-cta{display:flex}.burger,.drawer{display:none}}
+
+footer{border-top:1px solid var(--line);padding-block:56px 32px;font-size:14px;margin-top:clamp(72px,10vw,120px)}
+.f-grid{display:grid;gap:40px}
+.f-grid h2{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sumi-3);margin:0 0 16px}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f-grid a{text-decoration:none;color:var(--sumi-2)}
+.f-grid a:hover{color:var(--hanko)}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.social a:hover{border-color:var(--sumi);background:var(--sumi);color:var(--washi)}
+.social svg{width:18px;height:18px}
+.f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--sumi-3)}
+@media(min-width:800px){.f-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:var(--sumi);color:var(--washi);display:grid;place-items:center;box-shadow:0 8px 24px rgba(26,26,26,.2);transition:transform .3s var(--ease),background .3s}
+.float-wa:hover{transform:scale(1.06);background:var(--hanko)}
+.float-wa svg{width:24px;height:24px}
+
+/* card (padrão da home) */
+.card{position:relative;display:flex;flex-direction:column;min-width:0}
+.card .media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--washi-2)}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card .media .k{position:absolute;inset:0;display:grid;place-items:center;font:400 64px/1 var(--serif);color:var(--sumi-3)}
+.card:hover .media img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;left:14px;background:var(--washi);font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 9px}
+.tag.red{background:var(--hanko);color:var(--washi)}
+.tag.dark{background:var(--sumi);color:var(--washi)}
+.card .body{padding-top:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:22px}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card:hover h3 a{color:var(--hanko)}
+.card .jp{font:400 13px var(--serif);color:var(--sumi-3);white-space:nowrap}
+.card .meta{font-size:13px;color:var(--sumi-2);padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price{font:600 20px/1 var(--serif)}
+.price small{display:block;font:500 11px/1.4 var(--sans);color:var(--sumi-3);letter-spacing:.04em}
+.products{display:grid;gap:44px 28px}
+@media(min-width:600px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+/* ===== Faca (detalhe) ===== */
+.pdp-wrap{padding-top:calc(68px + clamp(20px,4vw,40px))}
+.crumbs ol{list-style:none;margin:0 0 clamp(20px,3vw,32px);padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sumi-3)}
+.crumbs li+li::before{content:"/";margin-right:6px;color:var(--line)}
+.crumbs a{text-decoration:none;color:var(--sumi-2)}
+.crumbs a:hover{color:var(--hanko)}
+.pdp{display:grid;gap:clamp(28px,5vw,72px)}
+@media(min-width:960px){.pdp{grid-template-columns:7fr 5fr;align-items:start}.info{position:sticky;top:96px}}
+
+.gallery .main{display:block;position:relative;width:100%;padding:0;border:0;background:var(--washi-2);aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
+.gallery .main img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gallery .main:hover img{transform:scale(1.03)}
+.gallery .main .hint{position:absolute;right:12px;bottom:12px;background:var(--washi);font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px}
+.gallery .main .k{display:grid;place-items:center;height:100%;font:400 120px/1 var(--serif);color:var(--sumi-3)}
+.thumbs{display:flex;gap:10px;margin:12px 0 0;padding:0;list-style:none;overflow-x:auto}
+.thumbs button{display:block;width:84px;aspect-ratio:1;padding:0;border:1px solid var(--line);background:var(--washi-2);cursor:pointer;opacity:.7;transition:.2s}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--sumi);outline:1px solid var(--sumi)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+
+.info .eyebrow{margin-bottom:16px}
+.info h1{font-size:clamp(34px,5vw,56px)}
+.info .jp{font:400 18px var(--serif);color:var(--hanko);margin-left:6px}
+.pricebox{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pricebox .price{font-size:30px}
+.badge{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:8px 10px;border:1px solid var(--sumi)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.disponivel{color:#2f6b3a;border-color:currentColor}
+.badge.encomenda{color:var(--sumi)}
+.badge.vendida{color:var(--hanko);border-color:currentColor}
+.lead{color:var(--sumi-2);margin-top:22px;font-size:17px;max-width:52ch}
+.prazo{font-size:13px;color:var(--sumi-3);margin-top:10px}
+.actions{display:grid;gap:10px;margin-top:26px}
+.actions .btn svg{width:17px;height:17px}
+@media(min-width:520px){.actions{grid-template-columns:1fr 1fr}}
+.cart-slot:empty{display:none}
+
+.ficha{margin-top:34px}
+.ficha h2,.desc h2,.care h2,.story h2{font-size:22px;margin-bottom:14px}
+.ficha table{width:100%;border-collapse:collapse;font-size:14px}
+.ficha th,.ficha td{padding:11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ficha tr:first-child th,.ficha tr:first-child td{border-top:1px solid var(--line)}
+.ficha th{font:600 11px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sumi-3);width:42%;font-weight:600}
+.ficha td{font-weight:600}
+
+.more{display:grid;gap:clamp(36px,5vw,64px);margin-top:clamp(56px,8vw,104px);padding-top:clamp(40px,6vw,64px);border-top:1px solid var(--line)}
+@media(min-width:960px){.more{grid-template-columns:7fr 5fr}}
+.desc p,.story p{color:var(--sumi-2);max-width:62ch}
+.desc p+p{margin-top:14px}
+.story{margin-top:32px;padding:24px;background:var(--washi-2);border-left:2px solid var(--hanko)}
+.care{border:1px solid var(--sumi);padding:clamp(22px,4vw,36px)}
+.care ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px;color:var(--sumi-2)}
+.care li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.care li::before{content:"—";color:var(--hanko)}
+.care{position:relative}.care h2{padding-right:72px}
+.care .k{position:absolute;top:clamp(22px,4vw,36px);right:clamp(22px,4vw,36px);font:400 40px/1 var(--serif);color:var(--hanko);opacity:.8}
+
+.related{margin-top:clamp(64px,9vw,120px)}
+.related .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:32px}
+.related h2{font-size:clamp(28px,4vw,40px)}
+.related .head a{font-size:13px;color:var(--sumi-2);text-underline-offset:4px}
+@media(min-width:960px){.related .products{grid-template-columns:repeat(3,1fr)}}
+
+.notfound{padding:calc(68px + clamp(56px,10vw,120px)) 0 0;display:grid;justify-items:start;gap:18px;max-width:640px}
+.notfound .k{font:400 88px/1 var(--serif);color:var(--hanko)}
+.notfound h1{font-size:clamp(34px,5vw,56px)}
+.notfound p{color:var(--sumi-2)}
+.notfound .actions{grid-template-columns:none;display:flex;flex-wrap:wrap}
+
+/* lightbox */
+.lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(20,19,18,.96);color:var(--washi)}
+.lb::backdrop{background:rgba(20,19,18,.6)}
+.lb[open]{display:grid;grid-template-rows:auto 1fr auto}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:13px;letter-spacing:.06em}
+.lb-btn{min-width:44px;height:44px;display:inline-grid;place-items:center;padding:0 12px;border:1px solid rgba(244,241,234,.3);background:transparent;color:var(--washi);font:600 12px/1 var(--sans);letter-spacing:.08em;cursor:pointer}
+.lb-btn:hover{background:var(--washi);color:var(--sumi)}
+.lb-btn:focus-visible{outline-color:#e0786f}
+.lb-stage{overflow:auto;display:grid;place-items:center;min-height:0;position:relative}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.lb.zoom .lb-stage{place-items:start}
+.lb.zoom .lb-stage img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+@media(min-width:960px){.lb.zoom .lb-stage img{width:160%}}
+.lb-nav{display:flex;justify-content:center;gap:10px;padding:12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<header id="top">
+  <nav class="wrap nav" aria-label="Principal">
+    <a href="../opcao-2-washi/index.html" class="logo" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="mark" style="--s:.026" aria-hidden="true"></span><span class="name">R. Tateishi<small>Cutelaria Artesanal</small></span></a>
+    <ul class="menu">
+      <li><a href="../opcao-2-washi/index.html">Início</a></li>
+      <li><a href="../catalogo/index.html">Catálogo</a></li>
+      <li><a href="../portfolio/index.html">Portfólio</a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro</a></li>
+      <li><a href="../orcamento/index.html">Orçamento</a></li>
+    </ul>
+    <a class="btn nav-cta" href="../orcamento/index.html">Encomendar</a>
+    <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </nav>
+  <div class="drawer" id="drawer">
+    <ul>
+      <li><a href="../opcao-2-washi/index.html">Início <small>01</small></a></li>
+      <li><a href="../catalogo/index.html">Catálogo <small>02</small></a></li>
+      <li><a href="../portfolio/index.html">Portfólio <small>03</small></a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro <small>04</small></a></li>
+      <li><a href="../orcamento/index.html">Orçamento <small>05</small></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap" id="app"></div>
+</main>
+
+<dialog class="lb" id="lb" aria-labelledby="lb-t">
+  <div class="lb-top">
+    <span id="lb-t"></span>
+    <span style="display:flex;gap:8px">
+      <button class="lb-btn" type="button" id="lb-zoom" aria-pressed="false">Ampliar</button>
+      <button class="lb-btn" type="button" id="lb-close" aria-label="Fechar fotos">✕</button>
+    </span>
+  </div>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-nav">
+    <button class="lb-btn" type="button" id="lb-prev" aria-label="Foto anterior">← Anterior</button>
+    <button class="lb-btn" type="button" id="lb-next" aria-label="Próxima foto">Próxima →</button>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="../opcao-2-washi/index.html" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="lockup" role="img" aria-label="Logo R. Tateishi — Cutelaria Artesanal"></span></a>
+        <p style="color:var(--sumi-3);margin-top:16px;max-width:34ch">Facas forjadas à mão no Brasil. Inspiração japonesa, alma de fogo de chão.</p>
+        <div class="social">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><h2>Facas</h2><ul>
+        <li><a href="../catalogo/index.html?tipo=Santoku">Santoku</a></li>
+        <li><a href="../catalogo/index.html?tipo=Gyuto">Gyuto</a></li>
+        <li><a href="../catalogo/index.html?tipo=Churrasco">Churrasco</a></li>
+        <li><a href="../catalogo/index.html">Todo o catálogo</a></li>
+      </ul></div>
+      <div><h2>Oficina</h2><ul>
+        <li><a href="../cuteleiro/index.html">O cuteleiro</a></li>
+        <li><a href="../portfolio/index.html">Portfólio</a></li>
+        <li><a href="../orcamento/index.html">Orçamento</a></li>
+      </ul></div>
+      <div><h2>Contato</h2><ul>
+        <li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener">@rtateishi.cutelaria</a></li>
+        <li><a href="mailto:contato@exemplo.com.br">contato@exemplo.com.br</a></li>
+        <li><span style="color:var(--sumi-3)">Atendimento seg–sex</span></li>
+      </ul></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr">2026</span> R. Tateishi — Cutelaria Artesanal. Feito à mão.</span><span lang="ja">立石</span></div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script src="../assets/catalogo.js"></script>
+<script>
+// ---- dados (CONTRATO.md) ----
+let RT_CATALOGO;
+try { RT_CATALOGO = JSON.parse(localStorage.getItem('rt-catalogo') || 'null'); } catch { RT_CATALOGO = null; }
+if (!Array.isArray(RT_CATALOGO)) RT_CATALOGO = window.RT_CATALOGO_PADRAO || [];
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeSrc = v => typeof v === 'string' && /^(https?:|data:image\/|\.{0,2}\/|[\w.-]+\/)/i.test(v.trim()) ? v.trim() : '';
+const BRL = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
+const NUM = new Intl.NumberFormat('pt-BR');
+const JP = {Gyuto:'牛刀',Santoku:'三徳',Nakiri:'菜切',Petty:'ペティ',Bunka:'文化',Kiritsuke:'切付',Yanagiba:'柳刃',Churrasco:'炎',Campo:'鋼','Sob encomenda':'誂'};
+const STATUS = {disponivel:'Disponível', encomenda:'Sob encomenda', vendida:'Vendida'};
+const WA = 'https://wa.me/5500000000000?text=';
+const ORC = nome => `../orcamento/index.html?faca=${encodeURIComponent(nome)}`;
+const site = ' — R. Tateishi — Cutelaria Artesanal';
+const setMeta = (title, desc) => { document.title = title; document.querySelector('meta[name=description]').content = desc; };
+
+const id = new URLSearchParams(location.search).get('id') || '';
+// Vendidas abrem também (o portfólio pode linkar para cá); não publicadas não.
+const faca = RT_CATALOGO.find(k => k && k.publicado && k.id === id);
+const app = $('#app');
+
+if (!faca) notFound(); else showFaca(faca);
+
+function notFound() {
+  setMeta('Faca não encontrada' + site, 'Esta faca não está mais no catálogo da R. Tateishi. Veja as peças disponíveis ou peça uma sob encomenda.');
+  const robots = document.createElement('meta'); robots.name = 'robots'; robots.content = 'noindex'; document.head.append(robots);
+  app.innerHTML = `<section class="notfound" aria-labelledby="nf-t">
+    <span class="k" lang="ja" aria-hidden="true">迷</span>
+    <h1 id="nf-t">Faca não encontrada</h1>
+    <p>Esta peça pode ter sido vendida ou saído do catálogo. Veja as facas disponíveis ou encomende uma parecida.</p>
+    <div class="actions">
+      <a class="btn" href="../catalogo/index.html">Ver o catálogo <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="../orcamento/index.html">Pedir orçamento</a>
+    </div>
+  </section>`;
+}
+
+function showFaca(k) {
+  const fotos = (k.fotos || []).map(safeSrc).filter(Boolean);
+  const d = k.detalhes || {};
+  const preco = k.status === 'vendida' ? 'Vendida' : k.preco == null ? 'Sob consulta' : BRL.format(k.preco);
+  const resumo = String(k.descricao || '').split(/(?<=[.!?])\s/)[0];
+  setMeta(`${k.nome}${site}`, `${k.nome}: ${k.tipo} em ${k.aco}, ${k.hrc} HRC, ${k.comprimento} mm. ${resumo}`.slice(0, 160));
+
+  const ficha = [
+    ['Tipo', k.tipo],
+    ['Aço', k.aco],
+    ['Dureza', k.hrc && `${k.hrc} HRC`],
+    ['Comprimento da lâmina', k.comprimento && `${k.comprimento} mm`],
+    ['Cabo', k.cabo],
+    ['Peso', d.peso && `${NUM.format(d.peso)} g`],
+    ['Espessura', d.espessura && `${NUM.format(d.espessura)} mm`],
+    ['Chanfro', d.chanfro],
+    ['Saya (bainha de madeira)', typeof d.saya === 'boolean' ? (d.saya ? 'Acompanha' : 'Não acompanha') : null],
+    ['Ano', k.ano],
+  ].filter(([, v]) => v != null && v !== '');
+
+  const waMsg = k.status === 'vendida'
+    ? `Olá! Vi a faca ${k.nome} (já vendida) e queria uma parecida.`
+    : `Olá! Tenho interesse na faca ${k.nome} (${k.id}).`;
+
+  app.innerHTML = `
+  <div class="pdp-wrap">
+    <nav class="crumbs" aria-label="Você está em"><ol>
+      <li><a href="../opcao-2-washi/index.html">Início</a></li>
+      <li><a href="../catalogo/index.html">Catálogo</a></li>
+      <li><a href="../catalogo/index.html?tipo=${encodeURIComponent(k.tipo)}">${esc(k.tipo)}</a></li>
+      <li aria-current="page">${esc(k.nome)}</li>
+    </ol></nav>
+
+    <article class="pdp" aria-labelledby="nome">
+      <div class="gallery">
+        ${fotos.length ? `
+        <button class="main" type="button" id="main-foto" aria-label="Ampliar foto 1 de ${fotos.length}">
+          <img id="foto" src="${esc(fotos[0])}" alt="${esc(k.nome)} — foto 1">
+          <span class="hint" aria-hidden="true">Ampliar ⤢</span>
+        </button>
+        ${fotos.length > 1 ? `<ul class="thumbs" aria-label="Fotos da faca">${fotos.map((f, i) => `
+          <li><button type="button" data-i="${i}" aria-label="Mostrar foto ${i + 1}" aria-current="${i === 0}"><img src="${esc(f)}" alt="" loading="lazy"></button></li>`).join('')}
+        </ul>` : ''}` : `<div class="main"><span class="k" lang="ja" aria-hidden="true">${JP[k.tipo] || '刃'}</span></div>`}
+      </div>
+
+      <div class="info">
+        <span class="eyebrow">${esc(k.tipo)}<span class="jp" lang="ja" aria-hidden="true">${JP[k.tipo] || ''}</span></span>
+        <h1 id="nome">${esc(k.nome)}</h1>
+        <div class="pricebox">
+          <p class="price">${k.status === 'encomenda' && k.preco != null ? '<small>a partir de</small>' : ''}${esc(preco)}</p>
+          <span class="badge ${esc(k.status)}">${STATUS[k.status] || ''}</span>
+        </div>
+        ${k.status === 'encomenda' ? '<p class="prazo">Feita sob encomenda: prazo médio de 30 a 60 dias, combinado no orçamento.</p>' : ''}
+        ${k.status === 'disponivel' ? '<p class="prazo">Peça pronta. Envio para todo o Brasil em embalagem protegida.</p>' : ''}
+        <p class="lead">${esc(resumo)}</p>
+
+        <div class="actions">
+          <a class="btn" href="${WA + encodeURIComponent(waMsg + ' ' + location.href)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar no WhatsApp</a>
+          <a class="btn ghost" href="${ORC(k.nome)}">Encomendar parecida <span aria-hidden="true">→</span></a>
+        </div>
+        <!-- E-COMMERCE: espaço reservado para o "Adicionar ao carrinho".
+             Quando houver loja: renderizar aqui <button class="btn" data-add-cart="&lt;id&gt;"> só para status 'disponivel' com preço,
+             e trocar o WhatsApp para botão secundário. O id do produto e o preço já vêm de RT_CATALOGO. -->
+        <div class="cart-slot" id="cart-slot" data-produto="${esc(k.id)}"></div>
+
+        <section class="ficha" aria-labelledby="ficha-t">
+          <h2 id="ficha-t">Ficha técnica</h2>
+          <table>
+            <caption class="sr">Ficha técnica de ${esc(k.nome)}</caption>
+            <tbody>${ficha.map(([t, v]) => `<tr><th scope="row">${esc(t)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody>
+          </table>
+        </section>
+      </div>
+    </article>
+
+    <div class="more">
+      <section class="desc" aria-labelledby="desc-t">
+        <h2 id="desc-t">Sobre esta faca</h2>
+        ${String(k.descricao || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}
+        ${k.historia ? `<div class="story"><h2>A história</h2><p>${esc(k.historia)}</p></div>` : ''}
+      </section>
+      <aside class="care" aria-labelledby="care-t">
+        <span class="k" lang="ja" aria-hidden="true">手入</span>
+        <h2 id="care-t">Cuidados com a faca</h2>
+        <ul>
+          <li>Lave à mão logo após o uso e seque bem. Nunca na lava-louças.</li>
+          <li>${/inox|vg-10|aeb-l/i.test(k.aco) ? 'Aço inoxidável: resiste à ferrugem, mas não deixe de molho.' : 'Aço carbono: cria pátina com o uso. Seque na hora e passe uma gota de óleo mineral se for guardar.'}</li>
+          <li>Use tábua de madeira ou polietileno. Evite vidro, pedra e ossos congelados.</li>
+          <li>Afie em pedra d'água (1000 e 6000). Afiação de manutenção na oficina sem custo no primeiro ano.</li>
+          <li>Guarde em ${d.saya ? 'sua saya, ' : ''}suporte magnético ou protetor de lâmina, nunca solta na gaveta.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+  <section class="related" id="related" aria-labelledby="rel-t" hidden></section>`;
+
+  galeria(k, fotos);
+  parecidas(k);
+  jsonLd(k, fotos);
+}
+
+// ---- galeria + lightbox (<dialog> nativo: foco preso, Esc fecha, foco volta ao botão) ----
+function galeria(k, fotos) {
+  if (!fotos.length) return;
+  let cur = 0;
+  const lb = $('#lb'), img = $('#lb-img');
+  const show = i => {
+    cur = (i + fotos.length) % fotos.length;
+    $('#foto').src = fotos[cur];
+    $('#foto').alt = `${k.nome} — foto ${cur + 1}`;
+    $('#main-foto').setAttribute('aria-label', `Ampliar foto ${cur + 1} de ${fotos.length}`);
+    document.querySelectorAll('.thumbs button').forEach(b => b.setAttribute('aria-current', +b.dataset.i === cur));
+    img.src = fotos[cur];
+    img.alt = `${k.nome} — foto ${cur + 1} de ${fotos.length}`;
+    $('#lb-t').textContent = `${k.nome} · ${cur + 1}/${fotos.length}`;
+  };
+  const zoom = on => { lb.classList.toggle('zoom', on); $('#lb-zoom').setAttribute('aria-pressed', on); $('#lb-zoom').textContent = on ? 'Reduzir' : 'Ampliar'; };
+  document.querySelectorAll('.thumbs button').forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
+  $('#main-foto').addEventListener('click', () => { show(cur); zoom(false); lb.showModal(); });
+  $('#lb-close').addEventListener('click', () => lb.close());
+  $('#lb-zoom').addEventListener('click', () => zoom(!lb.classList.contains('zoom')));
+  img.addEventListener('click', () => zoom(!lb.classList.contains('zoom')));
+  $('#lb-prev').addEventListener('click', () => show(cur - 1));
+  $('#lb-next').addEventListener('click', () => show(cur + 1));
+  $('.lb-nav').hidden = fotos.length < 2;
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  show(0);
+}
+
+// ---- facas parecidas: mesmo tipo; completa com outras do catálogo se faltar ----
+function parecidas(k) {
+  const vis = RT_CATALOGO.filter(x => x && x.publicado && x.status !== 'vendida' && x.id !== k.id && x.id && x.nome);
+  const mesmo = vis.filter(x => x.tipo === k.tipo);
+  const list = [...mesmo, ...vis.filter(x => x.tipo !== k.tipo)].slice(0, 3);
+  if (!list.length) return;
+  const card = x => {
+    const foto = safeSrc((x.fotos || [])[0]);
+    return `<article class="card">
+      <div class="media">
+        ${foto ? `<img src="${esc(foto)}" alt="" loading="lazy">` : `<span class="k" lang="ja" aria-hidden="true">${JP[x.tipo] || '刃'}</span>`}
+        <span class="tag${x.status === 'encomenda' ? ' dark' : ''}">${STATUS[x.status]}</span>
+      </div>
+      <div class="body">
+        <div class="top"><h3><a href="../faca/index.html?id=${encodeURIComponent(x.id)}">${esc(x.nome)}</a></h3><span class="jp" lang="ja" aria-hidden="true">${JP[x.tipo] || ''}</span></div>
+        <p class="meta">${[x.aco, x.hrc && x.hrc + ' HRC', x.comprimento && x.comprimento + ' mm'].filter(Boolean).map(esc).join(' · ')}</p>
+        <p class="price">${x.preco == null ? 'Sob consulta' : (x.status === 'encomenda' ? '<small>a partir de</small>' : '') + BRL.format(x.preco)}</p>
+      </div>
+    </article>`;
+  };
+  const sec = $('#related');
+  sec.innerHTML = `<div class="head"><h2 id="rel-t">${mesmo.length ? 'Facas parecidas' : 'Outras facas'}</h2>
+    <a href="../catalogo/index.html${mesmo.length ? '?tipo=' + encodeURIComponent(k.tipo) : ''}">Ver ${mesmo.length ? 'todas as ' + esc(k.tipo.toLowerCase()) : 'o catálogo'} →</a></div>
+    <div class="products">${list.map(card).join('')}</div>`;
+  sec.hidden = false;
+}
+
+// ---- dados estruturados (schema.org Product), úteis quando virar loja ----
+function jsonLd(k, fotos) {
+  const s = document.createElement('script');
+  s.type = 'application/ld+json';
+  s.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Product', name: k.nome, sku: k.id, category: k.tipo,
+    description: k.descricao, image: fotos.map(f => new URL(f, location.href).href), material: k.aco,
+    brand: {'@type': 'Brand', name: 'R. Tateishi'},
+    ...(k.preco != null && k.status !== 'vendida' ? {offers: {'@type': 'Offer', priceCurrency: 'BRL', price: k.preco,
+      availability: k.status === 'disponivel' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder'}} : {})
+  }).replace(/</g, '\\u003c');
+  document.head.append(s);
+}
+
+addEventListener('storage', e => e.key === 'rt-catalogo' && location.reload()); // painel publicou
+
+// ---- header / menu (igual à Washi) ----
+const header = $('header');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const burger = $('.burger'), drawer = $('#drawer');
+const setMenu = open => {
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  drawer.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+drawer.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+addEventListener('keydown', e => e.key === 'Escape' && !$('#lb').open && setMenu(false));
+$('#yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

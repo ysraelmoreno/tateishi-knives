@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R. Tateishi — Cutelaria Artesanal</title>
+<meta name="description" content="Facas japonesas e de churrasco forjadas à mão no Brasil. Santoku, gyuto, nakiri, petty e peças sob encomenda.">
+<link rel="stylesheet" href="collie-lib://fonts/css?family=Manrope">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&display=swap">
+<style>
+:root{
+  --washi:#f4f1ea; --washi-2:#ebe6db; --sumi:#1a1a1a; --sumi-2:#4a4743; --sumi-3:#8a857c;
+  --line:rgba(26,26,26,.14); --hanko:#b3261e;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
+  --sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--washi);color:var(--sumi);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(26,26,26,.035) 1px,transparent 1px);background-size:3px 3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sumi);color:var(--washi);padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--hanko);outline-offset:3px}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sumi-3);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--sumi);background:var(--sumi);color:var(--washi);transition:background .3s var(--ease),color .3s var(--ease)}
+.btn:hover{background:transparent;color:var(--sumi)}
+.btn.ghost{background:transparent;color:var(--sumi)}
+.btn.ghost:hover{background:var(--sumi);color:var(--washi)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px/1 var(--serif);letter-spacing:.04em}
+/* ponytail: recortes do PNG via background-position; coordenadas medidas no logo-claro.png (2381×3367). Trocar por SVG se a marca entregar vetor. */
+.mark,.brush{--s:.025;display:block;flex:none;background:url(../assets/logo-claro.png) no-repeat calc(-922px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(880px*var(--s));height:calc(1536px*var(--s));mix-blend-mode:multiply}
+.logo .name{display:flex;flex-direction:column;gap:5px}
+.logo .name small{font:600 9px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sumi-3)}
+.lockup{display:block;background:url(../assets/logo-claro.png) no-repeat calc(-300px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(2081px*var(--s));height:calc(2251px*var(--s));mix-blend-mode:multiply}
+.menu{display:none;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:var(--sumi-2);position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--hanko);transition:width .3s var(--ease)}
+.menu a:hover::after{width:100%}
+.nav-cta{display:none}
+.burger{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:22px;height:1px;background:var(--sumi);box-shadow:0 -6px 0 var(--sumi),0 6px 0 var(--sumi);transition:.3s}
+.burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+.drawer{position:fixed;inset:68px 0 0;background:var(--washi);padding:32px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer li{border-bottom:1px solid var(--line)}
+.drawer a{display:flex;justify-content:space-between;padding:18px 0;text-decoration:none;font:500 22px/1 var(--serif)}
+.drawer a small{font:12px var(--sans);color:var(--sumi-3)}
+@media(min-width:960px){.menu,.nav-cta{display:flex}.burger,.drawer{display:none}}
+
+/* hero */
+.hero{min-height:100svh;padding-top:68px;display:grid;position:relative;overflow:hidden}
+.hero-grid{display:grid;gap:40px;align-content:center;padding-block:48px 72px}
+.hero h1{font-size:clamp(40px,8vw,96px);font-weight:600;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--hanko)}
+.hero .lede{max-width:44ch;color:var(--sumi-2);font-size:17px;margin-top:24px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-img{position:relative;aspect-ratio:4/5;max-height:72svh;justify-self:stretch}
+.hero-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.02)}
+.hero-img::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--line);z-index:-1}
+.hero .brush{position:absolute;right:2vw;top:50%;transform:translateY(-50%);--s:.24;opacity:.07;pointer-events:none}
+@media(min-width:960px){.hero .brush{--s:.4;right:auto;left:46%}}
+.vert{writing-mode:vertical-rl;font:500 12px/1 var(--serif);letter-spacing:.5em;color:var(--sumi-3)}
+.hero .vert{position:absolute;left:calc(var(--pad)/2 - 6px);bottom:48px;display:none}
+.hero-meta{display:flex;gap:32px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);max-width:460px}
+.hero-meta b{display:block;font:600 26px/1 var(--serif)}
+.hero-meta span{font-size:12px;color:var(--sumi-3);letter-spacing:.06em}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:72px}.hero .vert{display:block}}
+
+/* sections */
+section{padding-block:clamp(72px,11vw,140px)}
+.sec-head{display:grid;gap:20px;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head h2{font-size:clamp(30px,4.6vw,52px)}
+.sec-head p{color:var(--sumi-2);max-width:52ch}
+.sec-num{font:400 13px/1 var(--serif);color:var(--hanko);letter-spacing:.1em}
+@media(min-width:960px){.sec-head{grid-template-columns:120px 1fr 1fr;align-items:end}.sec-head p{justify-self:end}}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+.more-row{margin-top:clamp(40px,6vw,64px);display:flex;justify-content:center}
+@media(min-width:1000px){#products+.more-row{margin-top:120px}}
+.btn.on-dark{color:var(--washi);border-color:rgba(244,241,234,.5)}
+.btn.on-dark:hover{background:var(--washi);color:var(--sumi)}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{color:var(--hanko)}
+.card a.media{display:block}
+.empty{color:var(--sumi-3);grid-column:1/-1}
+.ruled{border-top:1px solid var(--line)}
+[data-section][hidden]{display:none!important}
+main>[data-section]:not(.hero):first-child{padding-top:calc(68px + clamp(40px,6vw,72px))!important} /* reordenada para o topo: não fica sob o header fixo */
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cat{position:relative;padding:28px 20px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s var(--ease)}
+.cat:hover{background:var(--washi-2)}
+.cat .k{font:400 44px/1 var(--serif);color:var(--sumi);transition:color .35s}
+.cat:hover .k{color:var(--hanko)}
+.cat h3{font-size:20px;margin-top:20px}
+.cat p{font-size:13px;color:var(--sumi-3);margin-top:4px}
+.cat .i{position:absolute;top:20px;right:20px;font-size:11px;color:var(--sumi-3);letter-spacing:.1em}
+.cat:last-child{grid-column:1/-1;background:var(--sumi);color:var(--washi)}
+.cat:last-child .k,.cat:last-child p,.cat:last-child .i{color:var(--washi)}
+.cat:last-child:hover{background:#2a2826}
+.cat:last-child:hover .k{color:#e0786f}
+@media(min-width:760px){.cats{grid-template-columns:repeat(5,1fr)}.cat:last-child{grid-column:auto}.cat{min-height:260px}}
+
+/* products */
+.products{display:grid;gap:48px 28px}
+@media(min-width:640px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.products{grid-template-columns:repeat(3,1fr)}.products .card:nth-child(3n+2){transform:translateY(56px)}}
+.card{display:flex;flex-direction:column;min-width:0}
+.card .media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--washi-2)}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .media img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;left:14px;background:var(--washi);font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 9px}
+.tag.red{background:var(--hanko);color:var(--washi)}
+.card .body{padding-top:20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:22px}
+.card .jp{font:400 13px var(--serif);color:var(--sumi-3)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
+.specs div{padding:10px 0}
+.specs div+div{padding-left:12px;border-left:1px solid var(--line)}
+.specs dt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sumi-3)}
+.specs dd{margin:2px 0 0;font-size:14px;font-weight:600}
+.card .buy{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:auto}
+.price{font:600 20px/1 var(--serif)}
+.price small{display:block;font:500 11px/1.4 var(--sans);color:var(--sumi-3);letter-spacing:.04em}
+.wa{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;font:600 12px/1 var(--sans);letter-spacing:.04em;text-decoration:none;border:1px solid var(--sumi);transition:.3s var(--ease);white-space:nowrap}
+.wa:hover{background:var(--sumi);color:var(--washi)}
+.wa svg{width:15px;height:15px}
+.similar{align-self:flex-start;font-size:13px;color:var(--sumi-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;padding:6px 0;transition:color .3s}
+.similar:hover{color:var(--hanko);text-decoration-color:var(--hanko)}
+
+
+/* process */
+.process{background:var(--sumi);color:var(--washi)}
+.process .sec-head p{color:#b9b3a8}
+.process .eyebrow{color:#8f897f}
+.steps{display:grid;list-style:none;margin:0;padding:0;counter-reset:s}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:28px 0;border-top:1px solid rgba(244,241,234,.16)}
+.step .k{font:400 40px/1 var(--serif);color:var(--washi)}
+.step h3{font-size:22px;display:flex;gap:12px;align-items:baseline}
+.step h3 small{font:500 11px var(--sans);letter-spacing:.16em;color:#8f897f}
+.step p{color:#b9b3a8;font-size:15px;margin-top:8px;max-width:38ch}
+.step:hover .k{color:#e0786f}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:0}.step{grid-template-columns:1fr;padding:36px 28px 0 0;border-top:0;border-left:1px solid rgba(244,241,234,.16);padding-left:24px}.step .k{font-size:56px;margin-bottom:36px}}
+
+.proc-img{margin:0 0 clamp(40px,6vw,72px);aspect-ratio:16/7;overflow:hidden}
+.proc-img img{width:100%;height:100%;object-fit:cover;object-position:center 68%}
+@media(max-width:640px){.proc-img{aspect-ratio:4/3}}
+
+/* about */
+.about{display:grid;gap:48px;align-items:center}
+.about .portrait{aspect-ratio:3/4;position:relative}
+.about .portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05)}
+.about .stamp{position:absolute;right:-12px;bottom:28px;width:84px;height:84px;border:2px solid var(--hanko);color:var(--hanko);border-radius:4px;display:grid;place-items:center;font:700 26px/1.05 var(--serif);text-align:center;transform:rotate(-6deg);background:rgba(244,241,234,.85)}
+.about blockquote{margin:0;font:500 clamp(24px,3.2vw,36px)/1.35 var(--serif)}
+.about blockquote::before{content:"「";color:var(--hanko)}
+.about blockquote::after{content:"」";color:var(--hanko)}
+.about .txt p{color:var(--sumi-2);margin-top:20px;max-width:52ch}
+.sig{margin-top:32px;display:flex;align-items:center;gap:16px;font-size:13px;color:var(--sumi-3)}
+.sig b{font:600 18px var(--serif);color:var(--sumi)}
+@media(min-width:900px){.about{grid-template-columns:5fr 7fr;gap:96px}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;grid-auto-rows:42vw;grid-auto-flow:dense}
+.gallery figure{margin:0;position:relative;overflow:hidden;background:var(--washi-2)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;background:var(--washi);font-size:11px;letter-spacing:.08em;padding:6px 9px;opacity:0;transform:translateY(6px);transition:.4s var(--ease)}
+.gallery figure:hover figcaption,.gallery figure:focus-within figcaption{opacity:1;transform:none}
+.gallery .tall{grid-row:span 2}
+.gallery .wide{grid-column:span 2}
+@media(min-width:900px){.gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:16px}}
+
+/* guide */
+.guide{display:grid;gap:0;border-top:1px solid var(--line)}
+.g-row{display:grid;gap:8px;padding:24px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.g-row:hover{background:linear-gradient(90deg,var(--washi-2),transparent)}
+.g-row .q{font-size:13px;color:var(--sumi-3);letter-spacing:.04em}
+.g-row h3{font-size:24px;display:flex;align-items:baseline;gap:12px}
+.g-row h3 span{font:400 14px var(--serif);color:var(--hanko)}
+.g-row h3 span[data-edit]{font:inherit;color:inherit}
+.g-row p{color:var(--sumi-2);font-size:15px}
+.g-row .len{font-size:12px;color:var(--sumi-3);letter-spacing:.08em}
+@media(min-width:900px){.g-row{grid-template-columns:1.1fr 1fr 1.6fr .6fr;align-items:baseline;gap:32px;padding:30px 16px}.g-row .len{text-align:right}}
+
+/* cta */
+.cta{position:relative;overflow:hidden;border:1px solid var(--sumi);padding:clamp(40px,7vw,88px) clamp(24px,6vw,80px);display:grid;gap:32px}
+.cta h2{font-size:clamp(32px,5vw,60px);max-width:16ch}
+.cta p{color:var(--sumi-2);max-width:48ch}
+.cta .k{position:absolute;right:4%;bottom:-18%;opacity:.08;pointer-events:none}
+.cta ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px}
+.cta li::before{content:"—";color:var(--hanko);margin-right:10px}
+@media(min-width:900px){.cta{grid-template-columns:1.3fr 1fr;align-items:end}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:56px 32px;font-size:14px}
+.f-grid{display:grid;gap:40px}
+.f-grid h4{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sumi-3);margin:0 0 16px}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f-grid a{text-decoration:none;color:var(--sumi-2)}
+.f-grid a:hover{color:var(--hanko)}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.social a:hover{border-color:var(--sumi);background:var(--sumi);color:var(--washi)}
+.social svg{width:18px;height:18px}
+.f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--sumi-3)}
+@media(min-width:800px){.f-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:var(--sumi);color:var(--washi);display:grid;place-items:center;box-shadow:0 8px 24px rgba(26,26,26,.2);transition:transform .3s var(--ease),background .3s}
+.float-wa:hover{transform:scale(1.06);background:var(--hanko)}
+.float-wa svg{width:24px;height:24px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.products .card.rv.in:nth-child(3n+2){transform:none}
+@media(min-width:1000px){.products .card.rv.in:nth-child(3n+2){transform:translateY(56px)}}
+.hero .line{display:block;overflow:hidden}
+.hero .line>span{display:block;animation:rise 1.2s var(--ease) both}
+.hero .line:nth-child(2)>span{animation-delay:.12s}
+.hero .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(105%)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ===== Page builder: blocos novos (visual Washi) ===== */
+.blk{padding-block:clamp(56px,8vw,104px)}
+.blk--espaco,.blk--divisor{padding-block:0}
+.blk h2{font-size:clamp(28px,4vw,44px)}
+.blk-h{margin-bottom:clamp(24px,4vw,40px)}
+.blk-texto{max-width:calc(760px + 2*var(--pad))}
+.blk-texto p{color:var(--sumi-2);margin-top:20px;font-size:17px}
+.blk-ti{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+.blk-ti figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--washi-2)}
+.blk-ti img,.blk-gal img{width:100%;height:100%;object-fit:cover}
+.blk-ti p{color:var(--sumi-2);margin-top:16px}
+@media(min-width:900px){.blk-ti{grid-template-columns:1fr 1fr}.blk-ti.direita figure{order:2}}
+.blk-img{margin:0 auto}
+.blk-img img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--washi-2)}
+.blk-img figcaption,.blk-video .leg{font-size:13px;color:var(--sumi-3);margin-top:12px}
+.blk-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
+.blk-gal figure{margin:0;aspect-ratio:4/5;overflow:hidden;position:relative;background:var(--washi-2)}
+.blk-gal figcaption{position:absolute;left:10px;bottom:10px;background:var(--washi);font-size:11px;letter-spacing:.06em;padding:5px 8px}
+.blk-img figcaption:empty,.blk-gal figcaption:empty{display:none}
+.blk-cit{margin:0 auto;max-width:calc(880px + 2*var(--pad));text-align:center}
+.blk-cit blockquote{margin:0;font:500 clamp(24px,3.4vw,38px)/1.4 var(--serif)}
+.blk-cit blockquote::before{content:"「";color:var(--hanko)}
+.blk-cit blockquote::after{content:"」";color:var(--hanko)}
+.blk-cit figcaption{margin-top:24px;font-size:14px;color:var(--sumi-3)}
+.blk-cit figcaption b{color:var(--sumi);font:600 17px var(--serif);margin-right:8px}
+.blk-cta h2{margin-bottom:16px}
+.blk-faq{max-width:calc(880px + 2*var(--pad))}
+.blk-faq details{border-top:1px solid var(--line)}
+.blk-faq details:last-child{border-bottom:1px solid var(--line)}
+.blk-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;font:500 19px/1.4 var(--serif)}
+.blk-faq summary::-webkit-details-marker{display:none}
+.blk-faq summary::after{content:"+";color:var(--hanko);font-size:22px;transition:transform .3s var(--ease)}
+.blk-faq details[open] summary::after{transform:rotate(45deg)}
+.blk-faq details p{color:var(--sumi-2);padding-bottom:20px;max-width:64ch}
+.blk-video .frame{aspect-ratio:16/9;background:var(--sumi);display:grid;place-items:center}
+.blk-video iframe{width:100%;height:100%;border:0}
+.blk-video .vazio{color:#b9b3a8;font-size:14px}
+.blk-div{display:flex;align-items:center;gap:20px;padding-block:24px}
+.blk-div::before,.blk-div::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ===== Page builder: modo de edição (só com html.rt-edit) ===== */
+.rt-ui{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.rt-box{position:fixed;display:none;outline:1px dashed var(--hanko);outline-offset:2px}
+.rt-box.rt-sel{outline:2px solid var(--hanko)}
+.rt-tag{position:absolute;left:0;top:-24px;background:var(--sumi);color:var(--washi);font:600 11px/1 var(--sans);letter-spacing:.04em;padding:5px 7px;white-space:nowrap}
+.rt-sel .rt-tag{background:var(--hanko)}
+.rt-bar{position:fixed;display:none;gap:2px;padding:3px;pointer-events:auto;background:var(--sumi);box-shadow:0 6px 20px rgba(26,26,26,.25)}
+.rt-bar button{width:40px;height:36px;border:0;background:transparent;color:var(--washi);font:16px/1 var(--sans);cursor:pointer}
+.rt-bar button:hover,.rt-bar button:focus-visible{background:var(--hanko)}
+.rt-edit [data-section],.rt-edit [data-edit],.rt-edit [data-edit-img],.rt-edit a{cursor:pointer}
+.rt-edit [contenteditable]{cursor:text;outline:2px solid var(--hanko);outline-offset:4px;background:rgba(179,38,30,.05)}
+.rt-edit .blk-espaco{background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(179,38,30,.07) 8px 16px)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
+</svg>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Principal">
+    <a href="../opcao-2-washi/index.html" class="logo" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="mark" style="--s:.026" aria-hidden="true"></span><span class="name">R. Tateishi<small>Cutelaria Artesanal</small></span></a>
+    <ul class="menu">
+      <li><a href="../opcao-2-washi/index.html" aria-current="page">Início</a></li>
+      <li><a href="../catalogo/index.html">Catálogo</a></li>
+      <li><a href="../portfolio/index.html">Portfólio</a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro</a></li>
+      <li><a href="../orcamento/index.html">Orçamento</a></li>
+    </ul>
+    <a class="btn nav-cta" href="../orcamento/index.html">Encomendar</a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </nav>
+  <div class="drawer" id="drawer">
+    <ul>
+      <li><a href="../opcao-2-washi/index.html" aria-current="page">Início <small>01</small></a></li>
+      <li><a href="../catalogo/index.html">Catálogo <small>02</small></a></li>
+      <li><a href="../portfolio/index.html">Portfólio <small>03</small></a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro <small>04</small></a></li>
+      <li><a href="../orcamento/index.html">Orçamento <small>05</small></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Page builder: cada <section data-section> é reordenável/ocultável; [data-edit*] são campos. Contrato em window.RT_HOME (fim do script). -->
+  <section class="hero" data-section="hero" data-label="Abertura (hero)" aria-labelledby="hero-t">
+    <span class="brush" aria-hidden="true"></span>
+    <span class="vert" aria-hidden="true">立石・鍛造・研ぎ</span>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-edit="hero.sobretitulo" data-label="Sobretítulo" data-tipo="texto">Cutelaria artesanal · Brasil</p>
+        <h1 id="hero-t" style="margin-top:28px">
+          <span class="line"><span data-edit="hero.titulo" data-label="Título — linha 1">Aço forjado,</span></span>
+          <span class="line"><span><span data-edit="hero.titulo2" data-label="Título — linha 2">corte</span> <em data-edit="hero.destaque" data-label="Título — palavra em vermelho">silencioso</em>.</span></span>
+        </h1>
+        <p class="lede" data-edit="hero.texto" data-label="Texto de apresentação">Facas de inspiração japonesa e lâminas de churrasco feitas uma a uma, à mão, do bloco de aço ao fio final. Peças únicas para quem cozinha com intenção.</p>
+        <div class="actions">
+          <a class="btn" href="#facas" data-edit-href="hero.botao1.link" data-label="Botão 1 — link"><span data-edit="hero.botao1.texto" data-label="Botão 1 — texto">Ver as facas</span> <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="../orcamento/index.html" data-edit-href="hero.botao2.link" data-label="Botão 2 — link"><span data-edit="hero.botao2.texto" data-label="Botão 2 — texto">Encomenda personalizada</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><b data-edit="hero.numero1" data-label="Número 1">12+</b><span data-edit="hero.numero1.legenda" data-label="Número 1 — legenda">anos de forja</span></div>
+          <div><b data-edit="hero.numero2" data-label="Número 2">60–63</b><span data-edit="hero.numero2.legenda" data-label="Número 2 — legenda">HRC típico</span></div>
+          <div><b data-edit="hero.numero3" data-label="Número 3">1/1</b><span data-edit="hero.numero3.legenda" data-label="Número 3 — legenda">peças únicas</span></div>
+        </div>
+      </div>
+      <figure class="hero-img rv" style="margin:0">
+        <img src="../assets/fotos/hero.jpg" alt="Faca de chef com cabo preto sobre fundo claro" width="1600" height="2400" fetchpriority="high" data-edit-img="hero.foto" data-edit-alt="hero.foto.alt" data-label="Foto principal">
+      </figure>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section id="categorias" class="ruled" data-section="categorias" data-label="Categorias" aria-labelledby="cat-t">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">壱 — 01</span>
+        <h2 id="cat-t" data-edit="categorias.titulo" data-label="Título">Categorias</h2>
+        <p data-edit="categorias.texto" data-label="Texto">Cada linha nasce de um uso. Escolha pelo que vai à tábua — ou peça algo que ainda não existe.</p>
+      </div>
+      <div class="cats rv">
+        <a class="cat" href="../catalogo/index.html"><span class="i">01</span><span class="k" aria-hidden="true">和</span><div><h3 data-edit="categorias.cat1.nome" data-label="Categoria 1 — nome">Japonesas</h3><p data-edit="categorias.cat1.texto" data-label="Categoria 1 — descrição" data-tipo="texto">Perfis clássicos, fio fino</p></div></a>
+        <a class="cat" href="../catalogo/index.html"><span class="i">02</span><span class="k" aria-hidden="true">三</span><div><h3 data-edit="categorias.cat2.nome" data-label="Categoria 2 — nome">Santoku</h3><p data-edit="categorias.cat2.texto" data-label="Categoria 2 — descrição" data-tipo="texto">Três virtudes, uso diário</p></div></a>
+        <a class="cat" href="../catalogo/index.html"><span class="i">03</span><span class="k" aria-hidden="true">牛</span><div><h3 data-edit="categorias.cat3.nome" data-label="Categoria 3 — nome">Gyuto</h3><p data-edit="categorias.cat3.texto" data-label="Categoria 3 — descrição" data-tipo="texto">A faca do chef</p></div></a>
+        <a class="cat" href="../catalogo/index.html"><span class="i">04</span><span class="k" aria-hidden="true">炎</span><div><h3 data-edit="categorias.cat4.nome" data-label="Categoria 4 — nome">Churrasco</h3><p data-edit="categorias.cat4.texto" data-label="Categoria 4 — descrição" data-tipo="texto">Campo, fogo e brasa</p></div></a>
+        <a class="cat" href="../orcamento/index.html"><span class="i">05</span><span class="k" aria-hidden="true">注</span><div><h3 data-edit="categorias.cat5.nome" data-label="Categoria 5 — nome">Sob encomenda</h3><p data-edit="categorias.cat5.texto" data-label="Categoria 5 — descrição" data-tipo="texto">Desenhada para você →</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS (cards vêm do catálogo; só o cabeçalho é editável) -->
+  <section id="facas" data-section="destaques" data-label="Facas em destaque" aria-labelledby="prod-t" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">弐 — 02</span>
+        <h2 id="prod-t" data-edit="destaques.titulo" data-label="Título">Em destaque</h2>
+        <p data-edit="destaques.texto" data-label="Texto">Peças disponíveis ou recém-saídas da bancada. Valores de referência — cada faca é única e o acabamento pode variar.</p>
+      </div>
+      <div class="products" id="products"></div>
+      <p class="more-row rv"><a class="btn ghost" href="../catalogo/index.html">Ver catálogo completo <span class="arr" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo" class="process" data-section="processo" data-label="O processo" aria-labelledby="proc-t">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num" style="color:#e0786f">参 — 03</span>
+        <h2 id="proc-t" data-edit="processo.titulo" data-label="Título">O processo</h2>
+        <p data-edit="processo.texto" data-label="Texto">Quatro etapas, dezenas de horas. Nada é estampado, nada é apressado.</p>
+      </div>
+      <figure class="proc-img rv"><img src="../assets/fotos/forja.jpg" alt="Martelo batendo em aço incandescente sobre a bigorna, com faíscas" loading="lazy" width="1600" height="2400" data-edit-img="processo.foto" data-edit-alt="processo.foto.alt" data-label="Foto do processo"></figure>
+      <ol class="steps">
+        <li class="step rv"><span class="k" aria-hidden="true">鍛</span><div><h3><span data-edit="processo.passo1.titulo" data-label="Passo 1 — título">Forja</span> <small>01</small></h3><p data-edit="processo.passo1.texto" data-label="Passo 1 — texto">O aço é aquecido e martelado até ganhar forma, alinhando a estrutura do metal ao longo da lâmina.</p></div></li>
+        <li class="step rv"><span class="k" aria-hidden="true">焼</span><div><h3><span data-edit="processo.passo2.titulo" data-label="Passo 2 — título">Têmpera</span> <small>02</small></h3><p data-edit="processo.passo2.texto" data-label="Passo 2 — texto">Tratamento térmico controlado e revenimento para chegar à dureza ideal — firme no fio, tenaz no corpo.</p></div></li>
+        <li class="step rv"><span class="k" aria-hidden="true">研</span><div><h3><span data-edit="processo.passo3.titulo" data-label="Passo 3 — título">Afiação</span> <small>03</small></h3><p data-edit="processo.passo3.texto" data-label="Passo 3 — texto">Desbaste e polimento em pedras de granulação progressiva, até o fio cortar papel sem esforço.</p></div></li>
+        <li class="step rv"><span class="k" aria-hidden="true">仕</span><div><h3><span data-edit="processo.passo4.titulo" data-label="Passo 4 — título">Acabamento</span> <small>04</small></h3><p data-edit="processo.passo4.texto" data-label="Passo 4 — texto">Cabo em madeira nativa estabilizada, ajuste fino do equilíbrio e gravação da marca do cuteleiro.</p></div></li>
+      </ol>
+      <p class="more-row rv"><a class="btn ghost on-dark" href="../cuteleiro/index.html#processo" data-edit-href="processo.link" data-label="Link — processo completo"><span data-edit="processo.link.texto" data-label="Texto do link">Ver o processo completo</span> <span class="arr" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="cuteleiro" data-section="sobre" data-label="Sobre o cuteleiro" aria-labelledby="sobre-t">
+    <div class="wrap about">
+      <figure class="portrait rv" style="margin:0">
+        <img src="../assets/fotos/cuteleiro.jpg" alt="Ferreiro de avental de couro martelando aço incandescente na bigorna" loading="lazy" width="900" height="1352" data-edit-img="sobre.foto" data-edit-alt="sobre.foto.alt" data-label="Foto do cuteleiro">
+        <span class="stamp" aria-hidden="true">立<br>石</span>
+      </figure>
+      <div class="txt rv">
+        <p class="eyebrow"><span class="sec-num">肆 — 04</span>&nbsp;<span data-edit="sobre.sobretitulo" data-label="Sobretítulo">O cuteleiro</span></p>
+        <h2 id="sobre-t" style="font-size:clamp(30px,4.6vw,52px);margin:20px 0 32px" data-edit="sobre.titulo" data-label="Título">Rafael Tateishi, ferreiro de bancada.</h2>
+        <blockquote data-edit="sobre.citacao" data-label="Citação">Uma boa faca desaparece na mão. Sobra só o corte.</blockquote>
+        <p data-edit="sobre.texto1" data-label="Parágrafo 1">Comecei forjando facas de churrasco no quintal e me apaixonei pelo rigor da cutelaria japonesa: geometrias finas, aços duros, nenhum excesso. Hoje cada peça sai da minha oficina com o mesmo cuidado — uma de cada vez.</p>
+        <p style="margin-top:28px"><a class="btn ghost" href="../cuteleiro/index.html" data-edit-href="sobre.link" data-label="Link — conheça o cuteleiro"><span data-edit="sobre.link.texto" data-label="Texto do link">Conheça o cuteleiro</span> <span class="arr" aria-hidden="true">→</span></a></p>
+        <div class="sig"><span class="mark" style="--s:.022" aria-hidden="true"></span><b data-edit="sobre.assinatura" data-label="Assinatura — nome">Rafael Tateishi</b> — <span data-edit="sobre.cargo" data-label="Assinatura — cargo">Cuteleiro, fundador</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="portfolio" class="ruled" data-section="galeria" data-label="Portfólio (galeria)" aria-labelledby="port-t">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">伍 — 05</span>
+        <h2 id="port-t" data-edit="galeria.titulo" data-label="Título">Portfólio</h2>
+        <p data-edit="galeria.texto" data-label="Texto">Algumas peças que já foram para novas cozinhas. O portfólio completo conta a história de cada uma.</p>
+      </div>
+      <div class="gallery rv" id="gallery">
+        <figure class="tall" tabindex="0"><img src="../assets/fotos/bigorna.jpg" alt="Bigorna e martelo na oficina" loading="lazy" data-edit-img="galeria.foto1" data-edit-alt="galeria.foto1.alt" data-label="Foto 1"><figcaption data-edit="galeria.foto1.legenda" data-label="Foto 1 — legenda">Bigorna e martelo na oficina</figcaption></figure>
+        <figure tabindex="0"><img src="../assets/fotos/ervas.jpg" alt="Faca de chef picando ervas" loading="lazy" data-edit-img="galeria.foto2" data-edit-alt="galeria.foto2.alt" data-label="Foto 2"><figcaption data-edit="galeria.foto2.legenda" data-label="Foto 2 — legenda">Faca de chef picando ervas</figcaption></figure>
+        <figure tabindex="0"><img src="../assets/fotos/brisket.jpg" alt="Fatiando brisket defumado" loading="lazy" data-edit-img="galeria.foto3" data-edit-alt="galeria.foto3.alt" data-label="Foto 3"><figcaption data-edit="galeria.foto3.legenda" data-label="Foto 3 — legenda">Fatiando brisket defumado</figcaption></figure>
+        <figure class="wide" tabindex="0"><img src="../assets/fotos/corte-churrasco.jpg" alt="Ponto da carne, corte limpo" loading="lazy" data-edit-img="galeria.foto4" data-edit-alt="galeria.foto4.alt" data-label="Foto 4 (larga)"><figcaption data-edit="galeria.foto4.legenda" data-label="Foto 4 — legenda">Ponto da carne, corte limpo</figcaption></figure>
+        <figure tabindex="0"><img src="../assets/fotos/tabua.jpg" alt="Faca de trinchar e garfo na tábua" loading="lazy" data-edit-img="galeria.foto5" data-edit-alt="galeria.foto5.alt" data-label="Foto 5"><figcaption data-edit="galeria.foto5.legenda" data-label="Foto 5 — legenda">Faca de trinchar e garfo na tábua</figcaption></figure>
+        <figure tabindex="0"><img src="../assets/fotos/oficina.jpg" alt="Luz de fim de tarde na forja" loading="lazy" data-edit-img="galeria.foto6" data-edit-alt="galeria.foto6.alt" data-label="Foto 6"><figcaption data-edit="galeria.foto6.legenda" data-label="Foto 6 — legenda">Luz de fim de tarde na forja</figcaption></figure>
+      </div>
+      <p class="more-row rv"><a class="btn ghost" href="../portfolio/index.html" data-edit-href="galeria.link" data-label="Link — ver portfólio"><span data-edit="galeria.link.texto" data-label="Texto do link">Ver portfólio</span> <span class="arr" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- GUIA -->
+  <section id="guia" data-section="guia" data-label="Guia: qual faca escolher" aria-labelledby="guia-t" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">陸 — 06</span>
+        <h2 id="guia-t" data-edit="guia.titulo" data-label="Título">Qual faca escolher?</h2>
+        <p data-edit="guia.texto" data-label="Texto">Um guia rápido. Na dúvida, chame no WhatsApp — a gente conversa sobre como você cozinha.</p>
+      </div>
+      <div class="guide">
+        <div class="g-row rv"><span class="q" data-edit="guia.item1.pergunta" data-label="Item 1 — para quem">Uma faca para tudo</span><h3><span data-edit="guia.item1.faca" data-label="Item 1 — faca">Santoku</span> <span>三徳</span></h3><p data-edit="guia.item1.texto" data-label="Item 1 — descrição">Lâmina larga e ponta baixa. Corta, pica e fatia legumes, carnes e peixes. Ótima primeira faca.</p><span class="len" data-edit="guia.item1.medida" data-label="Item 1 — medida">165–180 mm</span></div>
+        <div class="g-row rv"><span class="q" data-edit="guia.item2.pergunta" data-label="Item 2 — para quem">Cozinho muito, gosto de precisão</span><h3><span data-edit="guia.item2.faca" data-label="Item 2 — faca">Gyuto</span> <span>牛刀</span></h3><p data-edit="guia.item2.texto" data-label="Item 2 — descrição">A faca do chef japonês. Perfil mais longo, permite movimento de balanço e cortes grandes.</p><span class="len" data-edit="guia.item2.medida" data-label="Item 2 — medida">210–240 mm</span></div>
+        <div class="g-row rv"><span class="q" data-edit="guia.item3.pergunta" data-label="Item 3 — para quem">Muito vegetal na tábua</span><h3><span data-edit="guia.item3.faca" data-label="Item 3 — faca">Nakiri</span> <span>菜切</span></h3><p data-edit="guia.item3.texto" data-label="Item 3 — descrição">Lâmina reta e retangular, contato total com a tábua. Cortes limpos em folhas e raízes.</p><span class="len" data-edit="guia.item3.medida" data-label="Item 3 — medida">160–180 mm</span></div>
+        <div class="g-row rv"><span class="q" data-edit="guia.item4.pergunta" data-label="Item 4 — para quem">Trabalhos pequenos e detalhes</span><h3><span data-edit="guia.item4.faca" data-label="Item 4 — faca">Petty</span> <span>ペティ</span></h3><p data-edit="guia.item4.texto" data-label="Item 4 — descrição">Faca utilitária para frutas, ervas, descascar e acabamentos. A companheira da gyuto.</p><span class="len" data-edit="guia.item4.medida" data-label="Item 4 — medida">120–150 mm</span></div>
+        <div class="g-row rv"><span class="q" data-edit="guia.item5.pergunta" data-label="Item 5 — para quem">Fogo, brasa e campo</span><h3><span data-edit="guia.item5.faca" data-label="Item 5 — faca">Churrasco</span> <span>炎</span></h3><p data-edit="guia.item5.texto" data-label="Item 5 — descrição">Lâminas robustas para desossar, porcionar e servir. Aço tenaz que aguenta o tranco.</p><span class="len" data-edit="guia.item5.medida" data-label="Item 5 — medida">150–250 mm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="encomenda" data-section="cta" data-label="Chamada: sob encomenda" aria-labelledby="cta-t" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta rv">
+        <span class="k brush" aria-hidden="true" style="--s:.16"></span>
+        <div>
+          <p class="eyebrow"><span class="sec-num">漆 — 07</span>&nbsp;<span data-edit="cta.sobretitulo" data-label="Sobretítulo">Sob encomenda</span></p>
+          <h2 id="cta-t" style="margin:20px 0 20px" data-edit="cta.titulo" data-label="Título">Uma faca desenhada para a sua mão.</h2>
+          <p data-edit="cta.texto" data-label="Texto">Escolha perfil, aço, comprimento, madeira do cabo e gravação. Você acompanha cada etapa por fotos até a entrega.</p>
+        </div>
+        <div style="display:grid;gap:28px;position:relative">
+          <ul>
+            <li data-edit="cta.item1" data-label="Vantagem 1">Conversa inicial e esboço sem custo</li>
+            <li data-edit="cta.item2" data-label="Vantagem 2">Prazo médio de 30 a 60 dias</li>
+            <li data-edit="cta.item3" data-label="Vantagem 3">Envio para todo o Brasil</li>
+          </ul>
+          <a class="btn" href="../orcamento/index.html" data-edit-href="cta.botao1.link" data-label="Botão principal — link"><span data-edit="cta.botao1.texto" data-label="Botão principal — texto">Pedir orçamento</span> <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20uma%20faca%20sob%20encomenda." target="_blank" rel="noopener">
+            <svg width="16" height="16" aria-hidden="true"><use href="#i-wa"/></svg> <span data-edit="cta.botao2.texto" data-label="Botão WhatsApp — texto">Começar no WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Rodapé: campos editáveis, mas fora da reordenação (data-fixa) -->
+<footer data-section="rodape" data-label="Rodapé e contatos" data-fixa>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#top" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="lockup" style="--s:.11" role="img" aria-label="Logo R. Tateishi — Cutelaria Artesanal"></span></a>
+        <p style="color:var(--sumi-3);margin-top:16px;max-width:34ch" data-edit="rodape.texto" data-label="Frase do rodapé">Facas forjadas à mão no Brasil. Inspiração japonesa, alma de fogo de chão.</p>
+        <div class="social">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" data-edit-href="rodape.instagram.link"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp" data-edit-href="rodape.whatsapp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Facas</h4><ul><li><a href="../catalogo/index.html">Catálogo</a></li><li><a href="../portfolio/index.html">Portfólio</a></li><li><a href="../orcamento/index.html">Sob encomenda</a></li><li><a href="../opcao-2-washi/index.html#guia">Qual faca escolher</a></li></ul></div>
+      <div><h4>Oficina</h4><ul><li><a href="../cuteleiro/index.html">O cuteleiro</a></li><li><a href="../cuteleiro/index.html#processo">O processo</a></li><li><a href="../cuteleiro/index.html#materiais">Aços e materiais</a></li><li><a href="../orcamento/index.html">Orçamento</a></li></ul></div>
+      <div><h4>Contato</h4><ul>
+        <li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" data-edit-href="rodape.whatsapp" data-label="WhatsApp (link wa.me com DDI, ex. https://wa.me/5511999999999)">WhatsApp</a></li>
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener" data-edit-href="rodape.instagram.link" data-label="Instagram — link"><span data-edit="rodape.instagram" data-label="Instagram — @">@rtateishi.cutelaria</span></a></li>
+        <li><a href="mailto:contato@exemplo.com.br" data-edit-href="rodape.email.link" data-label="E-mail — link (mailto:)"><span data-edit="rodape.email" data-label="E-mail">contato@exemplo.com.br</span></a></li>
+        <li><span style="color:var(--sumi-3)" data-edit="rodape.horario" data-label="Horário de atendimento">Atendimento seg–sex</span></li>
+      </ul></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr">2026</span> <span data-edit="rodape.copyright" data-label="Linha de copyright">R. Tateishi — Cutelaria Artesanal. Feito à mão.</span></span><span lang="ja">立石</span></div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script src="../assets/catalogo.js"></script><!-- fonte única das facas (CONTRATO.md); se faltar, usa o fallback abaixo -->
+<script>
+const WA = 'https://wa.me/5500000000000?text=';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Fallback no formato do contrato, usado só enquanto assets/catalogo.js não existir.
+const FALLBACK = [
+  {id:'gyuto-kiri-210',nome:'Gyuto Kiri',tipo:'Gyuto',aco:'Aço 52100',hrc:61,comprimento:210,preco:1480,status:'disponivel',publicado:true,destaque:true,fotos:['../assets/fotos/gyuto.jpg']},
+  {id:'santoku-mori-170',nome:'Santoku Mori',tipo:'Santoku',aco:'VG-10 damasco',hrc:60,comprimento:170,preco:1290,status:'disponivel',publicado:true,destaque:true,fotos:['../assets/fotos/santoku.jpg']},
+  {id:'yanagiba-ryu-270',nome:'Yanagiba Ryu',tipo:'Yanagiba',aco:'Aço 1095',hrc:62,comprimento:270,preco:1690,status:'disponivel',publicado:true,destaque:true,fotos:['../assets/fotos/yanagiba.jpg']},
+  {id:'petty-ko-135',nome:'Petty Ko',tipo:'Petty',aco:'AEB-L inox',hrc:61,comprimento:135,preco:640,status:'disponivel',publicado:true,destaque:true,fotos:['../assets/fotos/petty.jpg']},
+  {id:'pampa-200',nome:'Pampa 8"',tipo:'Churrasco',aco:'Aço 5160',hrc:58,comprimento:200,preco:890,status:'encomenda',publicado:true,destaque:true,fotos:['../assets/fotos/churrasco.jpg'],posicao:'center 62%'},
+  {id:'campo-damasco-130',nome:'Campo Damasco',tipo:'Campo',aco:'Damasco 1095/15N20',hrc:59,comprimento:130,preco:null,status:'disponivel',publicado:true,destaque:true,fotos:['../assets/fotos/campo-damasco.jpg'],posicao:'center 40%'},
+];
+const RT_CATALOGO = (() => {
+  try { const v = JSON.parse(localStorage.getItem('rt-catalogo') || 'null'); if (Array.isArray(v)) return v; } catch {}
+  return Array.isArray(window.RT_CATALOGO_PADRAO) ? window.RT_CATALOGO_PADRAO : FALLBACK;
+})();
+const KANJI = {Gyuto:'牛刀',Santoku:'三徳',Nakiri:'菜切',Petty:'ペティ',Bunka:'文化',Kiritsuke:'切付',Yanagiba:'柳刃',Churrasco:'炎',Campo:'鋼','Sob encomenda':'注'};
+const STATUS = {disponivel:'Disponível',encomenda:'Sob encomenda',vendida:'Vendida'};
+const BRL = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const fotoOk = u => /^(\.\.\/assets\/|https:\/\/|data:image\/)/.test(String(u || '')) ? u : '../assets/fotos/oficina.jpg';
+const destaques = RT_CATALOGO.filter(f => f && f.publicado && f.destaque).slice(0, 6);
+const faca = f => `../faca/index.html?id=${encodeURIComponent(f.id)}`;
+document.getElementById('products').innerHTML = destaques.length ? destaques.map((f, i) => `
+  <article class="card rv">
+    <a class="media" href="${faca(f)}" tabindex="-1" aria-hidden="true">
+      <img src="${esc(fotoOk(f.fotos?.[0]))}" alt="" loading="lazy"${f.posicao ? ` style="object-position:${esc(f.posicao)}"` : ''}>
+      ${STATUS[f.status] ? `<span class="tag${i === 0 ? ' red' : ''}">${STATUS[f.status]}</span>` : ''}
+    </a>
+    <div class="body">
+      <div class="top"><h3><a href="${faca(f)}">${esc(f.nome)}</a></h3><span class="jp" lang="ja">${esc(KANJI[f.tipo] || '')}</span></div>
+      <dl class="specs">
+        <div><dt>Aço</dt><dd>${esc(f.aco)}</dd></div>
+        <div><dt>Dureza</dt><dd>${esc(f.hrc)} HRC</dd></div>
+        <div><dt>Lâmina</dt><dd>${esc(f.comprimento)} mm</dd></div>
+      </dl>
+      <div class="buy">
+        <p class="price">${f.preco == null ? '<small>valor</small>Sob consulta' : `<small>a partir de</small>${BRL.format(f.preco)}`}</p>
+        <a class="wa" href="${WA + encodeURIComponent('Olá! Tenho interesse na faca ' + f.nome + '.')}" target="_blank" rel="noopener" aria-label="Consultar ${esc(f.nome)} no WhatsApp">
+          <svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar no WhatsApp
+        </a>
+      </div>
+      <a class="similar" href="../orcamento/index.html?faca=${encodeURIComponent(f.nome)}">Encomendar parecida <span aria-hidden="true">→</span></a>
+    </div>
+  </article>`).join('') : '<p class="empty">Nenhuma faca em destaque agora. Veja todas no catálogo.</p>';
+
+
+
+
+// Header
+const header = document.querySelector('header');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// Menu mobile
+const burger = document.querySelector('.burger'), drawer = document.getElementById('drawer');
+const setMenu = open => {
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  drawer.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+drawer.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+
+// Reveal
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ===== Page builder (contrato com docs/pages/admin) — v2 =====
+// v1: schema()/aplicar({ordem, ocultas, valores}) + padrao/ordemPadrao. v2 (opcional): estilos, blocos, modo de edição.
+// ponytail: valores ausentes em aplicar() mantêm o valor atual; "restaurar padrão" = recarregar sem localStorage['rt-home'].
+(() => {
+  const main = document.getElementById('main');
+  const sections = () => [...document.querySelectorAll('[data-section]')];
+  const sectionEl = id => document.querySelector(`[data-section="${CSS.escape(id)}"]`);
+  const FIELD = '[data-edit],[data-edit-href],[data-edit-img],[data-edit-alt]';
+  const LONG = new Set(['P', 'BLOCKQUOTE']);
+  const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+  const KEY_RE = /^[\w.-]{1,120}$/;          // alvos e keys: só letras, números, _ . -
+  const BLOCK_ID_RE = /^b-[\w-]{1,40}$/;
+  const labelFor = (attr, key, fallback) =>
+    document.querySelector(`[${attr}="${CSS.escape(key)}"][data-label]`)?.dataset.label || fallback || key;
+  const readText = el => {
+    const c = el.cloneNode(true);
+    c.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+    return c.textContent.trim();
+  };
+  // Segurança: valores vêm de localStorage/postMessage — só texto (textContent) e URLs de esquemas seguros.
+  const safeHref = v => /^(https?:|mailto:|tel:|#|\.{0,2}\/|[\w.-]+(\/|\.html|$))/i.test(v.trim()) && !/^\s*javascript:/i.test(v) ? v.trim() : null;
+  const safeSrc = v => /^(https?:|data:image\/|\.{0,2}\/|[\w.-]+\/)/i.test(v.trim()) ? v.trim() : null;
+  const setText = (el, v) => {
+    el.textContent = '';
+    String(v).split('\n').forEach((line, i) => { if (i) el.append(document.createElement('br')); el.append(line); });
+  };
+  const H = v => esc(String(v ?? '')).replace(/\n/g, '<br>');   // texto → HTML seguro
+  const A = v => esc(String(v ?? ''));                           // atributo seguro
+
+  // ---------- 1. Estilos (fronteira de segurança: lista fechada de propriedades + regex por tipo) ----------
+  const FONTES = { 'Shippori Mincho': '"Shippori Mincho",var(--serif)', 'Manrope': '"Manrope",var(--sans)', 'serif': 'var(--serif)', 'sans-serif': 'var(--sans)' };
+  const NUM = '\\d+(?:\\.\\d+)?';
+  const re = s => new RegExp(`^${s}$`, 'i');
+  const COR = v => re('#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})').test(v) || re('transparent').test(v) ||
+    re(`rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*(?:,\\s*(?:0|1|0?\\.\\d+)\\s*)?\\)`).test(v);
+  const MED = re(`(?:0|${NUM}(?:px|rem|em|%|vh))`);
+  const MED_NEG = re(`-?(?:0|${NUM}(?:px|rem|em|%|vh))`);
+  const ok = rx => v => rx.test(v) ? v : null;
+  const PROPS = {
+    'color': v => COR(v) ? v : null, 'background-color': v => COR(v) ? v : null, 'border-color': v => COR(v) ? v : null,
+    'background-image': v => {
+      const m = v.match(/^url\(\s*(['"]?)(data:image\/(?:png|jpe?g|gif|webp);base64,[a-z0-9+/=]+|\.\.\/assets\/[\w\-/]+\.(?:jpe?g|png|webp|gif|svg))\1\s*\)$/i);
+      return m && !m[2].includes('..', 2) ? `url("${m[2]}")` : null;   // só data:image (sem svg) ou ../assets/ sem subir pasta
+    },
+    'font-family': v => FONTES[v.replace(/^["']|["']$/g, '').split(',')[0].trim()] || null,
+    'font-size': ok(MED), 'line-height': ok(re(`(?:${NUM}|0|${NUM}(?:px|rem|em|%))`)), 'letter-spacing': ok(MED_NEG),
+    'font-weight': ok(/^(?:normal|bold|[1-9]00)$/), 'font-style': ok(/^(?:normal|italic)$/),
+    'text-align': ok(/^(?:left|center|right|justify)$/), 'text-transform': ok(/^(?:none|uppercase|lowercase|capitalize)$/),
+    'padding-top': ok(MED), 'padding-right': ok(MED), 'padding-bottom': ok(MED), 'padding-left': ok(MED),
+    'margin-top': ok(MED_NEG), 'margin-bottom': ok(MED_NEG),
+    'border-radius': ok(MED), 'border-width': ok(MED), 'border-style': ok(/^(?:none|solid|dashed|dotted|double)$/),
+    'max-width': ok(MED), 'min-height': ok(MED), 'gap': ok(MED),
+    'opacity': v => /^(?:0|1|0?\.\d+)$/.test(v) ? v : null,
+    'object-fit': ok(/^(?:cover|contain|fill|none|scale-down)$/),
+    'aspect-ratio': ok(re(`(?:auto|${NUM}\\s*/\\s*${NUM})`)),
+  };
+  const styleTag = Object.assign(document.createElement('style'), { id: 'rt-estilos' });
+  document.head.append(styleTag);
+  function cssFor(estilos) {
+    const out = { desktop: [], celular: [] };
+    for (const [alvo, porTela] of Object.entries(isObj(estilos) ? estilos : {})) {
+      if (!KEY_RE.test(alvo) || !isObj(porTela)) continue;
+      const sel = sectionEl(alvo) ? `[data-section="${alvo}"]` : `[data-edit="${alvo}"],[data-edit-img="${alvo}"]`;
+      for (const tela of ['desktop', 'celular']) {
+        if (!isObj(porTela[tela])) continue;
+        const decl = Object.entries(porTela[tela])
+          .map(([p, v]) => [p, PROPS[p] && (typeof v === 'string' || typeof v === 'number') ? PROPS[p](String(v).trim()) : null])
+          .filter(([, v]) => v).map(([p, v]) => `${p}:${v} !important`);
+        if (decl.length) out[tela].push(`${sel}{${decl.join(';')}}`);
+      }
+    }
+    return out.desktop.join('\n') + (out.celular.length ? `\n@media (max-width:640px){\n${out.celular.join('\n')}\n}` : '');
+  }
+
+  // ---------- 2. Blocos ----------
+  const F_ = (key, label, tipo, padrao, extra) => ({ key, label, tipo, padrao, ...extra });
+  const FOTO = [F_('imagem', 'Foto', 'imagem', '../assets/fotos/oficina.jpg'), F_('alt', 'Descrição (alt)', 'texto', 'Foto da oficina'), F_('legenda', 'Legenda', 'texto', '')];
+  const TIPOS = {
+    'texto': { label: 'Texto', icone: '¶', campos: [F_('titulo', 'Título', 'texto', 'Um novo título'), F_('texto', 'Parágrafo', 'textoLongo', 'Escreva aqui um parágrafo sobre a oficina, as facas ou o processo.')] },
+    'texto-imagem': { label: 'Texto e imagem', icone: '◧', campos: [F_('titulo', 'Título', 'texto', 'Feita para durar'), F_('texto', 'Parágrafo', 'textoLongo', 'Cada lâmina é temperada e afiada à mão.'), F_('imagem', 'Imagem', 'imagem', '../assets/fotos/forja.jpg'), F_('alt', 'Descrição da imagem (alt)', 'texto', 'Aço incandescente na bigorna'), F_('lado', 'Imagem à', 'opcao', 'esquerda', { opcoes: ['esquerda', 'direita'] })] },
+    'imagem': { label: 'Imagem', icone: '▣', campos: FOTO.map(c => ({ ...c })) },
+    'galeria': { label: 'Galeria', icone: '▦', campos: [F_('titulo', 'Título', 'texto', 'Galeria'), F_('fotos', 'Fotos (até 8)', 'lista', [{ imagem: '../assets/fotos/bigorna.jpg', alt: 'Bigorna', legenda: '' }, { imagem: '../assets/fotos/oficina.jpg', alt: 'Oficina', legenda: '' }, { imagem: '../assets/fotos/forja.jpg', alt: 'Forja', legenda: '' }], { max: 8, subcampos: FOTO })] },
+    'citacao': { label: 'Citação / depoimento', icone: '❝', campos: [F_('texto', 'Citação', 'textoLongo', 'A faca mais afiada que já tive na cozinha.'), F_('autor', 'Autor', 'texto', 'Nome do cliente'), F_('papel', 'Cidade ou profissão', 'texto', 'Chef, São Paulo')] },
+    'cta': { label: 'Chamada (CTA)', icone: '➜', campos: [F_('titulo', 'Título', 'texto', 'Quer uma faca só sua?'), F_('texto', 'Texto', 'textoLongo', 'Conte como você cozinha e a gente desenha junto.'), F_('botao', 'Texto do botão', 'texto', 'Pedir orçamento'), F_('link', 'Link do botão', 'link', '../orcamento/index.html')] },
+    'faq': { label: 'Perguntas frequentes', icone: '?', campos: [F_('titulo', 'Título', 'texto', 'Perguntas frequentes'), F_('itens', 'Perguntas', 'lista', [{ pergunta: 'Qual o prazo de uma encomenda?', resposta: 'Em média de 30 a 60 dias.' }, { pergunta: 'Vocês enviam para todo o Brasil?', resposta: 'Sim, com seguro.' }], { max: 20, subcampos: [F_('pergunta', 'Pergunta', 'texto', 'Pergunta'), F_('resposta', 'Resposta', 'textoLongo', 'Resposta')] })] },
+    'video': { label: 'Vídeo', icone: '▶', campos: [F_('titulo', 'Título', 'texto', ''), F_('url', 'Link do YouTube ou Vimeo', 'link', ''), F_('legenda', 'Legenda', 'texto', '')] },
+    'espaco': { label: 'Espaço', icone: '↕', campos: [F_('altura', 'Altura (px)', 'texto', '64')] },
+    'divisor': { label: 'Divisor', icone: '—', campos: [] },
+    'copia': { label: 'Cópia de seção', icone: '⧉', campos: [F_('origem', 'Seção de origem', 'opcao', 'cta', { opcoes: [] })] },
+  };
+  const videoEmbed = url => {
+    const s = String(url || '').trim();
+    let m = s.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})(?:[?&#].*)?$/);
+    if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}`;
+    m = s.match(/^https:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d{1,12})(?:[?#].*)?$/);
+    return m ? `https://player.vimeo.com/video/${m[1]}` : null;
+  };
+  const val = (b, k) => b.campos?.[k] ?? TIPOS[b.tipo].campos.find(c => c.key === k)?.padrao ?? '';
+  const img = (key, altKey, src, alt, label) =>
+    `<img src="${A(safeSrc(String(src ?? '')) || FOTO[0].padrao)}" alt="${A(alt)}" loading="lazy" data-edit-img="${key}" data-edit-alt="${altKey}" data-label="${A(label)}">`;
+  const RENDER = {
+    'texto': (b, id) => `<div class="wrap blk-texto rv"><h2 data-edit="${id}.titulo" data-label="Título">${H(val(b, 'titulo'))}</h2><p data-edit="${id}.texto" data-label="Parágrafo">${H(val(b, 'texto'))}</p></div>`,
+    'texto-imagem': (b, id) => `<div class="wrap blk-ti${val(b, 'lado') === 'direita' ? ' direita' : ''} rv"><figure>${img(`${id}.imagem`, `${id}.alt`, val(b, 'imagem'), val(b, 'alt'), 'Imagem')}</figure><div><h2 data-edit="${id}.titulo" data-label="Título">${H(val(b, 'titulo'))}</h2><p data-edit="${id}.texto" data-label="Parágrafo">${H(val(b, 'texto'))}</p></div></div>`,
+    'imagem': (b, id) => `<figure class="wrap blk-img rv">${img(`${id}.imagem`, `${id}.alt`, val(b, 'imagem'), val(b, 'alt'), 'Imagem')}<figcaption data-edit="${id}.legenda" data-label="Legenda">${H(val(b, 'legenda'))}</figcaption></figure>`,
+    'galeria': (b, id) => { const fotos = (Array.isArray(val(b, 'fotos')) ? val(b, 'fotos') : []).slice(0, 8);
+      return `<div class="wrap rv"><h2 class="blk-h" data-edit="${id}.titulo" data-label="Título">${H(val(b, 'titulo'))}</h2><div class="blk-gal">${fotos.map((f, i) => `<figure>${img(`${id}.fotos.${i}.imagem`, `${id}.fotos.${i}.alt`, f?.imagem, f?.alt, `Foto ${i + 1}`)}<figcaption data-edit="${id}.fotos.${i}.legenda" data-label="Foto ${i + 1} — legenda">${H(f?.legenda)}</figcaption></figure>`).join('')}</div></div>`; },
+    'citacao': (b, id) => `<figure class="wrap blk-cit rv"><blockquote data-edit="${id}.texto" data-label="Citação">${H(val(b, 'texto'))}</blockquote><figcaption><b data-edit="${id}.autor" data-label="Autor">${H(val(b, 'autor'))}</b> <span data-edit="${id}.papel" data-label="Cidade ou profissão">${H(val(b, 'papel'))}</span></figcaption></figure>`,
+    'cta': (b, id) => `<div class="wrap"><div class="cta blk-cta rv"><div><h2 data-edit="${id}.titulo" data-label="Título">${H(val(b, 'titulo'))}</h2><p data-edit="${id}.texto" data-label="Texto">${H(val(b, 'texto'))}</p></div><div><a class="btn" href="${A(safeHref(String(val(b, 'link'))) || '#')}" data-edit-href="${id}.link" data-label="Link do botão"><span data-edit="${id}.botao" data-label="Texto do botão">${H(val(b, 'botao'))}</span> <span class="arr" aria-hidden="true">→</span></a></div></div></div>`,
+    'faq': (b, id) => { const itens = (Array.isArray(val(b, 'itens')) ? val(b, 'itens') : []).slice(0, 20);
+      return `<div class="wrap blk-faq rv"><h2 class="blk-h" data-edit="${id}.titulo" data-label="Título">${H(val(b, 'titulo'))}</h2>${itens.map((q, i) => `<details><summary><span data-edit="${id}.itens.${i}.pergunta" data-label="Pergunta ${i + 1}">${H(q?.pergunta)}</span></summary><p data-edit="${id}.itens.${i}.resposta" data-label="Resposta ${i + 1}">${H(q?.resposta)}</p></details>`).join('')}</div>`; },
+    'video': (b, id) => { const src = videoEmbed(val(b, 'url'));
+      return `<div class="wrap blk-video rv">${val(b, 'titulo') ? `<h2 class="blk-h" data-edit="${id}.titulo" data-label="Título">${H(val(b, 'titulo'))}</h2>` : ''}<div class="frame">${src ? `<iframe src="${src}" title="${A(val(b, 'titulo') || 'Vídeo')}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` : '<p class="vazio">Cole um link do YouTube ou do Vimeo.</p>'}</div>${val(b, 'legenda') ? `<p class="leg" data-edit="${id}.legenda" data-label="Legenda">${H(val(b, 'legenda'))}</p>` : ''}</div>`; },
+    'espaco': b => `<div class="blk-espaco" style="height:${Math.min(400, Math.max(0, parseInt(val(b, 'altura'), 10) || 0))}px"></div>`,
+    'divisor': () => `<div class="wrap blk-div" role="separator"><span class="mark" style="--s:.018" aria-hidden="true"></span></div>`,
+  };
+  let blocos = [];                 // estado atual: [{id, tipo, campos}]
+  const templates = new Map();     // HTML de fábrica de cada seção original (para "copia")
+  const setPath = (obj, path, v) => {
+    const ks = path.split('.'); let o = obj;
+    for (let i = 0; i < ks.length - 1; i++) {
+      if (/^(__proto__|constructor|prototype)$/.test(ks[i])) return;
+      o = o[ks[i]] ??= /^\d+$/.test(ks[i + 1]) ? [] : {};
+      if (typeof o !== 'object') return;
+    }
+    if (!/^(__proto__|constructor|prototype)$/.test(ks.at(-1))) o[ks.at(-1)] = v;
+  };
+  function renderBloco(b) {
+    let el;
+    if (b.tipo === 'copia') {
+      const tpl = templates.get(b.campos?.origem);
+      if (!tpl) return null;
+      el = tpl.cloneNode(true);
+      [el, ...el.querySelectorAll('[id],[aria-labelledby]')].forEach(n => { n.removeAttribute('id'); n.removeAttribute('aria-labelledby'); });
+      el.querySelectorAll(FIELD).forEach(n => ['edit', 'editHref', 'editImg', 'editAlt'].forEach(a => { if (n.dataset[a]) n.dataset[a] = `${b.id}.${n.dataset[a]}`; }));
+      el.dataset.origem = b.campos.origem;
+      el.dataset.label = `Cópia de ${tpl.dataset.label || b.campos.origem}`;
+    } else {
+      el = document.createElement('section');
+      el.className = `blk blk--${b.tipo}`;
+      el.innerHTML = RENDER[b.tipo](b, b.id);
+      el.dataset.label = TIPOS[b.tipo].label;
+    }
+    el.dataset.section = b.id;
+    el.dataset.bloco = b.tipo;
+    el.querySelectorAll('.rv').forEach(n => n.classList.add('in'));
+    return el;
+  }
+  // Atualiza o estado dos blocos; devolve os ids que precisam de (re)render.
+  function syncBlocos(lista) {
+    const limpa = lista.filter(b => isObj(b) && BLOCK_ID_RE.test(b.id) && TIPOS[b.tipo])
+      .map(b => ({ id: b.id, tipo: b.tipo, campos: isObj(b.campos) ? structuredClone(b.campos) : {} }));
+    limpa.forEach(b => TIPOS[b.tipo].campos.forEach(c => {   // listas: corta no máximo do tipo
+      if (c.tipo === 'lista' && Array.isArray(b.campos[c.key])) b.campos[c.key] = b.campos[c.key].slice(0, c.max);
+    }));
+    const ids = new Set(limpa.map(b => b.id));
+    main.querySelectorAll(':scope > [data-bloco]').forEach(el => ids.has(el.dataset.section) || el.remove());
+    const antes = new Map(blocos.map(b => [b.id, b]));
+    blocos = limpa;
+    // "copia" só re-clona quando muda a origem (preserva valores já aplicados no DOM)
+    return new Set(limpa.filter(b => { const o = antes.get(b.id);
+      return !sectionEl(b.id) || b.tipo !== 'copia' || o?.tipo !== 'copia' || o.campos?.origem !== b.campos?.origem; }).map(b => b.id));
+  }
+  function renderIds(ids) {
+    blocos.forEach(b => {
+      if (!ids.has(b.id)) return;
+      const el = renderBloco(b); if (!el) return;
+      const cur = sectionEl(b.id);
+      if (cur) { el.hidden = cur.hidden; cur.replaceWith(el); } else main.append(el);
+    });
+  }
+
+  // ---------- schema ----------
+  let fabrica = null, ordemPadrao = []; // foto de fábrica, tirada antes do localStorage
+  const camposDoDom = (sec, seen, prefixo = '') => {
+    const campos = [];
+    const add = (key, label, tipo, valor) => {
+      if (!key || seen.has(key)) return; seen.add(key);
+      const k0 = prefixo && key.startsWith(prefixo) ? key.slice(prefixo.length) : key;
+      campos.push({ key, label, tipo, valor, padrao: fabrica ? fabrica[k0] : valor });
+    };
+    sec.querySelectorAll(FIELD).forEach(el => {
+      const d = el.dataset;
+      if (d.editImg) {
+        add(d.editImg, labelFor('data-edit-img', d.editImg), 'imagem', el.getAttribute('src'));
+        if (d.editAlt) add(d.editAlt, `${labelFor('data-edit-img', d.editImg)} — descrição (alt)`, 'texto', el.alt);
+      } else if (d.editAlt) add(d.editAlt, labelFor('data-edit-alt', d.editAlt), 'texto', el.alt);
+      if (d.editHref) add(d.editHref, labelFor('data-edit-href', d.editHref), 'link', el.getAttribute('href'));
+      if (d.edit) add(d.edit, labelFor('data-edit', d.edit), d.tipo || (LONG.has(el.tagName) ? 'textoLongo' : 'texto'), readText(el));
+    });
+    return campos;
+  };
+  function schema() {
+    const seen = new Set();
+    const out = sections().map(sec => {
+      const id = sec.dataset.section, b = blocos.find(x => x.id === id);
+      const base = { id, label: sec.dataset.label || id };
+      if (!b) return { ...base, campos: camposDoDom(sec, seen) };
+      if (b.tipo === 'copia') return { ...base, bloco: 'copia', origem: b.campos.origem, campos: camposDoDom(sec, seen, `${id}.`) };
+      return { ...base, bloco: b.tipo, campos: structuredClone(TIPOS[b.tipo].campos).map(c => ({ ...c, key: `${id}.${c.key}`, valor: structuredClone(val(b, c.key.split('.').pop())) })) };
+    });
+    out.ordemPadrao = [...ordemPadrao]; // propriedades extras: o array continua o mesmo formato
+    out.blocos = structuredClone(blocos);
+    return out;
+  }
+  const tiposDeBloco = () => Object.entries(TIPOS).map(([tipo, t]) => ({
+    tipo, label: t.label, icone: t.icone,
+    campos: structuredClone(t.campos).map(c => tipo === 'copia' ? { ...c, opcoes: [...ordemPadrao] } : c),
+  }));
+
+  // ---------- aplicar ----------
+  let ultimoEstilos = null;
+  function aplicar(dados = {}) {
+    if (!isObj(dados)) return;
+    const { ordem, ocultas, valores, estilos } = dados;
+    // Valores que pertencem a blocos (não-cópia) mudam o estado do bloco e pedem novo render.
+    const forcar = Array.isArray(dados.blocos) ? syncBlocos(dados.blocos) : new Set();
+    const domValores = {};
+    if (isObj(valores)) for (const [key, v] of Object.entries(valores)) {
+      if (v == null || !KEY_RE.test(key)) continue;
+      const b = blocos.find(x => key.startsWith(`${x.id}.`) && x.tipo !== 'copia');
+      if (!b) { domValores[key] = v; continue; }
+      const path = key.slice(b.id.length + 1), top = path.split('.')[0];
+      if (path.includes('.') && b.campos[top] === undefined)   // lista ainda no padrão: parte da cópia do padrão
+        b.campos[top] = structuredClone(TIPOS[b.tipo].campos.find(c => c.key === top)?.padrao ?? {});
+      setPath(b.campos, path, v); forcar.add(b.id);
+    }
+    if (forcar.size) renderIds(forcar);
+    const movable = [...main.querySelectorAll(':scope > [data-section]')];
+    if (Array.isArray(ordem)) {
+      const byId = Object.fromEntries(movable.map(s => [s.dataset.section, s]));
+      const listed = ordem.map(id => byId[id]).filter(Boolean);
+      [...listed, ...movable.filter(s => !listed.includes(s))].forEach(s => main.append(s));
+    }
+    if (Array.isArray(ocultas)) movable.forEach(s => { s.hidden = ocultas.includes(s.dataset.section); });
+    for (const [key, v] of Object.entries(domValores)) {
+      const k = CSS.escape(key);
+      document.querySelectorAll(`[data-edit="${k}"]`).forEach(el => setText(el, v));
+      const href = safeHref(String(v));
+      if (href) document.querySelectorAll(`[data-edit-href="${k}"]`).forEach(el => el.setAttribute('href', href));
+      const src = safeSrc(String(v));
+      if (src) document.querySelectorAll(`[data-edit-img="${k}"]`).forEach(el => { el.src = src; el.removeAttribute('srcset'); });
+      document.querySelectorAll(`[data-edit-alt="${k}"]`).forEach(el => { el.alt = String(v); });
+    }
+    // O número do WhatsApp do rodapé vale para todos os links wa.me (CTA, botão flutuante, cards).
+    const num = String(domValores['rodape.whatsapp'] || '').match(/wa\.me\/(\d{8,15})/)?.[1];
+    if (num) document.querySelectorAll('a[href*="wa.me/"]').forEach(a => { a.href = a.getAttribute('href').replace(/wa\.me\/\d+/, `wa.me/${num}`); });
+    if (estilos !== undefined) ultimoEstilos = estilos;
+    styleTag.textContent = cssFor(ultimoEstilos);   // regerado sempre: seletores dependem das seções existentes
+    // Revelação: seção movida/mostrada não pode ficar presa em opacity 0.
+    document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+    edicao.reposicionar();
+  }
+
+  // ---------- 3. Modo de edição (iframe do admin) ----------
+  const edicao = (() => {
+    let ligado = false, selecionado = null, editando = null;
+    const ui = document.createElement('div');
+    ui.className = 'rt-ui'; ui.hidden = true;
+    ui.innerHTML = '<div class="rt-box rt-hover"><span class="rt-tag"></span></div><div class="rt-box rt-sel"><span class="rt-tag"></span></div>' +
+      '<div class="rt-bar" role="toolbar" aria-label="Ações da seção"><button type="button" data-acao="subir" aria-label="Subir seção">↑</button><button type="button" data-acao="descer" aria-label="Descer seção">↓</button><button type="button" data-acao="duplicar" aria-label="Duplicar seção">⧉</button><button type="button" data-acao="excluir" aria-label="Excluir seção">✕</button></div>';
+    document.body.append(ui);
+    const [boxHover, boxSel] = ui.querySelectorAll('.rt-box'), bar = ui.querySelector('.rt-bar');
+    const enviar = msg => parent.postMessage(msg, location.origin);
+    const alvoDe = el => {
+      const sec = el.closest('[data-section]');
+      if (!sec) return null;
+      const secao = sec.dataset.section;
+      const item = el.closest('[data-edit],[data-edit-img],[data-edit-href]');
+      if (item && sec.contains(item)) {
+        if (item.dataset.editImg) return { el: item, alvo: item.dataset.editImg, tipo: 'imagem', secao };
+        if (item.dataset.edit) {
+          const link = item.closest('[data-edit-href]')?.dataset.editHref;
+          return { el: item, alvo: item.dataset.edit, tipo: 'texto', secao, ...(link && { link }) };
+        }
+        return { el: item, alvo: item.dataset.editHref, tipo: 'link', secao };
+      }
+      return { el: sec, alvo: secao, tipo: sec.dataset.bloco ? 'bloco' : 'secao', secao };
+    };
+    const labelDe = el => el.dataset.label || el.closest('[data-section]')?.dataset.label || '';
+    const pos = (box, el) => {
+      if (!el || !el.isConnected || el.closest('[hidden]')) { box.style.display = 'none'; return null; }
+      const r = el.getBoundingClientRect();
+      Object.assign(box.style, { display: 'block', top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px` });
+      const tag = box.querySelector('.rt-tag');
+      tag.textContent = labelDe(el);
+      tag.style.top = r.top < 96 ? '2px' : '-24px';   // perto do topo: etiqueta por dentro (header fixo)
+      return r;
+    };
+    function reposicionar() {
+      if (!ligado) return;
+      if (selecionado && !selecionado.el.isConnected) selecionar(selecionado.alvo, false);   // re-render trocou o nó
+      pos(boxSel, selecionado?.el);
+      const sec = selecionado && document.querySelector(`main > [data-section="${CSS.escape(selecionado.secao)}"]`);
+      const r = sec && !sec.hidden ? sec.getBoundingClientRect() : null;
+      bar.style.display = r ? 'flex' : 'none';
+      if (r) Object.assign(bar.style, { top: `${Math.max(76, r.top + 8)}px`, left: `${Math.min(innerWidth - 180, r.right - 172)}px` });
+    }
+    function selecionar(alvo, avisar = true) {
+      if (typeof alvo !== 'string' || !KEY_RE.test(alvo)) return;
+      const k = CSS.escape(alvo);
+      const el = document.querySelector(`[data-section="${k}"],[data-edit="${k}"],[data-edit-img="${k}"],[data-edit-href="${k}"]`);
+      selecionado = !el ? null : el.dataset.section === alvo
+        ? { el, alvo, tipo: el.dataset.bloco ? 'bloco' : 'secao', secao: alvo }
+        : alvoDe(el);
+      if (selecionado && avisar) { const { el: _, ...msg } = selecionado; enviar({ type: 'rt-home-selecao', ...msg }); }
+      reposicionar();
+    }
+    const fimEdicao = (salvar) => {
+      if (!editando) return;
+      const { el, antes } = editando; editando = null;
+      el.removeAttribute('contenteditable');
+      if (!salvar) { setText(el, antes); return; }
+      const valor = readText(el);
+      setText(el, valor);
+      if (valor !== antes) enviar({ type: 'rt-home-edit', key: el.dataset.edit, valor });
+    };
+    const on = (t, fn, opt) => document.addEventListener(t, e => ligado && fn(e), opt);
+    on('mouseover', e => { if (editando) return; const a = alvoDe(e.target); pos(boxHover, a?.el); });
+    on('mouseout', e => { if (!e.relatedTarget) boxHover.style.display = 'none'; });
+    on('click', e => {
+      if (e.target.closest('.rt-bar')) {
+        const acao = e.target.closest('[data-acao]')?.dataset.acao;
+        if (acao && selecionado) enviar({ type: 'rt-home-acao', acao, alvo: selecionado.secao });
+        e.preventDefault(); return;
+      }
+      if (editando?.el.contains(e.target)) return;
+      e.preventDefault(); e.stopPropagation();       // links e botões não navegam no modo de edição
+      const a = alvoDe(e.target);
+      if (a) { selecionado = a; const { el: _, ...msg } = a; enviar({ type: 'rt-home-selecao', ...msg }); reposicionar(); }
+    }, true);
+    on('submit', e => e.preventDefault(), true);
+    on('dblclick', e => {
+      const el = e.target.closest('[data-edit]');
+      if (!el || editando) return;
+      e.preventDefault();
+      editando = { el, antes: readText(el) };
+      try { el.contentEditable = 'plaintext-only'; } catch { el.contentEditable = 'true'; }
+      if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
+      el.focus();
+      getSelection().selectAllChildren(el);
+    });
+    on('paste', e => {
+      if (!editando?.el.contains(e.target)) return;
+      e.preventDefault();                              // colagem só como texto puro
+      document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+    }, true);
+    on('drop', e => { if (editando) e.preventDefault(); }, true);
+    on('keydown', e => {
+      if (!editando) return;
+      const longo = editando.el.dataset.tipo === 'textoLongo' || (!editando.el.dataset.tipo && LONG.has(editando.el.tagName));
+      if (e.key === 'Escape') { e.preventDefault(); fimEdicao(false); }
+      else if (e.key === 'Enter' && !(longo && e.shiftKey)) { e.preventDefault(); editando.el.blur(); }
+    }, true);
+    on('focusout', e => { if (editando?.el === e.target) fimEdicao(true); }, true);
+    addEventListener('scroll', reposicionar, { passive: true });
+    addEventListener('resize', reposicionar);
+    return {
+      reposicionar, selecionar,
+      modo(v) {
+        ligado = !!v;
+        if (!ligado) { fimEdicao(true); selecionado = null; }
+        ui.hidden = !ligado;
+        document.documentElement.classList.toggle('rt-edit', ligado);
+        boxHover.style.display = boxSel.style.display = 'none';
+        reposicionar();
+      },
+      get ligado() { return ligado; },
+    };
+  })();
+
+  // ---------- boot ----------
+  const fromStorage = raw => { try { raw && aplicar(JSON.parse(raw)); } catch (err) { console.warn('rt-home inválido', err); } };
+  ordemPadrao = [...main.querySelectorAll(':scope > [data-section]')].map(s => s.dataset.section);
+  ordemPadrao.forEach(id => templates.set(id, sectionEl(id).cloneNode(true)));
+  fabrica = Object.fromEntries(schema().flatMap(sec => sec.campos.map(c => [c.key, c.valor])));
+  window.RT_HOME = {
+    versao: 2, schema, aplicar, tiposDeBloco,
+    get ordemPadrao() { return [...ordemPadrao]; },
+    get fontes() { return Object.keys(FONTES); },
+    get propriedades() { return Object.keys(PROPS); },
+    modo: v => edicao.modo(v), selecionar: alvo => edicao.selecionar(alvo, false),
+  };
+  fromStorage(localStorage.getItem('rt-home'));
+  addEventListener('storage', e => e.key === 'rt-home' && fromStorage(e.newValue));
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || !isObj(e.data) || typeof e.data.type !== 'string') return;
+    const d = e.data;
+    if (d.type === 'rt-home-preview' && isObj(d.dados)) aplicar(d.dados);
+    else if (d.type === 'rt-home-modo' && typeof d.avancado === 'boolean') edicao.modo(d.avancado);
+    else if (d.type === 'rt-home-selecionar' && typeof d.alvo === 'string') edicao.selecionar(d.alvo, false);
+  });
+})();
+</script>
+</body>
+</html>

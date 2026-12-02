@@ -1,0 +1,8 @@
+# Copie para .dev.vars (não versionado) e preencha. Nunca coloque valores reais aqui.
+# Turnstile em dev: use as chaves de teste públicas da Cloudflare (docs do Turnstile, "testing").
+NEXTJS_ENV=
+SESSION_SECRET=
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+ADMIN_PASSWORD_HASH=
+RATE_LIMIT_SALT=

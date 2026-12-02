@@ -1,0 +1,21 @@
+/* Tokens Washi (docs/pages/opcao-2-washi/index.html). Só variáveis: valem no site e no painel. */
+:root {
+  --washi: #f4f1ea;
+  --washi-2: #ebe6db;
+  --sumi: #1a1a1a;
+  --sumi-2: #4a4743;
+  --sumi-3: #8a857c;
+  --line: rgba(26, 26, 26, 0.14);
+  --hanko: #b3261e;
+  --hanko-2: #e0786f;
+  --on-dark-2: #b9b3a8;
+  --on-dark-3: #8f897f;
+  --serif: var(--font-serif), "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  --sans: var(--font-sans), "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad: clamp(20px, 5vw, 72px);
+  --max: 1240px;
+  --header-h: 68px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-float: 0 8px 24px rgba(26, 26, 26, 0.2);
+  --shadow-bar: 0 6px 20px rgba(26, 26, 26, 0.25);
+}

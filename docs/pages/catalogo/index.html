@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo — R. Tateishi — Cutelaria Artesanal</title>
+<meta name="description" content="Catálogo de facas artesanais R. Tateishi: gyuto, santoku, nakiri, petty, yanagiba, churrasco e campo. Peças disponíveis e sob encomenda.">
+<link rel="stylesheet" href="collie-lib://fonts/css?family=Manrope">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&display=swap">
+<style>
+/* ===== Base Washi (copiada de opcao-2-washi) ===== */
+:root{
+  --washi:#f4f1ea; --washi-2:#ebe6db; --sumi:#1a1a1a; --sumi-2:#4a4743; --sumi-3:#8a857c;
+  --line:rgba(26,26,26,.14); --hanko:#b3261e;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
+  --sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--washi);color:var(--sumi);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(26,26,26,.035) 1px,transparent 1px);background-size:3px 3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sumi);color:var(--washi);padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--hanko);outline-offset:3px}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sumi-3);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--sumi);background:var(--sumi);color:var(--washi);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.btn:hover{background:transparent;color:var(--sumi)}
+.btn.ghost{background:transparent;color:var(--sumi)}
+.btn.ghost:hover{background:var(--sumi);color:var(--washi)}
+
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px/1 var(--serif);letter-spacing:.04em}
+.mark{--s:.025;display:block;flex:none;background:url(../assets/logo-claro.png) no-repeat calc(-922px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(880px*var(--s));height:calc(1536px*var(--s));mix-blend-mode:multiply}
+.logo .name{display:flex;flex-direction:column;gap:5px}
+.logo .name small{font:600 9px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sumi-3)}
+.lockup{--s:.11;display:block;background:url(../assets/logo-claro.png) no-repeat calc(-300px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(2081px*var(--s));height:calc(2251px*var(--s));mix-blend-mode:multiply}
+.menu{display:none;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:var(--sumi-2);position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--hanko);transition:width .3s var(--ease)}
+.menu a:hover::after,.menu a[aria-current]::after{width:100%}
+.menu a[aria-current]{color:var(--sumi)}
+.nav-cta{display:none}
+.burger{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:22px;height:1px;background:var(--sumi);box-shadow:0 -6px 0 var(--sumi),0 6px 0 var(--sumi);transition:.3s}
+.burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+.drawer{position:fixed;inset:68px 0 0;background:var(--washi);padding:32px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer li{border-bottom:1px solid var(--line)}
+.drawer a{display:flex;justify-content:space-between;padding:18px 0;text-decoration:none;font:500 22px/1 var(--serif)}
+.drawer a small{font:12px var(--sans);color:var(--sumi-3)}
+.drawer a[aria-current]{color:var(--hanko)}
+@media(min-width:960px){.menu,.nav-cta{display:flex}.burger,.drawer{display:none}}
+
+footer{border-top:1px solid var(--line);padding-block:56px 32px;font-size:14px;margin-top:clamp(72px,10vw,120px)}
+.f-grid{display:grid;gap:40px}
+.f-grid h2{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sumi-3);margin:0 0 16px}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f-grid a{text-decoration:none;color:var(--sumi-2)}
+.f-grid a:hover{color:var(--hanko)}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.social a:hover{border-color:var(--sumi);background:var(--sumi);color:var(--washi)}
+.social svg{width:18px;height:18px}
+.f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--sumi-3)}
+@media(min-width:800px){.f-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:var(--sumi);color:var(--washi);display:grid;place-items:center;box-shadow:0 8px 24px rgba(26,26,26,.2);transition:transform .3s var(--ease),background .3s}
+.float-wa:hover{transform:scale(1.06);background:var(--hanko)}
+.float-wa svg{width:24px;height:24px}
+
+/* card (padrão da home) */
+.card{position:relative;display:flex;flex-direction:column;min-width:0}
+.card .media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--washi-2)}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card .media .k{position:absolute;inset:0;display:grid;place-items:center;font:400 64px/1 var(--serif);color:var(--sumi-3)}
+.card:hover .media img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;left:14px;background:var(--washi);font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 9px}
+.tag.red{background:var(--hanko);color:var(--washi)}
+.tag.dark{background:var(--sumi);color:var(--washi)}
+.card .body{padding-top:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:22px}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card:hover h3 a{color:var(--hanko)}
+.card .jp{font:400 13px var(--serif);color:var(--sumi-3);white-space:nowrap}
+.card .meta{font-size:13px;color:var(--sumi-2);padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price{font:600 20px/1 var(--serif)}
+.price small{display:block;font:500 11px/1.4 var(--sans);color:var(--sumi-3);letter-spacing:.04em}
+.products{display:grid;gap:44px 28px}
+@media(min-width:600px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Catálogo ===== */
+.page-head{padding:calc(68px + clamp(36px,6vw,72px)) 0 clamp(28px,4vw,48px);display:grid;gap:18px}
+.page-head h1{font-size:clamp(38px,6.4vw,76px)}
+.page-head h1 span{font:400 .42em var(--serif);color:var(--hanko);margin-left:12px;letter-spacing:.2em;vertical-align:middle}
+.page-head p{color:var(--sumi-2);max-width:56ch}
+
+.toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;padding-block:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:20;background:rgba(244,241,234,.95);backdrop-filter:blur(8px)}
+.search{grid-column:1/-1;position:relative}
+.search input{width:100%;height:46px;padding:0 14px 0 40px;border:1px solid var(--line);background:#fbf9f4;font:15px var(--sans);color:var(--sumi)}
+.search input:focus{border-color:var(--sumi);outline:none}
+.search svg{position:absolute;left:13px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--sumi-3)}
+.sel{height:46px;padding:0 34px 0 12px;border:1px solid var(--line);background:#fbf9f4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a4743'/%3E%3C/svg%3E") no-repeat right 12px center;font:14px var(--sans);color:var(--sumi);appearance:none;max-width:100%}
+.sel:focus{border-color:var(--sumi);outline:none}
+.sort{display:flex;align-items:center;gap:8px;justify-self:end}
+.sort label{font-size:12px;color:var(--sumi-3);letter-spacing:.06em}
+.open-filters{height:46px;display:inline-flex;align-items:center;gap:10px;padding:0 16px;border:1px solid var(--sumi);background:transparent;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--sumi)}
+.open-filters b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--hanko);color:var(--washi);font-size:11px;letter-spacing:0}
+.open-filters b:empty{display:none}
+
+.layout{display:grid;gap:32px;padding-top:28px}
+.status-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:28px;font-size:14px;color:var(--sumi-2)}
+.status-line strong{font:600 18px var(--serif);color:var(--sumi)}
+.linkbtn{border:0;background:none;padding:6px 0;font:500 13px var(--sans);color:var(--sumi-2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);cursor:pointer}
+.linkbtn:hover{color:var(--hanko);text-decoration-color:var(--hanko)}
+
+/* painel de filtros: gaveta no celular, coluna no desktop */
+.filters{position:fixed;inset:0;z-index:60;background:var(--washi);display:flex;flex-direction:column;transform:translateX(-100%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.filters.open{transform:none;visibility:visible;transition:transform .35s var(--ease),visibility 0s} /* visível já no início: permite focar */
+.f-head{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+.f-head h2{font-size:22px}
+.f-close{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--sumi)}
+.f-body{flex:1;overflow:auto;padding:8px var(--pad) 24px}
+.f-foot{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:16px var(--pad);border-top:1px solid var(--line)}
+fieldset{border:0;margin:0;padding:22px 0;border-bottom:1px solid var(--line);min-width:0}
+legend{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sumi-3);padding:0;margin-bottom:14px;float:left;width:100%}
+legend+*{clear:both}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);font-size:14px;color:var(--sumi-2);transition:.2s var(--ease)}
+.chip span small{font-size:11px;color:var(--sumi-3)}
+.chip:hover span{border-color:var(--sumi)}
+.chip input:checked+span{background:var(--sumi);border-color:var(--sumi);color:var(--washi)}
+.chip input:checked+span small{color:#b9b3a8}
+.chip input:focus-visible+span{outline:2px solid var(--hanko);outline-offset:2px}
+.filters .sel{width:100%}
+body.lock{overflow:hidden}
+@media(min-width:960px){
+  .toolbar{grid-template-columns:1fr auto;align-items:center}
+  .search{grid-column:auto;max-width:420px}
+  .open-filters,.f-head .f-close,.f-foot{display:none}
+  .layout{grid-template-columns:240px 1fr;gap:48px}
+  .filters{position:sticky;top:calc(68px + 80px);inset:auto;align-self:start;z-index:auto;background:none;transform:none;visibility:visible;transition:none;max-height:calc(100vh - 160px)}
+  .f-head{height:auto;padding:0 0 14px}
+  .f-head h2{font-size:18px}
+  .f-body{padding:0}
+  .products{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1180px){.products{grid-template-columns:repeat(3,1fr)}}
+
+.empty{border:1px solid var(--line);padding:clamp(32px,6vw,64px);text-align:center;display:grid;justify-items:center;gap:16px}
+.empty .k{font:400 56px/1 var(--serif);color:var(--hanko)}
+.empty h2{font-size:clamp(24px,3vw,32px)}
+.empty p{color:var(--sumi-2);max-width:44ch}
+.empty .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Principal">
+    <a href="../opcao-2-washi/index.html" class="logo" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="mark" style="--s:.026" aria-hidden="true"></span><span class="name">R. Tateishi<small>Cutelaria Artesanal</small></span></a>
+    <ul class="menu">
+      <li><a href="../opcao-2-washi/index.html">Início</a></li>
+      <li><a href="../catalogo/index.html" aria-current="page">Catálogo</a></li>
+      <li><a href="../portfolio/index.html">Portfólio</a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro</a></li>
+      <li><a href="../orcamento/index.html">Orçamento</a></li>
+    </ul>
+    <a class="btn nav-cta" href="../orcamento/index.html">Encomendar</a>
+    <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </nav>
+  <div class="drawer" id="drawer">
+    <ul>
+      <li><a href="../opcao-2-washi/index.html">Início <small>01</small></a></li>
+      <li><a href="../catalogo/index.html" aria-current="page">Catálogo <small>02</small></a></li>
+      <li><a href="../portfolio/index.html">Portfólio <small>03</small></a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro <small>04</small></a></li>
+      <li><a href="../orcamento/index.html">Orçamento <small>05</small></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">Facas forjadas à mão</span>
+      <h1>Catálogo <span lang="ja" aria-hidden="true">刃物</span></h1>
+      <p>Peças prontas para envio e modelos feitos sob encomenda. Cada faca é única: o acabamento e o desenho do aço variam de uma para outra.</p>
+    </div>
+  </div>
+
+  <form id="f" role="search" aria-label="Filtrar facas" onsubmit="return false">
+    <div class="toolbar wrap">
+      <div class="search">
+        <label class="sr" for="q">Buscar facas</label>
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" name="q" type="search" placeholder="Buscar por nome, aço, cabo…" autocomplete="off" maxlength="60">
+      </div>
+      <button class="open-filters" type="button" aria-expanded="false" aria-controls="filtros">Filtros <b id="nfil"></b></button>
+      <div class="sort">
+        <label for="ordem">Ordenar</label>
+        <select class="sel" id="ordem" name="ordem">
+          <option value="recentes">Mais recentes</option>
+          <option value="preco-asc">Menor preço</option>
+          <option value="preco-desc">Maior preço</option>
+          <option value="comp-asc">Menor comprimento</option>
+          <option value="comp-desc">Maior comprimento</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="layout wrap">
+      <aside class="filters" id="filtros" aria-labelledby="filtros-t">
+        <div class="f-head">
+          <h2 id="filtros-t" tabindex="-1">Filtros</h2>
+          <button class="f-close" type="button" aria-label="Fechar filtros">×</button>
+        </div>
+        <div class="f-body">
+          <fieldset><legend>Tipo</legend><div class="chips" id="f-tipo"></div></fieldset>
+          <fieldset><legend>Disponibilidade</legend><div class="chips" id="f-status"></div></fieldset>
+          <fieldset><legend>Comprimento da lâmina</legend><div class="chips" id="f-comp"></div></fieldset>
+          <fieldset>
+            <legend><label for="aco">Aço</label></legend>
+            <select class="sel" id="aco" name="aco"></select>
+          </fieldset>
+        </div>
+        <div class="f-foot">
+          <button class="btn ghost" type="button" data-clear>Limpar</button>
+          <button class="btn" type="button" id="ver">Ver facas</button>
+        </div>
+      </aside>
+
+      <section aria-labelledby="res-t">
+        <h2 id="res-t" class="sr">Resultados</h2>
+        <div class="status-line">
+          <p id="count" aria-live="polite" aria-atomic="true"></p>
+          <button class="linkbtn" type="button" data-clear hidden>Limpar filtros</button>
+        </div>
+        <div class="products" id="grid"></div>
+        <div class="empty" id="empty" hidden>
+          <span class="k" lang="ja" aria-hidden="true">無</span>
+          <h2>Nenhuma faca com esses filtros</h2>
+          <p>Não achou o que procura? Cada peça pode ser feita sob medida: escolha o tipo, o aço e o cabo.</p>
+          <div class="actions">
+            <a class="btn" href="../orcamento/index.html">Pedir um orçamento <span aria-hidden="true">→</span></a>
+            <button class="btn ghost" type="button" data-clear>Limpar filtros</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="../opcao-2-washi/index.html" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="lockup" role="img" aria-label="Logo R. Tateishi — Cutelaria Artesanal"></span></a>
+        <p style="color:var(--sumi-3);margin-top:16px;max-width:34ch">Facas forjadas à mão no Brasil. Inspiração japonesa, alma de fogo de chão.</p>
+        <div class="social">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><h2>Facas</h2><ul>
+        <li><a href="../catalogo/index.html?tipo=Santoku">Santoku</a></li>
+        <li><a href="../catalogo/index.html?tipo=Gyuto">Gyuto</a></li>
+        <li><a href="../catalogo/index.html?tipo=Churrasco">Churrasco</a></li>
+        <li><a href="../catalogo/index.html">Todo o catálogo</a></li>
+      </ul></div>
+      <div><h2>Oficina</h2><ul>
+        <li><a href="../cuteleiro/index.html">O cuteleiro</a></li>
+        <li><a href="../portfolio/index.html">Portfólio</a></li>
+        <li><a href="../orcamento/index.html">Orçamento</a></li>
+      </ul></div>
+      <div><h2>Contato</h2><ul>
+        <li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener">@rtateishi.cutelaria</a></li>
+        <li><a href="mailto:contato@exemplo.com.br">contato@exemplo.com.br</a></li>
+        <li><span style="color:var(--sumi-3)">Atendimento seg–sex</span></li>
+      </ul></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr">2026</span> R. Tateishi — Cutelaria Artesanal. Feito à mão.</span><span lang="ja">立石</span></div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script src="../assets/catalogo.js"></script>
+<script>
+// ---- dados (CONTRATO.md) ----
+let RT_CATALOGO;
+try { RT_CATALOGO = JSON.parse(localStorage.getItem('rt-catalogo') || 'null'); } catch { RT_CATALOGO = null; }
+if (!Array.isArray(RT_CATALOGO)) RT_CATALOGO = window.RT_CATALOGO_PADRAO || [];
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeSrc = v => typeof v === 'string' && /^(https?:|data:image\/|\.{0,2}\/|[\w.-]+\/)/i.test(v.trim()) ? v.trim() : '';
+const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const BRL = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
+const JP = {Gyuto:'牛刀',Santoku:'三徳',Nakiri:'菜切',Petty:'ペティ',Bunka:'文化',Kiritsuke:'切付',Yanagiba:'柳刃',Churrasco:'炎',Campo:'鋼','Sob encomenda':'誂'};
+const TIPOS = Object.keys(JP); // ordem do contrato
+const STATUS = {disponivel:'Disponível', encomenda:'Sob encomenda'};
+const COMP = {'ate-150':['Até 150 mm', c => c < 150], '150-210':['150–210 mm', c => c >= 150 && c <= 210], 'acima-210':['Acima de 210 mm', c => c > 210]};
+
+const itens = RT_CATALOGO.map((k, i) => ({...k, _i:i})).filter(k => k && k.publicado && k.status !== 'vendida' && k.id && k.nome);
+const count = pred => itens.filter(pred).length;
+
+// ---- monta os filtros a partir dos dados ----
+const tiposUsados = [...new Set(itens.map(k => k.tipo))].sort((a, b) => (TIPOS.indexOf(a) + 1 || 99) - (TIPOS.indexOf(b) + 1 || 99));
+const acos = [...new Set(itens.map(k => k.aco).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const chip = (name, value, label, n) => `<label class="chip"><input type="radio" name="${name}" value="${esc(value)}"${value ? '' : ' checked'}><span>${esc(label)}${n != null ? ` <small>${n}</small>` : ''}</span></label>`;
+$('#f-tipo').innerHTML = chip('tipo', '', 'Todos') + tiposUsados.map(t => chip('tipo', t, t, count(k => k.tipo === t))).join('');
+$('#f-status').innerHTML = chip('status', '', 'Todas') + Object.entries(STATUS).map(([v, l]) => chip('status', v, l, count(k => k.status === v))).join('');
+$('#f-comp').innerHTML = chip('comp', '', 'Todos') + Object.entries(COMP).map(([v, [l, f]]) => chip('comp', v, l, count(k => f(+k.comprimento)))).join('');
+$('#aco').innerHTML = '<option value="">Todos os aços</option>' + acos.map(a => `<option>${esc(a)}</option>`).join('');
+
+// ---- estado <-> URL (?tipo=Gyuto&aco=…&comp=…&status=…&ordem=…&q=…) ----
+const form = $('#f');
+const KEYS = ['tipo', 'status', 'comp', 'aco', 'ordem', 'q'];
+const DEF = {ordem: 'recentes'};
+function fromURL() {
+  const p = new URLSearchParams(location.search);
+  for (const k of KEYS) {
+    const v = p.get(k);
+    if (v == null) continue;
+    const el = form.elements[k];
+    if (k === 'q') { el.value = v.slice(0, 60); continue; }
+    // RadioNodeList/select: só aceita valores que existem nas opções
+    const opts = el instanceof RadioNodeList ? [...el].map(r => r.value) : [...el.options].map(o => o.value);
+    const hit = opts.find(o => o.toLowerCase() === v.toLowerCase());
+    if (hit != null) el.value = hit;
+  }
+}
+const state = () => Object.fromEntries(KEYS.map(k => [k, (form.elements[k].value || '').trim()]));
+function toURL(s) {
+  const p = new URLSearchParams();
+  for (const k of KEYS) if (s[k] && s[k] !== DEF[k]) p.set(k, s[k]);
+  const qs = p.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+}
+
+// ---- filtro + ordenação + render ----
+const SORT = {
+  'recentes':  (a, b) => (b.ano || 0) - (a.ano || 0) || a._i - b._i,
+  'preco-asc': (a, b) => (a.preco ?? Infinity) - (b.preco ?? Infinity) || a._i - b._i,
+  'preco-desc':(a, b) => (b.preco ?? -Infinity) - (a.preco ?? -Infinity) || a._i - b._i,
+  'comp-asc':  (a, b) => a.comprimento - b.comprimento || a._i - b._i,
+  'comp-desc': (a, b) => b.comprimento - a.comprimento || a._i - b._i,
+};
+const precoTxt = k => k.preco == null ? 'Sob consulta' : BRL.format(k.preco);
+const card = k => {
+  const foto = safeSrc((k.fotos || [])[0]);
+  return `<article class="card">
+    <div class="media">
+      ${foto ? `<img src="${esc(foto)}" alt="" loading="lazy">` : `<span class="k" lang="ja" aria-hidden="true">${JP[k.tipo] || '刃'}</span>`}
+      <span class="tag${k.status === 'encomenda' ? ' dark' : ''}">${STATUS[k.status] || ''}</span>
+    </div>
+    <div class="body">
+      <div class="top"><h3><a href="../faca/index.html?id=${encodeURIComponent(k.id)}">${esc(k.nome)}</a></h3><span class="jp" lang="ja" aria-hidden="true">${JP[k.tipo] || ''}</span></div>
+      <p class="meta">${[k.aco, k.hrc && k.hrc + ' HRC', k.comprimento && k.comprimento + ' mm'].filter(Boolean).map(esc).join(' · ')}</p>
+      <p class="price">${k.preco != null && k.status === 'encomenda' ? '<small>a partir de</small>' : ''}${precoTxt(k)}</p>
+    </div>
+  </article>`;
+};
+
+function render() {
+  const s = state();
+  const q = norm(s.q);
+  const list = itens.filter(k =>
+    (!s.tipo || k.tipo === s.tipo) &&
+    (!s.status || k.status === s.status) &&
+    (!s.aco || k.aco === s.aco) &&
+    (!s.comp || COMP[s.comp][1](+k.comprimento)) &&
+    (!q || norm([k.nome, k.tipo, k.aco, k.cabo, k.descricao].join(' ')).includes(q))
+  ).sort(SORT[s.ordem] || SORT.recentes);
+
+  $('#grid').innerHTML = list.map(card).join('');
+  $('#grid').hidden = !list.length;
+  $('#empty').hidden = !!list.length;
+  $('#count').innerHTML = list.length === 1 ? '<strong>1</strong> faca' : `<strong>${list.length}</strong> facas`;
+  $('#ver').textContent = list.length === 1 ? 'Ver 1 faca' : `Ver ${list.length} facas`;
+  const ativos = ['tipo', 'status', 'comp', 'aco'].filter(k => s[k]).length;
+  $('#nfil').textContent = ativos || '';
+  document.querySelector('.status-line [data-clear]').hidden = !(ativos || s.q);
+  toURL(s);
+}
+
+fromURL();
+render();
+form.addEventListener('input', render);
+form.addEventListener('change', render);
+document.querySelectorAll('[data-clear]').forEach(b => b.addEventListener('click', () => {
+  const ordem = $('#ordem').value;
+  form.reset();
+  $('#ordem').value = ordem; // limpar filtros não mexe na ordenação
+  render();
+}));
+addEventListener('storage', e => e.key === 'rt-catalogo' && location.reload()); // painel publicou
+
+// ---- gaveta de filtros (celular) ----
+const panel = $('#filtros'), openBtn = $('.open-filters');
+const mq = matchMedia('(min-width:960px)');
+const outside = () => [$('header'), $('.toolbar'), panel.nextElementSibling, $('footer'), $('.page-head'), $('.float-wa')];
+function setPanel(open) {
+  if (open && mq.matches) return;
+  panel.classList.toggle('open', open);
+  openBtn.setAttribute('aria-expanded', open);
+  if (open) { panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); }
+  else { panel.removeAttribute('role'); panel.removeAttribute('aria-modal'); }
+  outside().forEach(el => el && (el.inert = open));
+  document.body.classList.toggle('lock', open);
+  if (open) $('#filtros-t').focus(); else if (!mq.matches) openBtn.focus();
+}
+openBtn.addEventListener('click', () => setPanel(true));
+$('.f-close').addEventListener('click', () => setPanel(false));
+$('#ver').addEventListener('click', () => setPanel(false));
+mq.addEventListener('change', () => panel.classList.contains('open') && setPanel(false));
+
+// ---- header / menu (igual à Washi) ----
+const header = $('header');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const burger = $('.burger'), drawer = $('#drawer');
+const setMenu = open => {
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  drawer.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+drawer.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (panel.classList.contains('open')) setPanel(false); else setMenu(false);
+});
+$('#yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

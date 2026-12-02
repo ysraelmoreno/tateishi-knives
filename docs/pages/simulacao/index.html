@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R. Tateishi — Simulação</title>
+<style>
+  html,body{margin:0;height:100%;background:#f4f1ea;font:500 14px/1.2 system-ui,sans-serif;color:#1a1a1a}
+  body{display:flex;flex-direction:column}
+  nav{display:flex;gap:4px;align-items:center;padding:8px 12px;border-bottom:1px solid #1a1a1a22}
+  nav strong{margin-right:auto;font-family:"Shippori Mincho",serif;font-size:16px}
+  nav button{border:1px solid #1a1a1a33;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;color:inherit;font:inherit}
+  nav button[aria-pressed="true"]{background:#1a1a1a;color:#f4f1ea;border-color:#1a1a1a}
+  nav button:focus-visible{outline:2px solid #b3261e;outline-offset:2px}
+  iframe{flex:1;border:0;width:100%}
+</style>
+</head>
+<body>
+<nav aria-label="Páginas da simulação">
+  <strong>立石 R. Tateishi</strong>
+  <button data-src="../opcao-2-washi/index.html" aria-pressed="true">Site</button>
+  <button data-src="../orcamento/index.html">Orçamento</button>
+  <button data-src="../admin/index.html">Painel admin</button>
+</nav>
+<iframe id="v" src="../opcao-2-washi/index.html" title="Página selecionada"></iframe>
+<script>
+// ponytail: abas + iframe; páginas seguem independentes, links internos navegam dentro do iframe
+const v = document.getElementById('v'), btns = document.querySelectorAll('nav button');
+btns.forEach(b => b.onclick = () => {
+  btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+  v.src = b.dataset.src;
+});
+</script>
+</body>
+</html>

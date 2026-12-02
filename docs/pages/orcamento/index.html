@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido de orçamento — R. Tateishi Cutelaria Artesanal</title>
+<meta name="description" content="Peça o orçamento de uma faca artesanal sob encomenda: gyuto, santoku, nakiri, petty, bunka ou churrasco. Resposta em até 48h.">
+<link rel="stylesheet" href="collie-lib://fonts/css?family=Manrope">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&display=swap">
+<style>
+/* tokens e base copiados de opcao-2-washi/index.html */
+:root{
+  --washi:#f4f1ea; --washi-2:#ebe6db; --sumi:#1a1a1a; --sumi-2:#4a4743; --sumi-3:#8a857c;
+  --line:rgba(26,26,26,.14); --hanko:#b3261e;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;
+  --sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,5vw,72px); --max:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--washi);color:var(--sumi);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(26,26,26,.035) 1px,transparent 1px);background-size:3px 3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:.01em}
+p{margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sumi);color:var(--washi);padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--hanko);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sumi-3);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.sec-num{font:400 13px/1 var(--serif);color:var(--hanko);letter-spacing:.1em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;min-height:48px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--sumi);background:var(--sumi);color:var(--washi);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.btn:hover{background:transparent;color:var(--sumi)}
+.btn.ghost{background:transparent;color:var(--sumi)}
+.btn.ghost:hover{background:var(--sumi);color:var(--washi)}
+.btn.red{background:var(--hanko);border-color:var(--hanko)}
+.btn.red:hover{background:transparent;color:var(--hanko)}
+.btn[aria-busy=true]{opacity:.6;pointer-events:none}
+.btn svg{width:16px;height:16px}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* header (Washi, sempre sólido aqui) */
+header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px/1 var(--serif);letter-spacing:.04em}
+/* ponytail: recortes do PNG via background-position, mesmas coordenadas da Washi */
+.mark,.brush{--s:.025;display:block;flex:none;background:url(../assets/logo-claro.png) no-repeat calc(-922px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(880px*var(--s));height:calc(1536px*var(--s));mix-blend-mode:multiply}
+.logo .name{display:flex;flex-direction:column;gap:5px}
+.logo .name small{font:600 9px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sumi-3)}
+.lockup{display:block;background:url(../assets/logo-claro.png) no-repeat calc(-300px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(2081px*var(--s));height:calc(2251px*var(--s));mix-blend-mode:multiply}
+.menu{display:none;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:var(--sumi-2);position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--hanko);transition:width .3s var(--ease)}
+.menu a:hover::after,.menu a[aria-current]::after{width:100%}
+.nav-cta{display:none}
+.burger{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:22px;height:1px;background:var(--sumi);box-shadow:0 -6px 0 var(--sumi),0 6px 0 var(--sumi);transition:.3s}
+.burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+.drawer{position:fixed;inset:68px 0 0;background:var(--washi);padding:32px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer li{border-bottom:1px solid var(--line)}
+.drawer a{display:flex;justify-content:space-between;padding:18px 0;text-decoration:none;font:500 22px/1 var(--serif)}
+.drawer a small{font:12px var(--sans);color:var(--sumi-3)}
+@media(min-width:960px){.menu,.nav-cta{display:flex}.burger,.drawer{display:none}}
+
+/* intro */
+.intro{padding-block:clamp(40px,8vw,96px) clamp(32px,6vw,64px);position:relative;overflow:hidden}
+.intro-grid{display:grid;gap:36px;align-items:end}
+.intro h1{font-size:clamp(36px,7vw,76px);letter-spacing:-.01em;margin-top:24px}
+.intro h1 em{font-style:normal;color:var(--hanko)}
+.intro .lede{max-width:46ch;color:var(--sumi-2);font-size:17px;margin-top:20px}
+.intro-img{position:relative;aspect-ratio:4/3;margin:0}
+.intro-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.02)}
+.intro-img::after{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--line);z-index:-1}
+.intro .brush{position:absolute;right:-4vw;top:8%;--s:.2;opacity:.06;pointer-events:none}
+@media(min-width:960px){.intro-grid{grid-template-columns:1.2fr .8fr;gap:72px}}
+
+.how{list-style:none;margin:clamp(40px,6vw,64px) 0 0;padding:0;display:grid;border-top:1px solid var(--line)}
+.how li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.how .k{font:400 28px/1 var(--serif);color:var(--hanko)}
+.how b{font:600 17px/1.3 var(--serif);display:block}
+.how span.d{font-size:14px;color:var(--sumi-2)}
+@media(min-width:760px){.how{grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}.how li{grid-template-columns:1fr;border-bottom:0;padding:24px 20px 24px 0}.how li+li{border-left:1px solid var(--line);padding-left:20px}.how .k{font-size:36px;margin-bottom:12px}}
+
+/* form */
+.order{padding-block:clamp(32px,6vw,72px) clamp(64px,10vw,120px)}
+.order-grid{display:grid;gap:40px}
+@media(min-width:1000px){.order-grid{grid-template-columns:1fr 340px;gap:72px;align-items:start}.aside{position:sticky;top:96px}}
+.panel{background:rgba(255,255,255,.45);border:1px solid var(--line);padding:clamp(20px,4vw,44px)}
+
+.progress{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:p}
+.progress li{font:600 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sumi-3);padding-top:12px;border-top:2px solid var(--line);transition:color .3s,border-color .3s}
+.progress li::before{counter-increment:p;content:"0" counter(p) " ";font-family:var(--serif);letter-spacing:.05em}
+.progress li.done{color:var(--sumi-2);border-color:var(--sumi)}
+.progress li[aria-current]{color:var(--hanko);border-color:var(--hanko)}
+
+fieldset.step{border:0;margin:0;padding:0;min-width:0}
+fieldset.step>legend:focus,#done-t:focus,#form-t:focus{outline:none}
+fieldset.step>legend{padding:0;margin-bottom:6px;font:600 clamp(24px,3.4vw,32px)/1.2 var(--serif)}
+.step-sub{color:var(--sumi-2);font-size:15px;margin-bottom:28px}
+.field{margin-top:26px;border:0;padding:0;min-width:0}
+.field>legend,.lbl{display:block;font:600 14px/1.3 var(--sans);margin-bottom:10px;padding:0}
+.opt{font-weight:400;color:var(--sumi-3);font-size:13px}
+.hint{font-size:13px;color:var(--sumi-3);margin-top:6px}
+.err{font-size:13px;font-weight:600;color:var(--hanko);margin-top:8px}
+.err:empty{display:none}
+.err::before{content:"! ";}
+
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:48px;padding:12px 14px;font:400 16px/1.4 var(--sans);color:var(--sumi);background:var(--washi);border:1px solid rgba(26,26,26,.28);border-radius:0;transition:border-color .2s,box-shadow .2s;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--sumi) 50%),linear-gradient(135deg,var(--sumi) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sumi);box-shadow:0 0 0 3px rgba(179,38,30,.18)}
+[aria-invalid=true]{border-color:var(--hanko)!important}
+.row{display:grid;gap:0 16px}
+@media(min-width:640px){.row.two{grid-template-columns:1fr 1fr}.row.city{grid-template-columns:1fr 120px}}
+
+/* cartões e chips: input real, visualmente escondido mas focável */
+.choice{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(4,1fr)}}
+.card{display:flex;flex-direction:column;gap:4px;min-height:118px;padding:14px;border:1px solid rgba(26,26,26,.22);background:var(--washi);transition:border-color .2s,background .2s}
+.card .k{font:400 30px/1 var(--serif);color:var(--sumi);margin-bottom:auto;transition:color .2s}
+.card b{font:600 17px/1.2 var(--serif);margin-top:10px}
+.card small{font-size:12px;color:var(--sumi-3)}
+.card.help{background:var(--sumi);color:var(--washi);border-color:var(--sumi)}
+.card.help .k,.card.help small{color:#cfc9be}
+.choice:hover .card{border-color:var(--sumi)}
+.choice:has(:checked) .card{border-color:var(--hanko);box-shadow:inset 0 0 0 1px var(--hanko)}
+.choice:has(:checked) .card .k{color:var(--hanko)}
+.choice:has(:checked) .card.help .k{color:#e0786f}
+.choice:has(:focus-visible) .card,.choice:has(:focus-visible) .chip{outline:2px solid var(--hanko);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid rgba(26,26,26,.28);font-size:14px;font-weight:500;background:var(--washi);transition:.2s}
+.choice:hover .chip{border-color:var(--sumi)}
+.choice:has(:checked) .chip{background:var(--sumi);color:var(--washi);border-color:var(--sumi)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--sumi-2);cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--hanko)}
+
+.drop{display:grid;place-items:center;gap:6px;text-align:center;padding:24px 16px;border:1px dashed rgba(26,26,26,.35);background:var(--washi);cursor:pointer;font-size:14px;color:var(--sumi-2);transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--hanko);background:var(--washi-2)}
+.drop b{color:var(--sumi)}
+.drop:has(:focus-visible){outline:2px solid var(--hanko);outline-offset:3px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;list-style:none;padding:0}
+.thumbs li{width:64px;height:64px;border:1px solid var(--line);overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.count{float:right;font-size:12px;color:var(--sumi-3);font-weight:400}
+
+.alert{margin-top:24px;padding:14px 16px;border-left:3px solid var(--hanko);background:rgba(179,38,30,.06);font-size:14px;color:var(--sumi)}
+.alert:empty{display:none}
+.from{display:flex;gap:10px;align-items:center;margin-bottom:22px;padding:12px 14px;background:var(--washi-2);font-size:14px}
+.from .k{font:600 18px var(--serif);color:var(--hanko)}
+
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.actions .btn{flex:1 1 auto}
+@media(min-width:640px){.actions .btn{flex:0 0 auto}}
+.actions .spacer{flex:1}
+
+/* sucesso */
+.done-head{display:flex;gap:18px;align-items:flex-start}
+.stamp{flex:none;width:64px;height:64px;border:2px solid var(--hanko);color:var(--hanko);border-radius:4px;display:grid;place-items:center;font:700 22px/1 var(--serif);transform:rotate(-6deg)}
+.done-head h2{font-size:clamp(26px,3.6vw,36px)}
+.done-head p{color:var(--sumi-2);margin-top:8px}
+.summary{margin:28px 0 0;border-top:1px solid var(--line)}
+.summary div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.summary dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sumi-3);padding-top:2px}
+.summary dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+
+/* aside */
+.aside figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.aside figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
+.aside .note{padding:22px 0;border-bottom:1px solid var(--line)}
+.aside .note b{font:600 18px var(--serif);display:block;margin-bottom:6px}
+.aside .note p{font-size:14px;color:var(--sumi-2)}
+.aside .wa-alt{margin-top:22px;width:100%}
+@media(max-width:999px){.aside figure{display:none}}
+
+/* faq */
+.faq-sec{padding-block:0 clamp(72px,11vw,140px)}
+.faq-head{display:grid;gap:16px;margin-bottom:32px}
+.faq-head h2{font-size:clamp(28px,4.2vw,46px)}
+@media(min-width:960px){.faq-head{grid-template-columns:120px 1fr;align-items:end}}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;cursor:pointer;font:600 clamp(18px,2.2vw,22px)/1.3 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 var(--serif);color:var(--hanko);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--sumi-2);max-width:64ch}
+
+/* footer (Washi) */
+footer{border-top:1px solid var(--line);padding-block:56px 32px;font-size:14px}
+.f-grid{display:grid;gap:40px}
+.f-grid h4{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sumi-3);margin:0 0 16px}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f-grid a{text-decoration:none;color:var(--sumi-2)}
+.f-grid a:hover{color:var(--hanko)}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.social a:hover{border-color:var(--sumi);background:var(--sumi);color:var(--washi)}
+.social svg{width:18px;height:18px}
+.f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--sumi-3)}
+@media(min-width:800px){.f-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+
+.fade{animation:fade .5s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#form-t">Pular para o formulário</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
+</svg>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Principal">
+    <a href="../opcao-2-washi/index.html" class="logo" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="mark" style="--s:.026" aria-hidden="true"></span><span class="name">R. Tateishi<small>Cutelaria Artesanal</small></span></a>
+    <ul class="menu">
+      <li><a href="../opcao-2-washi/index.html">Início</a></li>
+      <li><a href="../catalogo/index.html">Catálogo</a></li>
+      <li><a href="../portfolio/index.html">Portfólio</a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro</a></li>
+      <li><a href="../orcamento/index.html" aria-current="page">Orçamento</a></li>
+    </ul>
+    <a class="btn nav-cta" href="../orcamento/index.html">Encomendar</a>
+    <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </nav>
+  <div class="drawer" id="drawer">
+    <ul>
+      <li><a href="../opcao-2-washi/index.html">Início <small>01</small></a></li>
+      <li><a href="../catalogo/index.html">Catálogo <small>02</small></a></li>
+      <li><a href="../portfolio/index.html">Portfólio <small>03</small></a></li>
+      <li><a href="../cuteleiro/index.html">O cuteleiro <small>04</small></a></li>
+      <li><a href="../orcamento/index.html" aria-current="page">Orçamento <small>05</small></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <!-- INTRO -->
+  <section class="intro" aria-labelledby="intro-t">
+    <span class="brush" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="intro-grid">
+        <div>
+          <p class="eyebrow">Sob encomenda · <span lang="ja">注文</span></p>
+          <h1 id="intro-t">Conte a faca que <em>você imagina</em>.</h1>
+          <p class="lede">Três passos rápidos, sem compromisso. Rafael lê cada pedido pessoalmente e responde com proposta, valor e prazo. Prazo médio de produção: <strong data-placeholder="prazo-medio">30 a 60 dias</strong>.</p>
+        </div>
+        <figure class="intro-img">
+          <img src="../assets/fotos/santoku.jpg" alt="Faca santoku artesanal sobre a bancada" width="1200" height="900" fetchpriority="high">
+        </figure>
+      </div>
+      <ol class="how" aria-label="Como funciona a encomenda">
+        <li><span class="k" aria-hidden="true">一</span><div><b>Você conta a ideia</b><span class="d">Tipo, uso, aço, cabo. O que souber — o resto a gente decide junto.</span></div></li>
+        <li><span class="k" aria-hidden="true">二</span><div><b>Resposta em até 48h</b><span class="d">Rafael envia proposta com valor, esboço e prazo.</span></div></li>
+        <li><span class="k" aria-hidden="true">三</span><div><b>Sinal e produção</b><span class="d">Com o sinal, a faca entra na forja. Você acompanha por fotos.</span></div></li>
+        <li><span class="k" aria-hidden="true">四</span><div><b>Entrega</b><span class="d">Afiada, embalada e enviada para todo o Brasil.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO -->
+  <section class="order" id="pedido" aria-labelledby="form-t">
+    <div class="wrap order-grid">
+      <div class="panel">
+        <h2 id="form-t" class="sr" tabindex="-1">Formulário de pedido de orçamento</h2>
+
+        <form id="f" novalidate>
+          <ol class="progress" aria-label="Progresso do pedido">
+            <li aria-current="step">A faca</li>
+            <li>Orçamento</li>
+            <li>Contato</li>
+          </ol>
+          <p class="sr" id="step-status" aria-live="polite"></p>
+
+          <p class="from" id="from" hidden><span class="k" aria-hidden="true">注</span><span>Pedido baseado na peça <b id="from-name"></b>. Ajuste o que quiser.</span></p>
+
+          <!-- PASSO 1 -->
+          <fieldset class="step" data-step="1">
+            <legend tabindex="-1">A faca</legend>
+            <p class="step-sub">Escolha o perfil e conte como ela vai ser usada.</p>
+
+            <fieldset class="field" aria-describedby="e-tipo">
+              <legend>Tipo de faca</legend>
+              <div class="cards">
+                <label class="choice"><input type="radio" name="tipo" value="Gyuto" required><span class="card"><span class="k" lang="ja" aria-hidden="true">牛刀</span><b>Gyuto</b><small>A faca do chef · 210–240 mm</small></span></label>
+                <label class="choice"><input type="radio" name="tipo" value="Santoku"><span class="card"><span class="k" lang="ja" aria-hidden="true">三徳</span><b>Santoku</b><small>Uma para tudo · 165–180 mm</small></span></label>
+                <label class="choice"><input type="radio" name="tipo" value="Nakiri"><span class="card"><span class="k" lang="ja" aria-hidden="true">菜切</span><b>Nakiri</b><small>Vegetais · 160–180 mm</small></span></label>
+                <label class="choice"><input type="radio" name="tipo" value="Petty"><span class="card"><span class="k" lang="ja" aria-hidden="true">ペティ</span><b>Petty</b><small>Detalhes · 120–150 mm</small></span></label>
+                <label class="choice"><input type="radio" name="tipo" value="Bunka"><span class="card"><span class="k" lang="ja" aria-hidden="true">文化</span><b>Bunka</b><small>Ponta k-tip · 165–180 mm</small></span></label>
+                <label class="choice"><input type="radio" name="tipo" value="Churrasco"><span class="card"><span class="k" lang="ja" aria-hidden="true">炎</span><b>Churrasco</b><small>Fogo e brasa · 150–250 mm</small></span></label>
+                <label class="choice" style="grid-column:span 2"><input type="radio" name="tipo" value="Não sei"><span class="card help"><span class="k" aria-hidden="true">？</span><b>Não sei, me ajude</b><small>Conte como cozinha e Rafael sugere o perfil</small></span></label>
+              </div>
+              <p class="err" id="e-tipo"></p>
+            </fieldset>
+
+            <fieldset class="field" aria-describedby="e-uso">
+              <legend>Uso principal</legend>
+              <div class="chips">
+                <label class="choice"><input type="radio" name="uso" value="Profissional" required><span class="chip">Profissional</span></label>
+                <label class="choice"><input type="radio" name="uso" value="Doméstico"><span class="chip">Doméstico</span></label>
+                <label class="choice"><input type="radio" name="uso" value="Presente"><span class="chip">Presente</span></label>
+                <label class="choice"><input type="radio" name="uso" value="Coleção"><span class="chip">Coleção</span></label>
+              </div>
+              <p class="err" id="e-uso"></p>
+            </fieldset>
+
+            <div class="row two">
+              <div class="field">
+                <label class="lbl" for="comprimento">Comprimento aproximado <span class="opt">(opcional)</span></label>
+                <select id="comprimento" name="comprimento">
+                  <option value="">Não sei / o padrão do tipo</option>
+                  <option>Até 150 mm</option>
+                  <option>150–180 mm</option>
+                  <option>180–210 mm</option>
+                  <option>210–240 mm</option>
+                  <option>Acima de 240 mm</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="lbl" for="aco">Aço preferido <span class="opt">(opcional)</span></label>
+                <select id="aco" name="aco">
+                  <option value="Deixar com o cuteleiro">Deixar com o cuteleiro</option>
+                  <option>Carbono (52100, 1095)</option>
+                  <option>Inox (AEB-L, VG-10)</option>
+                  <option>Damasco</option>
+                </select>
+                <p class="hint">Carbono: fio mais fácil, pede cuidado. Inox: menos manutenção.</p>
+              </div>
+            </div>
+
+            <div class="row two">
+              <div class="field">
+                <label class="lbl" for="cabo">Cabo / madeira <span class="opt">(opcional)</span></label>
+                <select id="cabo" name="cabo">
+                  <option value="Deixar com o cuteleiro">Deixar com o cuteleiro</option>
+                  <option>Jacarandá</option>
+                  <option>Pau-ferro</option>
+                  <option>Ipê</option>
+                  <option>Madeira estabilizada colorida</option>
+                  <option>Micarta / G10</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="lbl" for="personalizacao">Gravação ou personalização <span class="opt">(opcional)</span></label>
+                <input type="text" id="personalizacao" name="personalizacao" maxlength="60" placeholder="Ex.: iniciais “M.S.” na lâmina">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- PASSO 2 -->
+          <fieldset class="step" data-step="2" hidden>
+            <legend tabindex="-1">Orçamento e prazo</legend>
+            <p class="step-sub">Ajuda a propor algo que caiba no seu plano. Nada aqui é definitivo.</p>
+
+            <fieldset class="field" aria-describedby="e-faixa">
+              <legend>Faixa de investimento</legend>
+              <div class="chips">
+                <label class="choice"><input type="radio" name="faixa" value="Até R$ 800" required><span class="chip">Até R$ 800</span></label>
+                <label class="choice"><input type="radio" name="faixa" value="R$ 800 – 1.200"><span class="chip">R$ 800 – 1.200</span></label>
+                <label class="choice"><input type="radio" name="faixa" value="R$ 1.200 – 1.800"><span class="chip">R$ 1.200 – 1.800</span></label>
+                <label class="choice"><input type="radio" name="faixa" value="Acima de R$ 1.800"><span class="chip">Acima de R$ 1.800</span></label>
+                <label class="choice"><input type="radio" name="faixa" value="Quero uma sugestão"><span class="chip">Quero uma sugestão</span></label>
+              </div>
+              <p class="err" id="e-faixa"></p>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>Prazo desejado <span class="opt">(opcional)</span></legend>
+              <div class="chips">
+                <label class="choice"><input type="radio" name="prazo" value="Sem pressa" checked><span class="chip">Sem pressa</span></label>
+                <label class="choice"><input type="radio" name="prazo" value="Em até 2 meses"><span class="chip">Em até 2 meses</span></label>
+                <label class="choice"><input type="radio" name="prazo" value="Data especial"><span class="chip">Tenho uma data especial</span></label>
+              </div>
+              <p class="hint">Data especial? Conte qual na mensagem abaixo.</p>
+            </fieldset>
+
+            <div class="field">
+              <span class="lbl" id="ref-l">Fotos de referência <span class="opt">(opcional, até 5 imagens de 10 MB)</span></span>
+              <label class="drop" id="drop">
+                <input class="sr" type="file" id="referencias" name="referencias" accept="image/*" multiple aria-labelledby="ref-l" aria-describedby="e-referencias">
+                <b>Escolher imagens</b><span>ou arraste para cá — facas que você gostou, cabos, gravações</span>
+              </label>
+              <ul class="thumbs" id="thumbs" aria-label="Imagens selecionadas"></ul>
+              <p class="err" id="e-referencias"></p>
+            </div>
+
+            <div class="field">
+              <label class="lbl" for="mensagem">Mensagem <span class="opt">(opcional)</span> <span class="count" id="count" aria-hidden="true">0/1000</span></label>
+              <textarea id="mensagem" name="mensagem" maxlength="1000" placeholder="Como você cozinha, para quem é, o que gostaria que a faca tivesse…"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- PASSO 3 -->
+          <fieldset class="step" data-step="3" hidden>
+            <legend tabindex="-1">Seu contato</legend>
+            <p class="step-sub">Para Rafael enviar a proposta. Sem spam, prometido.</p>
+
+            <div class="field">
+              <label class="lbl" for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="e-nome">
+              <p class="err" id="e-nome"></p>
+            </div>
+            <div class="row two">
+              <div class="field">
+                <label class="lbl" for="whatsapp">WhatsApp</label>
+                <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel-national" inputmode="numeric" required placeholder="(11) 98765-4321" pattern="\(\d{2}\) \d{4,5}-\d{4}" aria-describedby="e-whatsapp">
+                <p class="err" id="e-whatsapp"></p>
+              </div>
+              <div class="field">
+                <label class="lbl" for="email">E-mail <span class="opt" id="email-opt">(opcional)</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="nome@email.com" aria-describedby="e-email">
+                <p class="err" id="e-email"></p>
+              </div>
+            </div>
+            <div class="row city">
+              <div class="field">
+                <label class="lbl" for="cidade">Cidade</label>
+                <input type="text" id="cidade" name="cidade" autocomplete="address-level2" required maxlength="60" aria-describedby="e-cidade">
+                <p class="err" id="e-cidade"></p>
+              </div>
+              <div class="field">
+                <label class="lbl" for="uf">UF</label>
+                <select id="uf" name="uf" autocomplete="address-level1" required aria-describedby="e-uf"><option value="">—</option></select>
+                <p class="err" id="e-uf"></p>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Prefere receber a resposta por</legend>
+              <div class="chips">
+                <label class="choice"><input type="radio" name="contato_pref" value="WhatsApp" checked><span class="chip">WhatsApp</span></label>
+                <label class="choice"><input type="radio" name="contato_pref" value="E-mail"><span class="chip">E-mail</span></label>
+                <label class="choice"><input type="radio" name="contato_pref" value="Ligação"><span class="chip">Ligação</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="check"><input type="checkbox" id="lgpd" name="lgpd" required aria-describedby="e-lgpd"><span>Autorizo o uso destes dados apenas para responder a este pedido, conforme a LGPD (Lei 13.709/2018). Posso pedir a exclusão a qualquer momento.</span></label>
+              <p class="err" id="e-lgpd"></p>
+            </div>
+          </fieldset>
+
+          <div class="alert" id="alert" role="alert"></div>
+
+          <div class="actions">
+            <button type="button" class="btn ghost" id="back" hidden>← Voltar</button>
+            <span class="spacer"></span>
+            <button type="button" class="btn" id="next">Continuar <span class="arr" aria-hidden="true">→</span></button>
+            <button type="submit" class="btn red" id="send" hidden>Enviar pedido</button>
+          </div>
+        </form>
+
+        <!-- SUCESSO -->
+        <div id="done" hidden>
+          <div class="done-head">
+            <span class="stamp" aria-hidden="true">受</span>
+            <div aria-live="polite">
+              <h2 id="done-t" tabindex="-1">Pedido recebido, <span id="done-name"></span>.</h2>
+              <p>Rafael responde em até 48h por <b id="done-via">WhatsApp</b> com proposta e prazo. Confira o resumo:</p>
+            </div>
+          </div>
+          <dl class="summary" id="summary"></dl>
+          <div class="actions">
+            <a class="btn" id="wa-done" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Prefere conversar? Chamar no WhatsApp</a>
+            <button type="button" class="btn ghost" id="again">Fazer outro pedido</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="aside" aria-label="Atendimento">
+        <figure><img src="../assets/fotos/bigorna.jpg" alt="Bigorna e martelo na oficina do cuteleiro" loading="lazy" width="900" height="1125"></figure>
+        <div class="note"><b>Sem compromisso</b><p>Pedir orçamento é grátis. Você só paga o sinal se aprovar a proposta.</p></div>
+        <div class="note"><b>Uma de cada vez</b><p>Cada faca é forjada à mão por Rafael, do bloco de aço ao fio final.</p></div>
+        <a class="btn ghost wa-alt" id="wa-aside" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Prefere conversar? WhatsApp</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-sec" id="faq" aria-labelledby="faq-t">
+    <div class="wrap">
+      <div class="faq-head">
+        <span class="sec-num">問 — FAQ</span>
+        <h2 id="faq-t">Dúvidas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Quanto tempo leva para ficar pronta?</summary><p>O prazo médio de produção é de <span data-placeholder="prazo-medio">30 a 60 dias</span> após o sinal, conforme a fila da oficina e a complexidade da peça (damasco e gravações levam mais). O prazo exato vem na proposta.</p></details>
+        <details><summary>Como funciona o sinal?</summary><p>Aprovada a proposta, você paga um sinal para reservar a produção e o restante na entrega. Se algo mudar no meio do caminho, a gente conversa antes de seguir.</p></details>
+        <details><summary>E a afiação e a manutenção?</summary><p>A faca chega afiada e com instruções de cuidado. Quem compra comigo tem afiação vitalícia — é só enviar a faca de volta. Aço carbono pede secar logo após o uso e um pouco de óleo de vez em quando.</p></details>
+        <details><summary>Vocês enviam para todo o Brasil?</summary><p>Sim. Envio com seguro e embalagem protegida para todo o país; o frete é calculado na proposta conforme a sua cidade.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="../opcao-2-washi/index.html" aria-label="R. Tateishi Cutelaria Artesanal — início"><span class="lockup" style="--s:.11" role="img" aria-label="Logo R. Tateishi — Cutelaria Artesanal"></span></a>
+        <p style="color:var(--sumi-3);margin-top:16px;max-width:34ch">Facas forjadas à mão no Brasil. Inspiração japonesa, alma de fogo de chão.</p>
+        <div class="social">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Facas</h4><ul><li><a href="../catalogo/index.html">Catálogo</a></li><li><a href="../portfolio/index.html">Portfólio</a></li><li><a href="../orcamento/index.html">Sob encomenda</a></li><li><a href="../opcao-2-washi/index.html#guia">Qual faca escolher</a></li></ul></div>
+      <div><h4>Oficina</h4><ul><li><a href="../cuteleiro/index.html">O cuteleiro</a></li><li><a href="../cuteleiro/index.html#processo">O processo</a></li><li><a href="../cuteleiro/index.html#materiais">Aços e materiais</a></li><li><a href="../orcamento/index.html">Orçamento</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://instagram.com/" target="_blank" rel="noopener">@rtateishi.cutelaria</a></li><li><a href="mailto:contato@exemplo.com.br">contato@exemplo.com.br</a></li><li><span style="color:var(--sumi-3)">Atendimento seg–sex</span></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr">2026</span> R. Tateishi — Cutelaria Artesanal. Feito à mão.</span><span lang="ja">立石</span></div>
+  </div>
+</footer>
+
+<script>
+const WA = 'https://wa.me/5500000000000?text=';
+const $ = s => document.querySelector(s);
+const f = $('#f'), steps = [...f.querySelectorAll('fieldset.step')], prog = [...f.querySelectorAll('.progress li')];
+let cur = 0;
+
+// Rótulos usados no resumo e na mensagem do WhatsApp (nomes de campo = contrato com o admin)
+const LABELS = {tipo:'Tipo', uso:'Uso', comprimento:'Comprimento', aco:'Aço', cabo:'Cabo', personalizacao:'Gravação', faixa:'Investimento', prazo:'Prazo', referencias:'Referências', mensagem:'Mensagem', nome:'Nome', whatsapp:'WhatsApp', email:'E-mail', cidade:'Cidade', uf:'UF', contato_pref:'Contato'};
+const MSG = {
+  tipo:'Escolha um tipo de faca — ou “Não sei, me ajude”.',
+  uso:'Conte para que a faca vai ser usada.',
+  faixa:'Escolha uma faixa de investimento — pode ser “Quero uma sugestão”.',
+  nome:'Informe seu nome.',
+  whatsapp:'Informe o WhatsApp com DDD, ex.: (11) 98765-4321.',
+  email:'Informe um e-mail válido, ex.: nome@email.com.',
+  cidade:'Informe sua cidade.',
+  uf:'Selecione o estado.',
+  lgpd:'Marque a autorização para podermos responder ao seu pedido.',
+};
+
+'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')
+  .forEach(u => $('#uf').add(new Option(u, u)));
+
+// ---- validação: constraints nativas, mensagens próprias ----
+const errEl = name => document.getElementById('e-' + name);
+function fieldsOf(step) { // um representante por grupo de radio
+  const seen = new Set();
+  return [...step.querySelectorAll('input,select,textarea')].filter(el => !seen.has(el.name) && seen.add(el.name));
+}
+function setErr(el, msg) {
+  const e = errEl(el.name); if (e) e.textContent = msg;
+  f.querySelectorAll(`[name="${el.name}"]`).forEach(x => msg ? x.setAttribute('aria-invalid', 'true') : x.removeAttribute('aria-invalid'));
+}
+function validate(step) {
+  const bad = fieldsOf(step).filter(el => !el.checkValidity());
+  fieldsOf(step).forEach(el => setErr(el, bad.includes(el) ? (MSG[el.name] || el.validationMessage) : ''));
+  $('#alert').textContent = bad.length ? `Revise ${bad.length === 1 ? 'o campo destacado' : `os ${bad.length} campos destacados`} para continuar.` : '';
+  if (bad.length) bad[0].focus();
+  return !bad.length;
+}
+f.addEventListener('input', e => { if (e.target.name && errEl(e.target.name)?.textContent && e.target.checkValidity()) setErr(e.target, ''); });
+f.addEventListener('change', e => { if (e.target.name && e.target.checkValidity()) setErr(e.target, ''); });
+
+// e-mail obrigatório só se a resposta for por e-mail
+f.addEventListener('change', e => {
+  if (e.target.name !== 'contato_pref') return;
+  const req = e.target.value === 'E-mail';
+  $('#email').required = req; $('#email-opt').hidden = req;
+});
+
+// ---- passos ----
+function go(i) {
+  cur = i;
+  steps.forEach((s, j) => s.hidden = j !== i);
+  prog.forEach((p, j) => { p.classList.toggle('done', j < i); j === i ? p.setAttribute('aria-current', 'step') : p.removeAttribute('aria-current'); });
+  $('#back').hidden = i === 0;
+  $('#next').hidden = i === steps.length - 1;
+  $('#send').hidden = i !== steps.length - 1;
+  $('#alert').textContent = '';
+  $('#step-status').textContent = `Passo ${i + 1} de ${steps.length}: ${steps[i].querySelector('legend').textContent}`;
+  steps[i].classList.add('fade');
+  $('#pedido').scrollIntoView({block:'start'});
+  steps[i].querySelector('legend').focus({preventScroll:true});
+}
+$('#next').addEventListener('click', () => validate(steps[cur]) && go(cur + 1));
+$('#back').addEventListener('click', () => go(cur - 1));
+
+// ---- máscara WhatsApp BR ----
+$('#whatsapp').addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '').slice(0, 11);
+  const m = d.length > 10 ? /(\d{2})(\d{5})(\d{0,4})/ : /(\d{2})(\d{4})(\d{0,4})/;
+  e.target.value = d.length <= 2 ? (d ? `(${d}` : '') : d.length <= 6 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d.replace(m, (_, a, b, c) => `(${a}) ${b}-${c}`);
+});
+
+// ---- upload de referências (só pré-visualização; sem backend) ----
+const fileIn = $('#referencias'), drop = $('#drop');
+function showFiles() {
+  const files = [...fileIn.files];
+  const msg = files.length > 5 ? 'Envie no máximo 5 imagens.' :
+    files.some(x => x.size > 10 * 1024 * 1024) ? 'Cada imagem pode ter até 10 MB.' :
+    files.some(x => !x.type.startsWith('image/')) ? 'Envie apenas imagens (JPG, PNG, HEIC…).' : '';
+  fileIn.setCustomValidity(msg);
+  MSG.referencias = msg;
+  setErr(fileIn, msg);
+  $('#thumbs').innerHTML = '';
+  files.slice(0, 5).forEach(x => {
+    const li = document.createElement('li'), img = new Image();
+    img.src = URL.createObjectURL(x); img.alt = x.name; li.append(img); $('#thumbs').append(li);
+  });
+}
+fileIn.addEventListener('change', showFiles);
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+drop.addEventListener('drop', e => { e.preventDefault(); fileIn.files = e.dataTransfer.files; showFiles(); });
+
+$('#mensagem').addEventListener('input', e => $('#count').textContent = `${e.target.value.length}/1000`);
+
+// ---- dados, resumo e WhatsApp ----
+function data() {
+  const fd = new FormData(f), o = {};
+  for (const k of Object.keys(LABELS)) o[k] = k === 'referencias' ? [...fileIn.files].map(x => x.name).join(', ') : (fd.get(k) || '').toString().trim();
+  return o;
+}
+function waText(o) {
+  const lines = ['Olá, Rafael! Quero um orçamento de faca sob encomenda.'];
+  for (const [k, l] of Object.entries(LABELS)) if (o[k] && k !== 'referencias') lines.push(`${l}: ${o[k]}`);
+  if (o.referencias) lines.push('Tenho fotos de referência para enviar.');
+  return WA + encodeURIComponent(lines.join('\n'));
+}
+const syncWa = () => $('#wa-aside').href = waText(data());
+f.addEventListener('change', syncWa); f.addEventListener('input', syncWa);
+
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!validate(steps[cur])) return;
+  const o = data(), btn = $('#send');
+  btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Enviando…';
+  // ponytail: envio simulado; trocar por fetch(POST) quando houver backend. localStorage deixa o admin ler na mesma origem.
+  setTimeout(() => {
+    try { const k = 'rt-pedidos', all = JSON.parse(localStorage.getItem(k) || '[]'); all.unshift({...o, recebido_em:new Date().toISOString()}); localStorage.setItem(k, JSON.stringify(all)); } catch {}
+    $('#summary').innerHTML = '';
+    for (const [k, l] of Object.entries(LABELS)) if (o[k]) {
+      const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = l; dd.textContent = o[k]; d.append(dt, dd); $('#summary').append(d);
+    }
+    $('#done-name').textContent = o.nome.split(' ')[0];
+    $('#done-via').textContent = o.contato_pref === 'Ligação' ? 'ligação' : o.contato_pref;
+    $('#wa-done').href = waText(o);
+    f.hidden = true; $('#done').hidden = false; $('#done').classList.add('fade');
+    $('#pedido').scrollIntoView({block:'start'});
+    $('#done-t').focus({preventScroll:true});
+    btn.removeAttribute('aria-busy'); btn.textContent = 'Enviar pedido';
+  }, 700);
+});
+$('#again').addEventListener('click', () => {
+  f.reset(); $('#thumbs').innerHTML = ''; $('#count').textContent = '0/1000';
+  $('#email').required = false; $('#email-opt').hidden = false; $('#from').hidden = true;
+  $('#done').hidden = true; f.hidden = false; go(0);
+});
+
+// ---- ?faca=<nome>: pré-preenche tipo e mensagem ----
+const faca = new URLSearchParams(location.search).get('faca')?.trim().slice(0, 80);
+if (faca) {
+  const tipos = [...f.querySelectorAll('[name=tipo]')];
+  const hit = tipos.find(r => faca.toLowerCase().includes(r.value.toLowerCase())) ||
+    (/pampa|campo|churras|faca de churrasco/i.test(faca) ? tipos.find(r => r.value === 'Churrasco') : tipos.find(r => r.value === 'Não sei'));
+  hit.checked = true;
+  $('#mensagem').value = `Gostaria de uma faca parecida com a ${faca}.`;
+  $('#count').textContent = `${$('#mensagem').value.length}/1000`;
+  $('#from-name').textContent = faca; $('#from').hidden = false;
+}
+syncWa();
+
+// ---- header / menu (igual à Washi) ----
+const burger = document.querySelector('.burger'), drawer = $('#drawer');
+const setMenu = open => {
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  drawer.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+drawer.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+$('#yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

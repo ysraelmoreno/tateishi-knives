@@ -1,0 +1,104 @@
+/* Base do site público (Washi): reset, utilitários, header, rodapé, card e revelação. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--washi);color:var(--sumi);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(26,26,26,.035) 1px,transparent 1px);background-size:3px 3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sumi);color:var(--washi);padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--hanko);outline-offset:3px}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sumi-3);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--sumi);background:var(--sumi);color:var(--washi);transition:background .3s var(--ease),color .3s var(--ease)}
+.btn:hover{background:transparent;color:var(--sumi)}
+.btn.ghost{background:transparent;color:var(--sumi)}
+.btn.ghost:hover{background:var(--sumi);color:var(--washi)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.on-dark{color:var(--washi);border-color:rgba(244,241,234,.5)}
+.btn.on-dark:hover{background:var(--washi);color:var(--sumi)}
+.icon{width:1em;height:1em}
+
+/* header */
+.site-header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.site-header.scrolled{background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--header-h)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px/1 var(--serif);letter-spacing:.04em}
+/* Recortes do logo-claro.png (2381×3367) via background-position, como no protótipo. Trocar por SVG se a marca entregar vetor. */
+.mark{--s:.026;display:block;flex:none;background:url(/logo-claro.png) no-repeat calc(-922px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(880px*var(--s));height:calc(1536px*var(--s));mix-blend-mode:multiply}
+.logo .name{display:flex;flex-direction:column;gap:5px}
+.logo .name small{font:600 9px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sumi-3)}
+.lockup{--s:.11;display:block;background:url(/logo-claro.png) no-repeat calc(-300px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(2081px*var(--s));height:calc(2251px*var(--s));mix-blend-mode:multiply}
+.menu{display:none;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:var(--sumi-2);position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--hanko);transition:width .3s var(--ease)}
+.menu a:hover::after,.menu a[aria-current]::after{width:100%}
+.menu a[aria-current]{color:var(--sumi)}
+.nav-cta{display:none}
+.burger{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:22px;height:1px;background:var(--sumi);box-shadow:0 -6px 0 var(--sumi),0 6px 0 var(--sumi);transition:.3s}
+.burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+.drawer{position:fixed;inset:var(--header-h) 0 0;background:var(--washi);padding:32px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer li{border-bottom:1px solid var(--line)}
+.drawer a{display:flex;justify-content:space-between;padding:18px 0;text-decoration:none;font:500 22px/1 var(--serif)}
+.drawer a[aria-current]{color:var(--hanko)}
+.drawer a small{font:12px var(--sans);color:var(--sumi-3)}
+@media(min-width:960px){.menu,.nav-cta{display:flex}.burger,.drawer{display:none}}
+
+/* card (home e catálogo) */
+.card{display:flex;flex-direction:column;min-width:0}
+.card .media{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--washi-2)}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .media img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;left:14px;background:var(--washi);font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:7px 9px}
+.tag.red{background:var(--hanko);color:var(--washi)}
+.card .body{padding-top:20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:22px}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{color:var(--hanko)}
+.card .jp{font:400 13px var(--serif);color:var(--sumi-3)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
+.specs div{padding:10px 0}
+.specs div+div{padding-left:12px;border-left:1px solid var(--line)}
+.specs dt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sumi-3)}
+.specs dd{margin:2px 0 0;font-size:14px;font-weight:600}
+.card .buy{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:auto}
+.price{font:600 20px/1 var(--serif)}
+.price small{display:block;font:500 11px/1.4 var(--sans);color:var(--sumi-3);letter-spacing:.04em}
+.wa{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;font:600 12px/1 var(--sans);letter-spacing:.04em;text-decoration:none;border:1px solid var(--sumi);transition:.3s var(--ease);white-space:nowrap}
+.wa:hover{background:var(--sumi);color:var(--washi)}
+.wa svg{width:15px;height:15px}
+.similar{align-self:flex-start;font-size:13px;color:var(--sumi-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;padding:6px 0;transition:color .3s}
+.similar:hover{color:var(--hanko);text-decoration-color:var(--hanko)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line);padding-block:56px 32px;font-size:14px}
+.f-grid{display:grid;gap:40px}
+.f-grid h4{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sumi-3);margin:0 0 16px}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f-grid a{text-decoration:none;color:var(--sumi-2)}
+.f-grid a:hover{color:var(--hanko)}
+.f-text{color:var(--sumi-3);margin-top:16px;max-width:34ch}
+.f-muted{color:var(--sumi-3)}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.social a:hover{border-color:var(--sumi);background:var(--sumi);color:var(--washi)}
+.social svg{width:18px;height:18px}
+.f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--sumi-3)}
+@media(min-width:800px){.f-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:var(--sumi);color:var(--washi);display:grid;place-items:center;box-shadow:var(--shadow-float);transition:transform .3s var(--ease),background .3s}
+.float-wa:hover{transform:scale(1.06);background:var(--hanko)}
+.float-wa svg{width:24px;height:24px}
+
+/* Revelação: só esconde quando o JS está ativo (html.js). Sem JS, ou em captura de página inteira, o conteúdo aparece. */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
