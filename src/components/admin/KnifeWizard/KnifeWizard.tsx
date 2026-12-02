@@ -101,7 +101,7 @@ export function KnifeWizard({ knife }: { knife?: Knife }) {
       novos.map(async (f, i) => {
         try {
           const img = await resizeInBrowser(f.file!);
-          const alt = photoAlt({ nome: nomeFinal(d), tipo: d.tipo }, base + i + 1);
+          const alt = photoAlt({ nome: nomeFinal(d), tipo: d.tipo as Knife["tipo"] }, base + i + 1);
           const res = await fetch("/api/admin/upload", { method: "POST", body: uploadForm(img, alt) });
           const body = (await res.json().catch(() => ({}))) as { src?: unknown; error?: string };
           if (!res.ok || typeof body.src !== "string") throw new Error(body.error || "Não foi possível enviar.");

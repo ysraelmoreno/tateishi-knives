@@ -43,7 +43,7 @@ const img = (name: string) => new File(["x"], name, { type: "image/jpeg" });
 
 function fillEssencial() {
   fireEvent.click(screen.getByRole("radio", { name: /Gyuto/ }));
-  fireEvent.change(screen.getByRole("spinbutton", { name: "Lâmina" }), { target: { value: "210" } });
+  fireEvent.change(screen.getByRole("spinbutton", { name: /Lâmina/ }), { target: { value: "210" } });
 }
 
 describe("KnifeWizard", () => {
