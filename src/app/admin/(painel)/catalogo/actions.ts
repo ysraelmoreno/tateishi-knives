@@ -83,4 +83,3 @@ export async function removeKnife(id: string): Promise<CatalogResult> {
   revalidate(k);
   return { ok: true };
 }
-
