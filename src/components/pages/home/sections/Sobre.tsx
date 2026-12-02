@@ -24,9 +24,11 @@ export function Sobre({ v }: SectionProps) {
             <span className="sec-num">肆 — 04</span>&nbsp;<span>{v("sobre.sobretitulo")}</span>
           </p>
           <h2 id="sobre-t">{v("sobre.titulo")}</h2>
-          <blockquote>
-            <TextLines text={v("sobre.citacao")} />
-          </blockquote>
+          {v("sobre.citacao").trim() && (
+            <blockquote>
+              <TextLines text={v("sobre.citacao")} />
+            </blockquote>
+          )}
           <p>
             <TextLines text={v("sobre.texto1")} />
           </p>

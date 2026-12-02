@@ -17,12 +17,13 @@ export type FooterTexts = {
 export const FOOTER_DEFAULTS: FooterTexts = {
   // 2ª linha: sinal de localidade (SEO.md §1.3); cidade oficial Sorocaba (NAP).
   texto:
-    "Facas forjadas à mão no Brasil. Inspiração japonesa, alma de fogo de chão.\nOficina em Sorocaba (SP) · Envio para todo o Brasil",
+    "Facas forjadas à mão desde 2017. Inspiração japonesa, brasa brasileira.\nOficina em Sorocaba (SP) · Envio para todo o Brasil",
   instagram: INSTAGRAM_HANDLE,
   instagramLink: INSTAGRAM_URL,
-  email: "contato@exemplo.com.br",
-  emailLink: "mailto:contato@exemplo.com.br",
-  horario: "Atendimento seg–sex",
+  // ponytail: sem e-mail real ainda (COPY.md #19): vazio esconde a linha do rodapé.
+  email: "",
+  emailLink: "",
+  horario: "Atendimento pelo WhatsApp",
   copyright: "R. Tateishi — Cutelaria Artesanal. Feito à mão.",
 };
 
@@ -125,9 +126,11 @@ export function Footer({
                   {t.instagram}
                 </a>
               </li>
-              <li>
-                <a href={t.emailLink}>{t.email}</a>
-              </li>
+              {t.email && t.emailLink && (
+                <li>
+                  <a href={t.emailLink}>{t.email}</a>
+                </li>
+              )}
               <li>
                 <span className="f-muted">{t.horario}</span>
               </li>

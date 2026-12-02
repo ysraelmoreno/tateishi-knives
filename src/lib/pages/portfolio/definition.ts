@@ -31,7 +31,7 @@ export const portfolioDefinition: PageDefinition<PortfolioData> = {
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Facas vendidas e encomendas especiais que saíram da oficina. Cada uma nasceu de uma conversa: para quem era, o que precisava cortar, que madeira pedia o cabo. Aqui ficam registradas como numa galeria.",
+            "Facas vendidas e encomendas especiais que saíram da oficina. Cada uma nasceu de uma conversa: para quem era, o que ia cortar, que madeira pedia o cabo. Os japoneses dizem ichigo ichie: cada encontro acontece uma vez só. Cada peça também.",
         },
       ],
     },
@@ -56,14 +56,14 @@ export const portfolioDefinition: PageDefinition<PortfolioData> = {
       label: "Chamada: encomenda",
       Component: PortfolioCta,
       fields: [
-        { key: "cta.sobretitulo", label: "Sobretítulo", tipo: "texto", padrao: "Encomenda" },
+        { key: "cta.sobretitulo", label: "Sobretítulo", tipo: "texto", padrao: "Sob encomenda" },
         { key: "cta.titulo", label: "Título", tipo: "texto", padrao: "Sua peça pode ser a próxima." },
         {
           key: "cta.texto",
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Conte o que você cozinha, como segura a faca e que madeira te agrada. O Rafael responde com um desenho e um orçamento.",
+            "Conte o que você cozinha, como segura a faca e que madeira te agrada. O Rafael responde pelo WhatsApp com as opções e um orçamento.",
         },
         { key: "cta.botao", label: "Botão", tipo: "texto", padrao: "Pedir orçamento" },
         { key: "cta.link", label: "Link do botão", tipo: "link", padrao: "/orcamento" },

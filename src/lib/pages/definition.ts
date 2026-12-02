@@ -36,6 +36,11 @@ export type PageDefinition<D = unknown> = {
   sections: SectionDef<D>[];
   /** Ordem de fábrica (ids de `sections` com Component). */
   ordemPadrao: string[];
+  /**
+   * Seções ocultas de fábrica (ex.: Imprensa, sem dados reais ainda). Vale enquanto a página não tem
+   * conteúdo salvo; o editor deve partir desta lista ao abrir/restaurar a página. Nunca seção `fixa`.
+   */
+  ocultasPadrao?: string[];
   /** Título e descrição de fábrica (SEO.md §4.2). Chaves `seo.*` em `valores` sobrescrevem (T26). */
   seo: { title: string; description: string };
 };

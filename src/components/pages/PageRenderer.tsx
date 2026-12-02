@@ -4,7 +4,8 @@ import { defaultValues, type PageDefinition } from "@/lib/pages/definition";
 
 /**
  * Renderer genérico das páginas do builder (home, catálogo, portfólio, cuteleiro).
- * Aplica `ordem` (ids fora dela seguem na ordem de fábrica), `ocultas` (nunca em seção `fixa`) e `valores`.
+ * Aplica `ordem` (ids fora dela seguem na ordem de fábrica), `ocultas` (sem conteúdo salvo: `ocultasPadrao`;
+ * nunca em seção `fixa`) e `valores`.
  * Cada `Component` desenha o próprio `<section data-section={id}>`, dentro de `<div data-page={def.page}>`
  * (escopo do CSS: src/styles/sections.css e o CSS de cada página). Estilos e blocos entram na T17.
  * `content` já vem do sanitizePage (T11/T17); `null` = página de fábrica.
@@ -28,7 +29,7 @@ export function PageRenderer<D>({
   };
 
   const byId = new Map(def.sections.flatMap((s) => (s.Component ? [[s.id, s] as const] : [])));
-  const ocultas = new Set(content?.ocultas ?? []);
+  const ocultas = new Set(content?.ocultas ?? def.ocultasPadrao ?? []);
   const ids = [
     ...new Set([...(content?.ordem ?? []), ...def.ordemPadrao, ...byId.keys()]),
   ].filter((id) => byId.has(id) && !(ocultas.has(id) && !byId.get(id)!.fixa));

@@ -39,6 +39,8 @@ export const cuteleiroDefinition: PageDefinition<null> = {
     "imprensa",
     "cta",
   ],
+  // Imprensa sem itens reais ainda (COPY.md #17): oculta de fábrica.
+  ocultasPadrao: ["imprensa"],
   sections: [
     {
       id: "abertura",
@@ -46,12 +48,12 @@ export const cuteleiroDefinition: PageDefinition<null> = {
       fixa: true, // tem o <h1>
       Component: S.Abertura,
       fields: [
-        t("abertura.sobretitulo", "Sobretítulo", "O cuteleiro"),
+        t("abertura.sobretitulo", "Sobretítulo", "O cuteleiro · 職人"),
         t("abertura.titulo", "Nome", "Rafael Tateishi"),
         tl(
           "abertura.texto",
           "Apresentação",
-          "Cuteleiro brasileiro, forja facas de cozinha de inspiração japonesa e lâminas de churrasco, uma de cada vez, numa oficina pequena em Sorocaba (SP), onde cada peça passa pelas mesmas mãos do começo ao fim.",
+          "Cuteleiro em Sorocaba (SP), forja à mão desde 2017 facas de cozinha de inspiração japonesa e facas de churrasco, uma de cada vez. Shokunin katagi é o temperamento do artesão japonês: não aceitar atalho por pressa nem por preço. É essa a régua da oficina.",
         ),
         t("abertura.botao", "Botão", "Encomendar uma faca"),
         t("abertura.botao2", "Botão 2", "Ver o processo"),
@@ -69,7 +71,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "historia.texto",
           "Texto (parágrafos separados por linha em branco)",
-          "Tudo começou com uma faca de churrasco feita no quintal, com uma lima velha, um maçarico e muita teimosia. A primeira lâmina entortou na têmpera; a segunda cortou.\n\nCom o tempo, a curiosidade levou aos livros, às feiras e aos cuteleiros mais experientes. Veio o encanto pela cutelaria japonesa: geometrias finas, aços duros e a ideia de que uma faca boa é aquela que desaparece na mão.\n\nHoje a oficina segue pequena de propósito. Cada faca é desenhada, forjada, temperada, afiada e encabada pela mesma pessoa, e sai com o nome 立石 gravado na lâmina.",
+          "A R. Tateishi forja facas à mão desde 2017. Do churrasco à cozinha de inspiração japonesa, o rigor é o mesmo: geometria, equilíbrio e fio.\n\nA oficina segue pequena de propósito. Cada faca é desenhada, forjada, temperada, afiada e encabada na mesma bancada.",
         ),
       ],
     },
@@ -79,15 +81,15 @@ export const cuteleiroDefinition: PageDefinition<null> = {
       Component: S.Nome,
       fields: [
         t("nome.numero", "Número", "弐 — 02"),
-        t("nome.titulo", "Título", "立石, a pedra que se ergue"),
-        t("nome.glifo1.leitura", "1º kanji: leitura", "tate / tatsu"),
+        t("nome.titulo", "Título", "立石, o nome da família"),
+        t("nome.glifo1.leitura", "1º kanji: leitura", "tate (tatsu, tateru)"),
         t("nome.glifo1.sentido", "1º kanji: sentido", "erguer-se, ficar de pé"),
         t("nome.glifo2.leitura", "2º kanji: leitura", "ishi"),
         t("nome.glifo2.sentido", "2º kanji: sentido", "pedra"),
         tl(
           "nome.texto",
           "Texto",
-          "Tateishi, o sobrenome da família, se escreve 立石: “pedra em pé”. É a pedra firme no meio do caminho, que não sai do lugar, e é também a pedra de afiar, sem a qual nenhum fio existe. Essa é a marca gravada em cada lâmina.",
+          "Tateishi, o sobrenome da família, se escreve 立石: o kanji de erguer-se, ficar de pé, ao lado do kanji de pedra. Gostamos da imagem que os dois formam juntos: uma pedra de pé, firme no lugar. É o nome que assina cada faca.",
         ),
       ],
     },
@@ -112,7 +114,10 @@ export const cuteleiroDefinition: PageDefinition<null> = {
               "Função antes de enfeite",
               "Geometria, equilíbrio e retenção de fio vêm primeiro. A beleza vem do que funciona bem.",
             ],
-            ["Para a vida toda", "Aços escolhidos para durar, cabos estabilizados e afiação garantida para quem compra."],
+            [
+              "Feita para durar",
+              "Aço escolhido para o uso e cabo pensado para a água da cozinha. Bem cuidada, a faca acompanha você por muitos anos.",
+            ],
           ],
         ),
       ],
@@ -127,7 +132,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "oficina.texto",
           "Texto",
-          "Uma bigorna, uma forja a gás, pedras de afiar e muita luz natural, em Sorocaba (SP). É ali que o aço vira faca. Atendemos a região de Sorocaba e enviamos para todo o Brasil.",
+          "É em Sorocaba (SP) que o aço vira faca: forja, tratamento térmico, afiação e cabo, tudo na mesma oficina. A oficina não recebe visitas; atendemos Sorocaba, Votorantim e região pelo WhatsApp e enviamos para todo o Brasil.",
         ),
         ...items(
           "oficina",
@@ -157,7 +162,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
       fields: [
         t("trajetoria.numero", "Número", "伍 — 05"),
         t("trajetoria.titulo", "Título", "Linha do tempo"),
-        tl("trajetoria.texto", "Texto", "Os marcos da oficina, do quintal até aqui."),
+        tl("trajetoria.texto", "Texto", "Os marcos da oficina, de 2017 até aqui."),
         ...items(
           "trajetoria",
           "Marco",
@@ -166,16 +171,13 @@ export const cuteleiroDefinition: PageDefinition<null> = {
             ["titulo", "título", "texto"],
             ["texto", "texto", "textoLongo"],
           ],
+          // Marcos 2 a 4 vazios = escondidos (Trajetoria pula marco sem ano e título) até o Rafael confirmar (COPY.md #10).
           [
-            ["2014", "A primeira faca", "Uma faca de churrasco feita no quintal, de uma lima reaproveitada."],
-            ["2016", "A primeira forja", "Forja a gás montada em casa e os primeiros aços carbono comprados."],
-            [
-              "2019",
-              "Encontro com a cutelaria japonesa",
-              "Estudo de geometrias, tratamento térmico e afiação em pedras d’água.",
-            ],
-            ["2022", "Nasce a R. Tateishi", "A marca 立石 passa a ser gravada nas lâminas e as encomendas ganham fila."],
-            ["2026", "Hoje", "Catálogo próprio, peças sob encomenda e envio para todo o Brasil."],
+            ["2017", "Começa a forja", "Rafael começa a forjar facas à mão."],
+            ["", "", ""],
+            ["", "", ""],
+            ["", "", ""],
+            ["2026", "Hoje", "Site próprio, peças prontas e sob encomenda, envio para todo o Brasil."],
           ],
         ),
       ],
@@ -203,15 +205,16 @@ export const cuteleiroDefinition: PageDefinition<null> = {
           [
             [
               "Aços carbono",
-              "Fio muito agudo e fácil de afiar. Pedem secar logo após o uso e criam pátina com o tempo.",
-              "Aogami #2 | 61–63 HRC\n1095 | 60–62 HRC\n52100 | 60–62 HRC\n5160 | 57–59 HRC · churrasco e campo",
+              "Fio muito agudo e fácil de afiar. Pedem secar logo após o uso e escurecem com o tempo, criando pátina. Wabi-sabi é a estética japonesa que vê beleza no que o tempo marca.",
+              // Listas de aços e cabos vazias até o Rafael confirmar (COPY.md #3, #11).
+              "",
             ],
-            ["Aços inox", "Menos manutenção, ótimos para o dia a dia na cozinha.", "AEB-L | 60–62 HRC\nVG-10 | 59–61 HRC"],
-            ["Damasco", "Camadas de dois aços soldadas na forja. Cada desenho é único.", "1095 / 15N20 | 58–60 HRC"],
+            ["Aços inox", "Menos manutenção, ótimos para o dia a dia na cozinha.", ""],
+            ["Damasco", "Camadas de dois aços soldadas na forja. Cada desenho é único.", ""],
             [
               "Cabos",
               "Madeiras estabilizadas para não rachar nem inchar com a água.",
-              "Madeiras brasileiras | estabilizadas em resina\nÉbano e búfalo | cabos estilo japonês (wa)\nMicarta e G10 | facas de campo",
+              "",
             ],
           ],
         ),
@@ -227,7 +230,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "processo.texto",
           "Texto",
-          "Da barra de aço à faca pronta: dezenas de horas, seis etapas e nenhum atalho.",
+          "Da barra de aço à faca pronta: seis etapas, as mesmas mãos e nenhum atalho.",
         ),
         f("processo.foto", "Foto", "imagem", "/fotos/forja.jpg"),
         t("processo.alt", "Descrição da foto (alt)", "Martelo batendo em aço incandescente sobre a bigorna, com faíscas"),
@@ -245,37 +248,37 @@ export const cuteleiroDefinition: PageDefinition<null> = {
               "図",
               "Desenho e escolha do aço",
               "Conversa sobre o uso, a mão e o estilo de quem vai cozinhar. Sai um desenho em escala e a escolha do aço.",
-              "1 a 3 dias",
+              "",
             ],
             [
               "鍛",
               "Forja",
               "O aço é aquecido e martelado até ganhar a forma da lâmina, alinhando a estrutura do metal ao longo do perfil.",
-              "4 a 8 horas",
+              "",
             ],
             [
-              "焼",
+              "", // 焼 sem fonte confirmada (COPY.md §2): etapa sem kanji
               "Têmpera e revenimento",
-              "Normalização, têmpera em óleo e revenimento controlado para chegar à dureza ideal: firme no fio, tenaz no corpo.",
-              "1 dia",
+              "Normalização, têmpera e revenimento controlados para chegar à dureza certa: firme no fio, tenaz no corpo.",
+              "",
             ],
             [
               "削",
               "Desbaste e geometria",
               "A lâmina é afinada até a espessura certa, com o chanfro e a curvatura que definem como ela corta.",
-              "6 a 10 horas",
+              "",
             ],
             [
               "研",
               "Afiação",
-              "Pedras d’água de granulação progressiva, até o fio cortar papel sem esforço. Por fim, o polimento.",
-              "2 a 4 horas",
+              "Afiação progressiva até o fio cortar papel sem esforço. Por fim, o polimento.",
+              "",
             ],
             [
-              "仕",
+              "", // 仕 sozinho não quer dizer acabamento (seria 仕上げ, shiage): etapa sem kanji
               "Cabo e acabamento",
-              "Cabo em madeira estabilizada, ajuste fino do equilíbrio e a gravação de 立石 na lâmina.",
-              "1 a 2 dias",
+              "Cabo, ajuste fino do equilíbrio e a assinatura do cuteleiro.",
+              "",
             ],
           ],
         ),
@@ -315,7 +318,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "cta.texto",
           "Texto",
-          "Conte como você cozinha. A gente escolhe junto o perfil, o aço e o cabo, e você acompanha cada etapa por fotos.",
+          "Conte como você cozinha. A gente escolhe junto o perfil, o aço e o cabo, e você acompanha a peça pelo WhatsApp até a entrega.",
         ),
         t("cta.botao", "Botão", "Pedir orçamento"),
         t("cta.botao2", "Botão 2", "Ver facas prontas"),

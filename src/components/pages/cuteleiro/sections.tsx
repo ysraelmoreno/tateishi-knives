@@ -168,15 +168,18 @@ export function Trajetoria({ v }: P) {
       <div className="wrap">
         <SecHead v={v} id="tl-t" prefix="trajetoria" />
         <ol className="c-timeline">
-          {range(5).map((n) => (
-            <li className="rv" key={n}>
-              <time>{v(`trajetoria.${n}.ano`)}</time>
-              <div>
-                <h3>{v(`trajetoria.${n}.titulo`)}</h3>
-                <p>{v(`trajetoria.${n}.texto`)}</p>
-              </div>
-            </li>
-          ))}
+          {/* Marco sem ano nem título fica de fora (os de fábrica 2 a 4 vêm vazios até o Rafael confirmar). */}
+          {range(5)
+            .filter((n) => v(`trajetoria.${n}.ano`).trim() || v(`trajetoria.${n}.titulo`).trim())
+            .map((n) => (
+              <li className="rv" key={n}>
+                <time>{v(`trajetoria.${n}.ano`)}</time>
+                <div>
+                  <h3>{v(`trajetoria.${n}.titulo`)}</h3>
+                  <p>{v(`trajetoria.${n}.texto`)}</p>
+                </div>
+              </li>
+            ))}
         </ol>
       </div>
     </section>
@@ -238,7 +241,7 @@ export function Processo({ v }: P) {
                   {v(`processo.${n}.titulo`)} <small>{String(n).padStart(2, "0")}</small>
                 </h3>
                 <p>{v(`processo.${n}.texto`)}</p>
-                <span className="tempo">{v(`processo.${n}.tempo`)}</span>
+                {v(`processo.${n}.tempo`) && <span className="tempo">{v(`processo.${n}.tempo`)}</span>}
               </div>
             </li>
           ))}

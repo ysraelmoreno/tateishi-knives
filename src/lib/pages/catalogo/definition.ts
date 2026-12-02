@@ -27,7 +27,7 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
           key: "topo.sobretitulo",
           label: "Sobretítulo",
           tipo: "texto",
-          padrao: "Facas forjadas à mão",
+          padrao: "Facas japonesas e de churrasco, feitas à mão",
         },
         { key: "topo.titulo", label: "Título", tipo: "texto", padrao: "Catálogo" },
         { key: "topo.kanji", label: "Kanji", tipo: "texto", padrao: "刃物" },
@@ -36,7 +36,7 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Peças prontas para envio e modelos feitos sob encomenda. Cada faca é única: o acabamento e o desenho do aço variam de uma para outra.",
+            "Facas japonesas artesanais e facas de churrasco prontas para envio, e modelos feitos sob encomenda. Os perfis japoneses vêm do washoku, a cozinha japonesa, e servem igual na cozinha brasileira. Cada faca é única: o desenho do aço, o cabo e o acabamento variam de uma para outra.",
         },
       ],
     },
@@ -57,7 +57,7 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
           label: "Sem resultados: texto",
           tipo: "textoLongo",
           padrao:
-            "Não achou o que procura? Cada peça pode ser feita sob medida: escolha o tipo, o aço e o cabo.",
+            "Nada por aqui com esses filtros. Toda faca pode ser feita sob encomenda: você escolhe o perfil, o aço e o cabo.",
         },
         {
           key: "grade.vazio.botao",
@@ -73,12 +73,13 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
       Component: CatalogCta,
       fields: [
         { key: "cta.sobretitulo", label: "Sobretítulo", tipo: "texto", padrao: "Sob encomenda" },
-        { key: "cta.titulo", label: "Título", tipo: "texto", padrao: "Não achou o que procura?" },
+        { key: "cta.titulo", label: "Título", tipo: "texto", padrao: "A faca que ainda não existe." },
         {
           key: "cta.texto",
           label: "Texto",
           tipo: "textoLongo",
-          padrao: "Cada peça pode ser feita sob medida: escolha o tipo, o aço e o cabo.",
+          padrao:
+            "Conte como você cozinha. O Rafael desenha o perfil, escolhe o aço com você e forja a peça sob encomenda.",
         },
         { key: "cta.botao", label: "Botão", tipo: "texto", padrao: "Pedir um orçamento" },
         { key: "cta.link", label: "Link do botão", tipo: "link", padrao: "/orcamento" },
