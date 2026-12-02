@@ -1,0 +1,294 @@
+/* Catálogo do painel: CSS do protótipo docs/pages/admin/index.html (seção Catálogo). */
+.wrap {
+  display: grid;
+  gap: 12px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.toolbar {
+  display: grid;
+  gap: 8px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+@media (min-width: 900px) {
+  .toolbar {
+    grid-template-columns: 1fr auto;
+  }
+  .row {
+    grid-template-columns: 180px 180px auto;
+  }
+}
+.in {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+.in:focus-visible,
+.acts > *:focus-visible,
+.btn:focus-visible,
+.viewtoggle button:focus-visible {
+  outline: 2px solid var(--hanko);
+  outline-offset: 2px;
+}
+.viewtoggle {
+  display: flex;
+  border: 1px solid var(--line-2);
+}
+.viewtoggle button {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--paper);
+  font: 700 12px var(--sans);
+  cursor: pointer;
+}
+.viewtoggle button[aria-pressed="true"] {
+  background: var(--sumi);
+  color: var(--washi);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.count {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sumi-3);
+}
+.empty {
+  grid-column: 1 / -1;
+  color: var(--sumi-3);
+}
+
+.cat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.item[aria-busy="true"] {
+  opacity: 0.6;
+}
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--washi-2);
+  overflow: hidden;
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.noimg {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 40px;
+  color: var(--sumi-3);
+}
+.sold .media img {
+  filter: grayscale(1) opacity(0.7);
+}
+.info {
+  padding: 12px 12px 8px;
+  flex: 1;
+  min-width: 0;
+}
+.info h3 {
+  margin: 0;
+  font: 600 17px/1.3 var(--serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meta {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--sumi-3);
+}
+.price {
+  margin: 8px 0 0;
+  font: 600 16px/1 var(--serif);
+}
+.tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  font: 700 10px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-2);
+  white-space: nowrap;
+  background: var(--paper);
+}
+.vendida {
+  color: var(--sumi-3);
+  border-color: var(--line);
+}
+.rascunho {
+  background: var(--washi-3);
+  border-color: transparent;
+  color: var(--sumi-2);
+}
+.encomenda {
+  border-style: dashed;
+}
+.star {
+  border-color: var(--hanko);
+  color: var(--hanko);
+}
+.seesite {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sumi-2);
+  text-underline-offset: 3px;
+}
+.seesite:hover {
+  color: var(--hanko);
+}
+
+.acts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--line);
+}
+.acts > * {
+  min-height: 48px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+  font: 700 10px/1.2 var(--sans);
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--sumi-2);
+  text-decoration: none;
+  cursor: pointer;
+}
+.acts > *:first-child {
+  border-left: 0;
+}
+.acts > *:hover {
+  background: var(--washi-2);
+  color: var(--sumi);
+}
+.acts .key {
+  color: var(--hanko);
+}
+
+.offer {
+  padding: 12px;
+  border-top: 1px solid var(--hanko);
+  background: #fbeeed;
+  display: grid;
+  gap: 8px;
+}
+.offer p {
+  margin: 0;
+  font: 600 15px/1.3 var(--serif);
+}
+.offer div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--sumi);
+  background: var(--sumi);
+  color: var(--washi);
+  font: 700 13px var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ghost {
+  background: transparent;
+  color: var(--sumi);
+  border-color: var(--line-2);
+}
+.red {
+  background: var(--hanko);
+  border-color: var(--hanko);
+  color: #fff;
+}
+.linkbtn {
+  border: 0;
+  background: none;
+  font: 600 13px var(--sans);
+  color: var(--sumi-2);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Modo lista */
+.list {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.list .item {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.list .item:first-child {
+  border-top: 0;
+}
+.list .media {
+  width: 88px;
+  flex: none;
+  margin: 8px 0 8px 8px;
+}
+.list .info {
+  flex: 1 1 200px;
+}
+.list .acts {
+  border-top: 0;
+  flex: 0 1 420px;
+}
+.list .offer {
+  flex: 1 1 100%;
+}

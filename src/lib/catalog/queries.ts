@@ -6,7 +6,7 @@ import { rowToKnife, SLUG_RE, type Knife, type KnifeRow } from "./schema";
 // para as regras do CONTRATO ficarem num lugar só (rules.ts).
 // ponytail: lê tudo de uma vez; trocar por WHERE/LIMIT no SQL se passar de algumas centenas de facas.
 
-const COLS =
+export const COLS =
   "id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, status, publicado, destaque, portfolio, descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem";
 
 async function listPublished(db: D1Database): Promise<Knife[]> {
