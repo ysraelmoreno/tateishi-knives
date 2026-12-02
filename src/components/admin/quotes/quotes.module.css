@@ -137,6 +137,7 @@
   border-color: var(--line);
 }
 .respondido {
+  border-color: var(--sumi);
 }
 
 .qcard {
