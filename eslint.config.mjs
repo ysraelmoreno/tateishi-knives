@@ -11,6 +11,7 @@ export default defineConfig([
     ".wrangler/**",
     ".build/**",
     ".collie/**",
+    "checks/**",
     "docs/**",
     "node_modules/**",
     "next-env.d.ts",
