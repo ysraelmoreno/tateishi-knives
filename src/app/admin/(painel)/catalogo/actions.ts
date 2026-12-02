@@ -12,6 +12,7 @@ import {
   setFeatured,
   setPublished,
 } from "@/lib/catalog/admin-repo";
+import { upsertKnife, type UpsertResult } from "@/lib/catalog/upsert";
 import { getDb } from "@/lib/env";
 
 export type CatalogResult = { ok: true; id?: string } | { ok: false; erro: string };
@@ -82,4 +83,21 @@ export async function removeKnife(id: string): Promise<CatalogResult> {
   await deleteKnife(getDb(), k.id);
   revalidate(k);
   return { ok: true };
+}
+
+/**
+ * Wizard Nova/Editar faca (T15). Sem `originalId` cria; com ele edita. Revalida as páginas da faca nova e, se o id
+ * ou o tipo mudou, também as da antiga.
+ */
+export async function saveKnife(raw: unknown, originalId?: string): Promise<UpsertResult> {
+  await requireAdmin();
+  const before = originalId === undefined ? null : await load(originalId);
+  if (originalId !== undefined && !before) {
+    return { ok: false, campos: { id: "Essa faca não existe mais. Recarregue a página." } };
+  }
+  const r = await upsertKnife(getDb(), raw, { originalId: before?.id });
+  if (!r.ok) return r;
+  revalidate({ id: r.id, tipo: (raw as { tipo: string }).tipo });
+  if (before && (before.id !== r.id || before.tipo !== (raw as { tipo: string }).tipo)) revalidate(before);
+  return r;
 }

@@ -1,7 +1,7 @@
 import { requireAdminApi } from "@/lib/auth/guard";
-import { run } from "@/lib/db";
 import { getEnv } from "@/lib/env";
-import { imageKey, imageSrc, MAX_UPLOAD_BODY, validateUpload } from "@/lib/images";
+import { first, run } from "@/lib/db";
+import { imageKey, imageSrc, MAX_UPLOAD_BODY, ogKey, validateOgUpload, validateUpload } from "@/lib/images";
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -27,6 +27,7 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return json({ error: "Envio inválido." }, 400);
   }
+  if (form.has("og")) return saveOg(form);
   const check = await validateUpload(form);
   if (!check.ok) return json({ error: check.error }, check.status);
 
@@ -49,4 +50,16 @@ export async function POST(request: Request): Promise<Response> {
     JSON.stringify(sizes),
   );
   return json({ id, sizes, width, height, src: imageSrc(id, files[files.length - 1].width) }, 201);
+}
+
+/** Variante og (capa escolhida no wizard, T15): só para uma foto que já existe. */
+async function saveOg(form: FormData): Promise<Response> {
+  const check = await validateOgUpload(form);
+  if (!check.ok) return json({ error: check.error }, check.status);
+  const { DB, MEDIA } = getEnv();
+  if (!(await first(DB, "SELECT 1 AS x FROM images WHERE id = ?", check.id))) {
+    return json({ error: "Foto não encontrada." }, 404);
+  }
+  await MEDIA.put(ogKey(check.id), check.bytes, { httpMetadata: { contentType: "image/jpeg" } });
+  return json({ id: check.id, og: `/img/${ogKey(check.id)}` }, 201);
 }

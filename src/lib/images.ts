@@ -9,8 +9,12 @@ export const MAX_UPLOAD_BODY = IMAGE_WIDTHS.length * MAX_IMAGE_BYTES + 64 * 1024
 const WEBP_QUALITY = 0.82;
 
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-/** Chave no R2 (e caminho depois de /img/): fotos/<uuid>/<largura>.webp */
-export const IMAGE_KEY_RE = new RegExp(`^fotos/(${UUID})/(480|960|1600)\\.webp$`);
+/** Chave no R2 (e caminho depois de /img/): fotos/<uuid>/<largura>.webp, ou fotos/<uuid>/og.jpg (compartilhamento). */
+export const IMAGE_KEY_RE = new RegExp(`^fotos/(${UUID})/(?:(480|960|1600)\\.webp|og\\.jpg)$`);
+const UUID_RE = new RegExp(`^${UUID}$`);
+/** Variante de compartilhamento (SEO.md §4.3): capa recortada em 1200×630, JPEG 0,85. */
+export const OG_SIZE = { width: 1200, height: 630 } as const;
+export const ogKey = (id: string) => `fotos/${id}/og.jpg`;
 const IMG_SRC_RE = new RegExp(`^/img/fotos/(${UUID})/(480|960|1600)\\.webp$`);
 
 export const imageKey = (id: string, w: ImageWidth) => `fotos/${id}/${w}.webp`;
@@ -94,6 +98,25 @@ export async function validateUpload(form: FormData): Promise<UploadCheck> {
   return { ok: true, value: { alt, width, height, files } };
 }
 
+/**
+ * Upload da variante og de uma foto já enviada: campos `id` (uuid da foto) e `og` (JPEG). Mandado pelo wizard
+ * quando a foto vira capa (T15).
+ */
+export async function validateOgUpload(
+  form: FormData,
+): Promise<{ ok: true; id: string; bytes: Uint8Array } | { ok: false; status: number; error: string }> {
+  for (const key of form.keys()) {
+    if (key !== "id" && key !== "og") return { ok: false, status: 400, error: `Campo inesperado: ${key}.` };
+  }
+  const id = String(form.get("id") ?? "");
+  const f = form.get("og");
+  if (!UUID_RE.test(id) || !f || typeof f === "string") return { ok: false, status: 400, error: "Envio inválido." };
+  if (f.size > MAX_IMAGE_BYTES) return { ok: false, status: 413, error: "Foto grande demais (máximo 1,5 MB por tamanho)." };
+  const bytes = new Uint8Array(await f.arrayBuffer());
+  if (sniffImageType(bytes) !== "image/jpeg") return { ok: false, status: 415, error: "A imagem de compartilhamento deve ser JPEG." };
+  return { ok: true, id, bytes };
+}
+
 export type ResizedImage = {
   width: number;
   height: number;
@@ -103,10 +126,14 @@ export type ResizedImage = {
 /**
  * No navegador: gera WebP 0,82 em 480/960/1600 (só as larguras ≤ a original; nunca amplia).
  * Navegador sem WebP no canvas cai para JPEG. Foto com menos de 480 px de largura é recusada.
+ * Com `{ og: true }`: só a variante de compartilhamento (recorte central 1200×630, JPEG 0,85).
  */
-export async function resizeInBrowser(file: Blob): Promise<ResizedImage> {
+export async function resizeInBrowser(file: Blob): Promise<ResizedImage>;
+export async function resizeInBrowser(file: Blob, opts: { og: true }): Promise<Blob>;
+export async function resizeInBrowser(file: Blob, opts?: { og: true }): Promise<ResizedImage | Blob> {
   const bitmap = await createImageBitmap(file);
   try {
+    if (opts?.og) return await ogBlob(bitmap);
     const widths = IMAGE_WIDTHS.filter((w) => w <= bitmap.width);
     if (!widths.length)
       throw new Error("Foto pequena demais: use uma com pelo menos 480 px de largura.");
@@ -127,6 +154,24 @@ export async function resizeInBrowser(file: Blob): Promise<ResizedImage> {
   } finally {
     bitmap.close();
   }
+}
+
+async function ogBlob(bitmap: ImageBitmap): Promise<Blob> {
+  const { width: W, height: H } = OG_SIZE;
+  // Recorte central que cobre 1200×630 (como object-fit: cover).
+  const scale = Math.max(W / bitmap.width, H / bitmap.height);
+  const sw = W / scale;
+  const sh = H / scale;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Este navegador não consegue preparar a foto.");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(bitmap, (bitmap.width - sw) / 2, (bitmap.height - sh) / 2, sw, sh, 0, 0, W, H);
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+  if (!blob) throw new Error("Não foi possível preparar a foto.");
+  return blob;
 }
 
 async function toBlob(canvas: HTMLCanvasElement): Promise<Blob> {

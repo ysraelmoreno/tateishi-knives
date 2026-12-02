@@ -5,6 +5,7 @@ import imageLoader, {
   MAX_IMAGE_BYTES,
   sniffImageType,
   uploadForm,
+  validateOgUpload,
   validateUpload,
 } from "./images";
 
@@ -165,5 +166,19 @@ describe("validateUpload", () => {
       ok: true,
       value: { width: 960, alt: "Petty" },
     });
+  });
+});
+
+describe("variante og (T15)", () => {
+  it("serve fotos/<uuid>/og.jpg e nada parecido", () => {
+    expect(IMAGE_KEY_RE.test(`fotos/${ID}/og.jpg`)).toBe(true);
+    expect(IMAGE_KEY_RE.test(`fotos/${ID}/og.webp`)).toBe(false);
+    expect(IMAGE_KEY_RE.test(`fotos/${ID}/og.jpg/x`)).toBe(false);
+  });
+  it("aceita só JPEG com uuid válido", async () => {
+    expect(await validateOgUpload(form({ id: ID, og: file(JPEG, "og.jpg", "image/jpeg") }))).toMatchObject({ ok: true, id: ID });
+    expect(await validateOgUpload(form({ id: ID, og: file(WEBP) }))).toMatchObject({ ok: false, status: 415 });
+    expect(await validateOgUpload(form({ id: "../x", og: file(JPEG) }))).toMatchObject({ ok: false, status: 400 });
+    expect(await validateOgUpload(form({ id: ID, og: file(JPEG), alt: "x" }))).toMatchObject({ ok: false, status: 400 });
   });
 });

@@ -1,0 +1,476 @@
+/* Wizard Nova/Editar faca: CSS do protótipo docs/pages/admin/index.html (seção Nova faca). */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.prog {
+  margin-bottom: 20px;
+}
+.prog ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.prog li {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sumi-3);
+}
+.prog li::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--washi-3);
+  margin-bottom: 8px;
+  transition: background 0.3s;
+}
+.prog li.done::before {
+  background: var(--sumi);
+}
+.prog li.on::before {
+  background: var(--hanko);
+}
+.prog li.on {
+  color: var(--sumi);
+}
+.prog li span {
+  font-family: var(--serif);
+  font-weight: 400;
+  margin-right: 4px;
+}
+.wiz {
+  display: grid;
+  gap: 24px;
+}
+.step {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+}
+.steph h2 {
+  font-size: 24px;
+}
+.steph p {
+  color: var(--sumi-2);
+  font-size: 14px;
+  margin-top: 4px;
+}
+.f > span:not(.unit),
+.flabel {
+  display: block;
+  font: 700 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sumi-2);
+  margin-bottom: 8px;
+}
+.f > span em,
+.flabel em {
+  font-style: normal;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--sumi-3);
+}
+.f {
+  display: block;
+}
+.in {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  border-radius: 0;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+.in:focus {
+  outline: none;
+  border-color: var(--sumi);
+  box-shadow: 0 0 0 1px var(--sumi);
+}
+.in:disabled {
+  color: var(--sumi-3);
+  background: var(--washi-2);
+}
+.hint {
+  font-size: 12px;
+  color: var(--sumi-3);
+  margin-top: 6px;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.unit {
+  position: relative;
+  display: block;
+}
+.unit .in {
+  padding-right: 44px;
+}
+.unit i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 13px;
+  color: var(--sumi-3);
+  pointer-events: none;
+}
+.pre .in {
+  padding-left: 40px;
+  padding-right: 12px;
+}
+.pre i {
+  left: 12px;
+  right: auto;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  position: relative;
+}
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+}
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.chip span b {
+  font: 400 13px var(--serif);
+  color: var(--sumi-3);
+}
+.chip input:checked + span {
+  background: var(--sumi);
+  border-color: var(--sumi);
+  color: var(--washi);
+}
+.chip input:focus-visible + span {
+  outline: 2px solid var(--hanko);
+  outline-offset: 2px;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  cursor: pointer;
+}
+.switch b {
+  display: block;
+  font-size: 14px;
+}
+.switch small {
+  color: var(--sumi-3);
+  font-size: 12px;
+}
+.switch input {
+  appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--washi-3);
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+}
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: 0.2s;
+}
+.switch input:checked {
+  background: var(--hanko);
+}
+.switch input:checked::after {
+  transform: translateX(18px);
+}
+.more {
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+}
+.more summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.more .body {
+  display: grid;
+  gap: 16px;
+  padding: 0 14px 16px;
+}
+.muted {
+  font-weight: 500;
+  color: var(--sumi-3);
+  margin-left: auto;
+  margin-right: 12px;
+}
+.drop {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+  padding: 24px 16px;
+  border: 1.5px dashed var(--line-2);
+  background: var(--paper);
+}
+.drop.over {
+  border-color: var(--hanko);
+  background: #fbeeed;
+}
+.kanji {
+  font: 400 36px/1 var(--serif);
+  color: var(--sumi-3);
+}
+.btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+.btns .btn {
+  min-height: 56px;
+  justify-content: center;
+}
+.thumbs {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.thumb {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.thumb.bad img {
+  opacity: 0.35;
+}
+.cap {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  height: 22px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  font: 700 10px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--hanko);
+  color: #fff;
+}
+.num {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  background: rgba(26, 26, 26, 0.7);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.state {
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--sumi-2);
+}
+.state.err {
+  color: var(--hanko);
+  font-weight: 600;
+  margin: 0;
+}
+.tb {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+}
+.tb button {
+  min-height: 40px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: none;
+  font-size: 15px;
+  color: var(--sumi-2);
+  cursor: pointer;
+}
+.tb button:first-child {
+  border-left: 0;
+}
+.tb button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--sumi);
+  background: var(--sumi);
+  color: var(--washi);
+  font: 700 14px var(--sans);
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.ghost {
+  background: transparent;
+  color: var(--sumi);
+  border-color: var(--line-2);
+}
+.red {
+  background: var(--hanko);
+  border-color: var(--hanko);
+  color: #fff;
+}
+.wfoot {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.wfoot .btn {
+  flex: 1;
+  justify-content: center;
+}
+.wfoot .back {
+  flex: 0 0 auto;
+}
+.err {
+  color: var(--hanko);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.preview {
+  display: none;
+}
+.s3 .preview {
+  display: block;
+}
+.eyebrow {
+  font: 700 11px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sumi-3);
+  margin-bottom: 12px;
+}
+.pcard {
+  background: var(--washi);
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+.media {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--washi-2);
+  display: grid;
+  place-items: center;
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pcard h3 {
+  font-size: 20px;
+  margin-top: 14px;
+}
+.price {
+  margin-top: 8px;
+  font-weight: 700;
+}
+@media (min-width: 900px) {
+  .wiz {
+    grid-template-columns: 1fr 340px;
+    align-items: start;
+    gap: 40px;
+  }
+  .preview {
+    display: block;
+    position: sticky;
+    top: 24px;
+  }
+  .wfoot {
+    position: static;
+    padding: 20px 0 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-top: 28px;
+    justify-content: flex-end;
+  }
+  .wfoot .btn {
+    flex: 0 0 auto;
+    min-width: 160px;
+  }
+  .wfoot .back {
+    margin-right: auto;
+    min-width: 0;
+  }
+}
