@@ -1,0 +1,561 @@
+"use client";
+
+import Script from "next/script";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { WhatsAppIcon } from "@/components/site/FloatWhatsApp";
+import { quoteFromForm } from "@/lib/quotes/form";
+import { REFERENCIAS_TEXTO } from "@/lib/quotes/repo";
+import {
+  fieldErrors,
+  QUOTE_ACOS,
+  QUOTE_CABOS,
+  QUOTE_COMPRIMENTOS,
+  QUOTE_CONTATOS,
+  QUOTE_FAIXAS,
+  QUOTE_LABELS,
+  QUOTE_USOS,
+  QuoteInputSchema,
+  UFS,
+  type QuoteInput,
+} from "@/lib/quotes/schema";
+import { quoteWaText, waLink } from "@/lib/whatsapp";
+import { submitQuote } from "./actions";
+
+// Chave de teste da Cloudflare (sempre passa) se o build não tiver a real: o segredo de produção a recusa,
+// então um deploy sem a chave falha fechado em vez de aceitar pedidos sem verificação.
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+type Turnstile = {
+  render: (el: HTMLElement, o: { sitekey: string; language?: string; theme?: string }) => string;
+  reset: (id?: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: Turnstile;
+  }
+}
+
+const TIPOS = [
+  { value: "Gyuto", k: "牛刀", sub: "A faca do chef · 210–240 mm" },
+  { value: "Santoku", k: "三徳", sub: "Uma para tudo · 165–180 mm" },
+  { value: "Nakiri", k: "菜切", sub: "Vegetais · 160–180 mm" },
+  { value: "Petty", k: "ペティ", sub: "Detalhes · 120–150 mm" },
+  { value: "Bunka", k: "文化", sub: "Ponta k-tip · 165–180 mm" },
+  { value: "Churrasco", k: "炎", sub: "Fogo e brasa · 150–250 mm" },
+] as const;
+const PRAZOS = [
+  ["Sem pressa", "Sem pressa"],
+  ["Em até 2 meses", "Em até 2 meses"],
+  ["Data especial", "Tenho uma data especial"],
+] as const;
+const STEPS = ["A faca", "Orçamento", "Contato"] as const;
+const STEP_FIELDS: readonly (readonly string[])[] = [
+  ["tipo", "uso", "comprimento", "aco", "cabo", "personalizacao"],
+  ["faixa", "prazo", "referencias", "mensagem"],
+  ["nome", "whatsapp", "email", "cidade", "uf", "contato_pref", "lgpd"],
+];
+
+/** (11) 98765-4321 enquanto digita. */
+function maskPhone(v: string): string {
+  const d = v.replace(/\D/g, "").slice(0, 11);
+  if (d.length <= 2) return d ? `(${d}` : "";
+  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+}
+
+/** Lê ?faca= no cliente (a página continua estática). */
+function FacaFromUrl({ onFaca }: { onFaca: (f: string) => void }) {
+  const faca = useSearchParams().get("faca")?.trim().slice(0, 80);
+  useEffect(() => {
+    if (faca) onFaca(faca);
+  }, [faca, onFaca]);
+  return null;
+}
+
+type Done = { data: QuoteInput; wa: string };
+
+export function QuoteForm() {
+  const form = useRef<HTMLFormElement>(null);
+  const widget = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+  const [step, setStep] = useState(0);
+  const [errs, setErrs] = useState<Record<string, string>>({});
+  const [alert, setAlert] = useState("");
+  const [faca, setFaca] = useState("");
+  const [count, setCount] = useState(0);
+  const [tsReady, setTsReady] = useState(false);
+  const [done, setDone] = useState<Done | null>(null);
+  const [pending, start] = useTransition();
+
+  // Widget só quando o passo 3 aparece (o token vale 5 min).
+  useEffect(() => {
+    if (step !== 2 || !tsReady || !widget.current || widgetId.current || !window.turnstile) return;
+    widgetId.current = window.turnstile.render(widget.current, {
+      sitekey: SITE_KEY,
+      language: "pt-br",
+      theme: "light",
+    });
+  }, [step, tsReady]);
+
+  const applyFaca = useRef((f: string) => {
+    setFaca(f);
+    const el = form.current;
+    if (!el) return;
+    const tipos = [...el.querySelectorAll<HTMLInputElement>('input[name="tipo"]')];
+    const hit =
+      tipos.find((r) => f.toLowerCase().includes(r.value.toLowerCase())) ??
+      tipos.find((r) => r.value === (/pampa|campo|churras/i.test(f) ? "Churrasco" : "Não sei"));
+    if (hit) hit.checked = true;
+    const msg = el.elements.namedItem("mensagem") as HTMLTextAreaElement | null;
+    if (msg && !msg.value) {
+      msg.value = `Gostaria de uma faca parecida com a ${f}.`;
+      setCount(msg.value.length);
+    }
+  }).current;
+
+  /** Erros do zod só dos campos do passo; vazio = pode seguir. */
+  function check(upTo: number): Record<string, string> {
+    const parsed = QuoteInputSchema.safeParse(quoteFromForm(new FormData(form.current!)));
+    if (parsed.success) return {};
+    const all = fieldErrors(parsed.error);
+    const fields = STEP_FIELDS.slice(0, upTo + 1).flat();
+    return Object.fromEntries(Object.entries(all).filter(([k]) => fields.includes(k)));
+  }
+
+  function focusFirst(e: Record<string, string>) {
+    const name = Object.keys(e)[0];
+    const el = form.current?.querySelector<HTMLElement>(`[name="${name}"]`);
+    el?.focus();
+  }
+
+  function next() {
+    const e = check(step);
+    setErrs(e);
+    setAlert("");
+    if (Object.keys(e).length) return focusFirst(e);
+    setStep((s) => s + 1);
+  }
+
+  function onSubmit(ev: FormEvent<HTMLFormElement>) {
+    ev.preventDefault();
+    const e = check(2);
+    setErrs(e);
+    if (Object.keys(e).length) {
+      setAlert("");
+      return focusFirst(e);
+    }
+    const fd = new FormData(ev.currentTarget);
+    start(async () => {
+      let r: Awaited<ReturnType<typeof submitQuote>>;
+      try {
+        r = await submitQuote(fd);
+      } catch {
+        setAlert("Não foi possível enviar agora. Verifique a conexão e tente de novo.");
+        return;
+      }
+      if (r.ok) {
+        const data = QuoteInputSchema.parse(quoteFromForm(fd));
+        setDone({ data, wa: waLink(r.whatsapp ?? "", quoteWaText(data)) });
+        window.scrollTo({ top: form.current?.parentElement?.offsetTop ?? 0 });
+        return;
+      }
+      setAlert(r.mensagem);
+      if (r.campos) {
+        setErrs(r.campos);
+        const first = STEP_FIELDS.findIndex((f) => f.some((k) => k in r.campos!));
+        if (first >= 0) setStep(first);
+      }
+      if (widgetId.current) window.turnstile?.reset(widgetId.current);
+    });
+  }
+
+  function again() {
+    form.current?.reset();
+    setDone(null);
+    setStep(0);
+    setErrs({});
+    setAlert("");
+    setCount(0);
+    setFaca("");
+    if (widgetId.current) window.turnstile?.reset(widgetId.current);
+  }
+
+  const err = (k: string) =>
+    errs[k] ? (
+      <p className="err" id={`e-${k}`}>
+        {errs[k]}
+      </p>
+    ) : null;
+  const inv = (k: string) => (errs[k] ? { "aria-invalid": true as const, "aria-describedby": `e-${k}` } : {});
+
+  return (
+    <>
+      <Script src={TURNSTILE_SRC} strategy="afterInteractive" onReady={() => setTsReady(true)} />
+      <Suspense fallback={null}>
+        <FacaFromUrl onFaca={applyFaca} />
+      </Suspense>
+
+      {done ? (
+        <div className="fade">
+          <div className="done-head">
+            <span className="stamp" aria-hidden="true">
+              受
+            </span>
+            <div aria-live="polite">
+              <h2>Pedido recebido, {done.data.nome.split(" ")[0]}.</h2>
+              <p>
+                Rafael responde por <b>{done.data.contato_pref}</b> com proposta e prazo. Confira o
+                resumo:
+              </p>
+            </div>
+          </div>
+          <dl className="summary">
+            {Object.entries(QUOTE_LABELS).map(([k, label]) => {
+              const v = done.data[k as keyof QuoteInput];
+              const text = k === "referencias" ? (v ? REFERENCIAS_TEXTO : "") : String(v ?? "");
+              return text.trim() ? (
+                <div key={k}>
+                  <dt>{label}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ) : null;
+            })}
+          </dl>
+          <div className="actions">
+            <a className="btn" href={done.wa} target="_blank" rel="noopener">
+              <WhatsAppIcon /> Prefere conversar? Chamar no WhatsApp
+            </a>
+            <button type="button" className="btn ghost" onClick={again}>
+              Fazer outro pedido
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      <form ref={form} onSubmit={onSubmit} noValidate hidden={!!done}>
+        <ol className="progress" aria-label="Progresso do pedido">
+          {STEPS.map((s, i) => (
+            <li
+              key={s}
+              className={i < step ? "done" : undefined}
+              aria-current={i === step ? "step" : undefined}
+            >
+              {s}
+            </li>
+          ))}
+        </ol>
+        <p className="sr" aria-live="polite">
+          Passo {step + 1} de 3: {STEPS[step]}
+        </p>
+
+        <input type="hidden" name="faca_ref" value={faca} />
+        {faca ? (
+          <p className="from">
+            <span className="k" aria-hidden="true">
+              注
+            </span>
+            <span>
+              Pedido baseado na peça <b>{faca}</b>. Ajuste o que quiser.
+            </span>
+          </p>
+        ) : null}
+
+        <fieldset className="step" hidden={step !== 0}>
+          <legend>A faca</legend>
+          <p className="step-sub">Escolha o perfil e conte como ela vai ser usada.</p>
+
+          <fieldset className="field" {...(errs.tipo ? { "aria-describedby": "e-tipo" } : {})}>
+            <legend>Tipo de faca</legend>
+            <div className="cards">
+              {TIPOS.map((t) => (
+                <label className="choice" key={t.value}>
+                  <input type="radio" name="tipo" value={t.value} />
+                  <span className="tcard">
+                    <span className="k" lang="ja" aria-hidden="true">
+                      {t.k}
+                    </span>
+                    <b>{t.value}</b>
+                    <small>{t.sub}</small>
+                  </span>
+                </label>
+              ))}
+              <label className="choice wide">
+                <input type="radio" name="tipo" value="Não sei" />
+                <span className="tcard help">
+                  <span className="k" aria-hidden="true">
+                    ？
+                  </span>
+                  <b>Não sei, me ajude</b>
+                  <small>Conte como cozinha e Rafael sugere o perfil</small>
+                </span>
+              </label>
+            </div>
+            {err("tipo")}
+          </fieldset>
+
+          <fieldset className="field" {...(errs.uso ? { "aria-describedby": "e-uso" } : {})}>
+            <legend>Uso principal</legend>
+            <div className="chips">
+              {QUOTE_USOS.map((u) => (
+                <label className="choice" key={u}>
+                  <input type="radio" name="uso" value={u} />
+                  <span className="chip">{u}</span>
+                </label>
+              ))}
+            </div>
+            {err("uso")}
+          </fieldset>
+
+          <div className="row two">
+            <div className="field">
+              <label className="lbl" htmlFor="comprimento">
+                Comprimento aproximado <span className="opt">(opcional)</span>
+              </label>
+              <select id="comprimento" name="comprimento" defaultValue="">
+                {QUOTE_COMPRIMENTOS.map((c) => (
+                  <option key={c} value={c}>
+                    {c || "Não sei / o padrão do tipo"}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label className="lbl" htmlFor="aco">
+                Aço preferido <span className="opt">(opcional)</span>
+              </label>
+              <select id="aco" name="aco">
+                {QUOTE_ACOS.map((a) => (
+                  <option key={a}>{a}</option>
+                ))}
+              </select>
+              <p className="hint">Carbono: fio mais fácil, pede cuidado. Inox: menos manutenção.</p>
+            </div>
+          </div>
+
+          <div className="row two">
+            <div className="field">
+              <label className="lbl" htmlFor="cabo">
+                Cabo / madeira <span className="opt">(opcional)</span>
+              </label>
+              <select id="cabo" name="cabo">
+                {QUOTE_CABOS.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label className="lbl" htmlFor="personalizacao">
+                Gravação ou personalização <span className="opt">(opcional)</span>
+              </label>
+              <input
+                type="text"
+                id="personalizacao"
+                name="personalizacao"
+                maxLength={60}
+                placeholder="Ex.: iniciais “M.S.” na lâmina"
+                {...inv("personalizacao")}
+              />
+              {err("personalizacao")}
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset className="step" hidden={step !== 1}>
+          <legend>Orçamento e prazo</legend>
+          <p className="step-sub">Ajuda a propor algo que caiba no seu plano. Nada aqui é definitivo.</p>
+
+          <fieldset className="field" {...(errs.faixa ? { "aria-describedby": "e-faixa" } : {})}>
+            <legend>Faixa de investimento</legend>
+            <div className="chips">
+              {QUOTE_FAIXAS.map((f) => (
+                <label className="choice" key={f}>
+                  <input type="radio" name="faixa" value={f} />
+                  <span className="chip">{f}</span>
+                </label>
+              ))}
+            </div>
+            {err("faixa")}
+          </fieldset>
+
+          <fieldset className="field">
+            <legend>
+              Prazo desejado <span className="opt">(opcional)</span>
+            </legend>
+            <div className="chips">
+              {PRAZOS.map(([v, label]) => (
+                <label className="choice" key={v}>
+                  <input type="radio" name="prazo" value={v} defaultChecked={v === "Sem pressa"} />
+                  <span className="chip">{label}</span>
+                </label>
+              ))}
+            </div>
+            <p className="hint">Data especial? Conte qual na mensagem abaixo.</p>
+          </fieldset>
+
+          <div className="field">
+            <label className="check">
+              <input type="checkbox" name="referencias" />
+              <span>
+                Tenho fotos para enviar pelo WhatsApp
+                <span className="opt"> — facas que você gostou, cabos, gravações</span>
+              </span>
+            </label>
+          </div>
+
+          <div className="field">
+            <label className="lbl" htmlFor="mensagem">
+              Mensagem <span className="opt">(opcional)</span>{" "}
+              <span className="count" aria-hidden="true">
+                {count}/1000
+              </span>
+            </label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              maxLength={1000}
+              placeholder="Como você cozinha, para quem é, o que gostaria que a faca tivesse…"
+              onInput={(e) => setCount(e.currentTarget.value.length)}
+              {...inv("mensagem")}
+            />
+            {err("mensagem")}
+          </div>
+        </fieldset>
+
+        <fieldset className="step" hidden={step !== 2}>
+          <legend>Seu contato</legend>
+          <p className="step-sub">Para Rafael enviar a proposta. Sem spam, prometido.</p>
+
+          <div className="field">
+            <label className="lbl" htmlFor="nome">
+              Nome
+            </label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              autoComplete="name"
+              maxLength={80}
+              {...inv("nome")}
+            />
+            {err("nome")}
+          </div>
+          <div className="row two">
+            <div className="field">
+              <label className="lbl" htmlFor="whatsapp">
+                WhatsApp
+              </label>
+              <input
+                type="tel"
+                id="whatsapp"
+                name="whatsapp"
+                autoComplete="tel-national"
+                inputMode="numeric"
+                placeholder="(11) 98765-4321"
+                onInput={(e) => (e.currentTarget.value = maskPhone(e.currentTarget.value))}
+                {...inv("whatsapp")}
+              />
+              {err("whatsapp")}
+            </div>
+            <div className="field">
+              <label className="lbl" htmlFor="email">
+                E-mail <span className="opt">(opcional)</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autoComplete="email"
+                placeholder="nome@email.com"
+                maxLength={120}
+                {...inv("email")}
+              />
+              {err("email")}
+            </div>
+          </div>
+          <div className="row city">
+            <div className="field">
+              <label className="lbl" htmlFor="cidade">
+                Cidade
+              </label>
+              <input
+                type="text"
+                id="cidade"
+                name="cidade"
+                autoComplete="address-level2"
+                maxLength={60}
+                {...inv("cidade")}
+              />
+              {err("cidade")}
+            </div>
+            <div className="field">
+              <label className="lbl" htmlFor="uf">
+                UF
+              </label>
+              <select id="uf" name="uf" autoComplete="address-level1" defaultValue="" {...inv("uf")}>
+                <option value="">—</option>
+                {UFS.map((u) => (
+                  <option key={u}>{u}</option>
+                ))}
+              </select>
+              {err("uf")}
+            </div>
+          </div>
+
+          <fieldset className="field">
+            <legend>Prefere receber a resposta por</legend>
+            <div className="chips">
+              {QUOTE_CONTATOS.map((c) => (
+                <label className="choice" key={c}>
+                  <input type="radio" name="contato_pref" value={c} defaultChecked={c === "WhatsApp"} />
+                  <span className="chip">{c}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="field">
+            <label className="check">
+              <input type="checkbox" name="lgpd" {...inv("lgpd")} />
+              <span>
+                Autorizo o uso destes dados apenas para responder a este pedido, conforme a LGPD (Lei
+                13.709/2018). Posso pedir a exclusão a qualquer momento.
+              </span>
+            </label>
+            {err("lgpd")}
+          </div>
+
+          <div className="field" ref={widget} />
+        </fieldset>
+
+        {alert ? (
+          <div className="alert" role="alert">
+            {alert}
+          </div>
+        ) : null}
+
+        <div className="actions">
+          {step > 0 ? (
+            <button type="button" className="btn ghost" onClick={() => setStep((s) => s - 1)}>
+              ← Voltar
+            </button>
+          ) : null}
+          <span className="spacer" />
+          {step < 2 ? (
+            <button type="button" className="btn" onClick={next}>
+              Continuar{" "}
+              <span className="arr" aria-hidden="true">
+                →
+              </span>
+            </button>
+          ) : (
+            <button type="submit" className="btn red" disabled={pending} aria-busy={pending || undefined}>
+              {pending ? "Enviando…" : "Enviar pedido"}
+            </button>
+          )}
+        </div>
+      </form>
+    </>
+  );
+}

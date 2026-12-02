@@ -15,6 +15,10 @@ export const TEST_PERSIST_DIR = ".wrangler/test";
 const COPIES_DIR = ".wrangler/test-copies";
 
 export async function openTestEnv() {
+  // O wrangler grava registro de workers e logs em ~/Library/Preferences/.wrangler por padrão; em sandbox
+  // (agentes do loop) isso dá EPERM e derruba o teste. Mantém tudo dentro do projeto.
+  process.env.WRANGLER_REGISTRY_PATH ??= resolve(".wrangler/registry");
+  process.env.WRANGLER_LOG_PATH ??= resolve(".wrangler/logs");
   await mkdir(COPIES_DIR, { recursive: true });
   const dir = resolve(await mkdtemp(join(COPIES_DIR, "run-")));
   await cp(join(TEST_PERSIST_DIR, "v3"), join(dir, "v3"), { recursive: true });

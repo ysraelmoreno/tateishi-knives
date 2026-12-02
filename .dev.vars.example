@@ -2,7 +2,9 @@
 # Turnstile em dev: use as chaves de teste públicas da Cloudflare (docs do Turnstile, "testing").
 NEXTJS_ENV=
 SESSION_SECRET=
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=
-TURNSTILE_SECRET_KEY=
+# Chaves de teste que sempre passam (abaixo). Para testar a recusa: site key 2x00000000000000000000AB
+# (sempre bloqueia) ou segredo 2x0000000000000000000000000000000AA (siteverify sempre falha).
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 ADMIN_PASSWORD_HASH=
 RATE_LIMIT_SALT=
