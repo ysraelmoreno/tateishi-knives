@@ -53,7 +53,7 @@ session="$(sed -n 's/^[Ss]et-[Cc]ookie: rt_session=\([^;]*\).*/\1/p' "$TMP/heade
 ok "login certo → cookie rt_session"
 
 # 5. Com o cookie, /admin abre; cookie adulterado volta para o login
-curl -fsS -H "Cookie: rt_session=$session" "$BASE/admin" | grep -q '<h1>Painel</h1>' ||
+curl -fsS -H "Cookie: rt_session=$session" "$BASE/admin" | grep -q '>Início</h1>' ||
   fail "/admin com cookie não abriu"
 ok "/admin com cookie 200"
 bad="${session%?}A"; [ "$bad" = "$session" ] && bad="${session%?}B"
