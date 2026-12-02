@@ -37,7 +37,7 @@ const CUIDADO =
 
 const FACTORY: Record<string, TypeContent> = {
   gyuto: {
-    titulo: "Faca gyuto artesanal",
+    titulo: "Faca Gyuto artesanal",
     descricao:
       "A faca do chef japonesa: perfil longo, para quem cozinha muito e gosta de precisão.",
     intro: [
@@ -48,7 +48,7 @@ const FACTORY: Record<string, TypeContent> = {
     ].join("\n\n"),
   },
   santoku: {
-    titulo: "Faca santoku artesanal",
+    titulo: "Faca Santoku artesanal",
     descricao:
       "“Três virtudes” no nome: corta, pica e fatia legumes, carnes e peixes. Ótima primeira faca.",
     intro: [
@@ -59,7 +59,7 @@ const FACTORY: Record<string, TypeContent> = {
     ].join("\n\n"),
   },
   nakiri: {
-    titulo: "Faca nakiri artesanal",
+    titulo: "Faca Nakiri artesanal",
     descricao:
       "“Cortador de verduras”: lâmina reta e retangular para cortes limpos em folhas e raízes.",
     intro: [
@@ -70,7 +70,7 @@ const FACTORY: Record<string, TypeContent> = {
     ].join("\n\n"),
   },
   petty: {
-    titulo: "Faca petty artesanal",
+    titulo: "Faca Petty artesanal",
     descricao:
       "Faca utilitária japonesa para frutas, ervas, descascar e acabamentos. A companheira da gyuto.",
     intro: [
@@ -81,7 +81,7 @@ const FACTORY: Record<string, TypeContent> = {
     ].join("\n\n"),
   },
   bunka: {
-    titulo: "Faca bunka artesanal",
+    titulo: "Faca Bunka artesanal",
     descricao:
       "Faca japonesa versátil, de lâmina larga e ponta em ângulo, para cortar, picar e fatiar no dia a dia.",
     intro: [
@@ -92,7 +92,7 @@ const FACTORY: Record<string, TypeContent> = {
     ].join("\n\n"),
   },
   kiritsuke: {
-    titulo: "Faca kiritsuke artesanal",
+    titulo: "Faca Kiritsuke artesanal",
     descricao:
       "Faca japonesa longa de ponta em ângulo, entre a gyuto e a yanagiba, para fatiar e cortar com precisão.",
     intro: [
@@ -103,7 +103,7 @@ const FACTORY: Record<string, TypeContent> = {
     ].join("\n\n"),
   },
   yanagiba: {
-    titulo: "Faca yanagiba artesanal",
+    titulo: "Faca Yanagiba artesanal",
     descricao:
       "A faca de sushi e sashimi: lâmina longa e estreita para fatiar peixe cru num único movimento.",
     intro: [
@@ -125,7 +125,7 @@ const FACTORY: Record<string, TypeContent> = {
     ].join("\n\n"),
   },
   campo: {
-    titulo: "Faca de campo artesanal",
+    titulo: "Faca Campo artesanal",
     descricao:
       "Faca utilitária para camping e preparo de alimentos ao ar livre, robusta e fácil de manter.",
     intro: [
