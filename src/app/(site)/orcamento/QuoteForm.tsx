@@ -32,6 +32,12 @@ import { submitQuote } from "./actions";
 
 // Chave de teste da Cloudflare (sempre passa) se o build não tiver a real: o segredo de produção a recusa,
 // então um deploy sem a chave falha fechado em vez de aceitar pedidos sem verificação.
+const GYUTO_SUB: Record<string, string> = {
+  Gyuto: "Perfil clássico do chef",
+  "Gyuto K-tip": "Ponta reta, estilo kiritsuke",
+  "Gyuto full tang": "Espiga inteira no cabo",
+};
+
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
@@ -334,11 +340,14 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
 
           <fieldset className="field" hidden={tipoSel !== "Gyuto"}>
             <legend>Qual gyuto?</legend>
-            <div className="chips">
+            <div className="cards sm">
               {GYUTO_VARIACOES.map(([value, label], i) => (
                 <label className="choice" key={value}>
                   <input type="radio" name="gyuto_variacao" value={value} defaultChecked={i === 0} />
-                  <span className="chip">{label}</span>
+                  <span className="tcard">
+                    <b>{label}</b>
+                    <small>{GYUTO_SUB[value]}</small>
+                  </span>
                 </label>
               ))}
             </div>

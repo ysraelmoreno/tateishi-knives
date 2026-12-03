@@ -292,6 +292,18 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+/* Variações do gyuto: cartões menores, 3 por linha. */
+.orc .cards.sm {
+  grid-template-columns: repeat(3, 1fr);
+}
+.orc .cards.sm .tcard {
+  min-height: 0;
+  padding: 12px 14px;
+}
+.orc .cards.sm .tcard b {
+  margin-top: 0;
+  font-size: 15px;
+}
 .orc .tcard {
   display: flex;
   flex-direction: column;
