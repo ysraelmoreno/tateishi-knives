@@ -308,8 +308,8 @@
   color: var(--hanko);
   margin-bottom: 8px;
 }
-/* Com um tipo escolhido, os outros esmaecem (voltam no hover). */
-.orc .cards:has(> .choice > input:checked) > .choice:not(:has(> input:checked)) .tcard {
+/* Com um tipo escolhido, os outros tipos esmaecem (voltam no hover); as variações do gyuto não. */
+.orc .cards:not(.sm):has(> .choice > input:checked) > .choice:not(:has(> input:checked)) .tcard {
   opacity: 0.45;
 }
 .orc .cards > .choice:hover .tcard {
