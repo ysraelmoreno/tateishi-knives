@@ -1,5 +1,6 @@
 // Números do Início do painel (T13). Interesses = cliques no WhatsApp dos últimos 30 dias (SEO.md §9).
 import { all, first } from "@/lib/db";
+import { decryptRow } from "@/lib/quotes/crypto";
 
 export type Dashboard = {
   publicadas: number;
@@ -13,7 +14,7 @@ export type Dashboard = {
 
 const DESDE = "strftime('%Y-%m-%dT%H:%M:%fZ','now','-30 days')";
 
-export async function getDashboard(db: D1Database): Promise<Dashboard> {
+export async function getDashboard(db: D1Database, key: CryptoKey | null): Promise<Dashboard> {
   const [counts, interessesPorFaca, interessesPorOrigem, rascunhosRecentes, ultimosOrcamentos] =
     await Promise.all([
       first<{ publicadas: number; rascunhos: number; novos: number }>(
@@ -50,6 +51,6 @@ export async function getDashboard(db: D1Database): Promise<Dashboard> {
     interessesPorFaca,
     interessesPorOrigem,
     rascunhosRecentes,
-    ultimosOrcamentos,
+    ultimosOrcamentos: await Promise.all(ultimosOrcamentos.map((q) => decryptRow(key, q))),
   };
 }

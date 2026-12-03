@@ -4,6 +4,8 @@ import { QUOTE_FAIXAS } from "@/lib/quotes/schema";
 import { createQuote } from "@/lib/quotes/submit";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { openTestEnv } from "@/test/d1";
+import { testQuotesKey } from "@/test/quotes-key";
+import { decryptField } from "@/lib/quotes/crypto";
 
 let t: Awaited<ReturnType<typeof openTestEnv>>;
 beforeAll(async () => {
@@ -26,7 +28,11 @@ const valid = {
   lgpd: true,
 };
 const count = async () => (await first<{ n: number }>(t.db, "SELECT COUNT(*) AS n FROM quotes"))!.n;
-const ctx = (ip: string, turnstileOk = true) => ({ turnstileOk, ip, salt: "s" });
+let key: CryptoKey;
+beforeAll(async () => {
+  key = await testQuotesKey();
+});
+const ctx = (ip: string, turnstileOk = true) => ({ turnstileOk, ip, salt: "s", key });
 
 describe("T12 verifyTurnstile", () => {
   it("chama o siteverify e devolve success", async () => {
@@ -78,11 +84,20 @@ describe("T12 createQuote", () => {
     expect(sexto.ok).toBe(false);
     if (!sexto.ok) expect(sexto.erro).toBe("limite");
     expect(await count()).toBe(antes + 5);
-    const rows = await all<{ status: string; faca_ref: string; nome: string }>(
+    const rows = await all<{ id: string; status: string; faca_ref: string; nome: string; whatsapp: string }>(
       t.db,
-      "SELECT status, faca_ref, nome FROM quotes WHERE nome = 'Ana Souza'",
+      "SELECT id, status, faca_ref, nome, whatsapp FROM quotes WHERE faca_ref = 'gyuto-kiri-210'",
     );
-    expect(rows.every((q) => q.status === "novo" && q.faca_ref === "gyuto-kiri-210")).toBe(true);
+    expect(rows.length).toBeGreaterThanOrEqual(5);
+    expect(rows.every((q) => q.status === "novo")).toBe(true);
+    // Dados pessoais cifrados no banco (enc:v1:…), legíveis só com a chave e só na linha/campo de origem.
+    expect(rows.every((q) => q.nome.startsWith("enc:v1:") && !q.whatsapp.includes("98765"))).toBe(true);
+    expect(await decryptField(key, rows[0].id, "nome", rows[0].nome)).toBe("Ana Souza");
+    expect(await decryptField(key, rows[1].id, "nome", rows[0].nome)).toMatch(/🔒/);
+    expect(await decryptField(key, rows[0].id, "whatsapp", rows[0].nome)).toMatch(/🔒/);
+    // Sem chave: recusa em vez de gravar texto puro.
+    const semChave = await createQuote(t.db, valid, { ...ctx("10.0.0.5"), key: null });
+    expect(semChave.ok === false && semChave.erro).toBe("indisponivel");
     // outro IP continua podendo enviar
     expect((await createQuote(t.db, valid, ctx("10.0.0.4"))).ok).toBe(true);
   });

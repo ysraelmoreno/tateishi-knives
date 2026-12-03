@@ -1,12 +1,13 @@
-import Link from "next/link";
-import type { QuoteRow } from "@/lib/quotes/admin-repo";
+import Link from "@/components/admin/Pending";
+import type { QuoteListItem } from "@/lib/quotes/admin-repo";
 import { QUOTE_STATUS, type QuoteStatus } from "@/lib/quotes/schema";
 import { quando, STATUS_LABEL } from "./labels";
 import s from "./quotes.module.css";
 
-const href = (f: string, id?: string) => {
+const href = (f: string, id?: string, pagina = 1) => {
   const p = new URLSearchParams();
   if (f) p.set("f", f);
+  if (pagina > 1) p.set("p", String(pagina));
   if (id) p.set("id", id);
   const q = p.toString();
   return `/admin/orcamentos${q ? `?${q}` : ""}`;
@@ -18,11 +19,15 @@ export function QuoteList({
   counts,
   filtro,
   sel,
+  pagina,
+  paginas,
 }: {
-  quotes: QuoteRow[];
+  quotes: QuoteListItem[];
   counts: Record<QuoteStatus, number>;
   filtro: QuoteStatus | "";
   sel?: string;
+  pagina: number;
+  paginas: number;
 }) {
   const total = QUOTE_STATUS.reduce((a, st) => a + counts[st], 0);
   const tabs: [QuoteStatus | "", string, number][] = [
@@ -45,7 +50,7 @@ export function QuoteList({
             <li key={q.id}>
               <Link
                 className={`${s.qrow} ${q.status === "novo" ? s.isNovo : ""}`}
-                href={href(filtro, q.id)}
+                href={href(filtro, q.id, pagina)}
                 aria-current={sel === q.id ? "true" : undefined}
               >
                 <b>{q.nome}</b>
@@ -59,6 +64,15 @@ export function QuoteList({
           <li className={s.empty}>Nada por aqui.</li>
         )}
       </ul>
+      {paginas > 1 && (
+        <nav className={s.pager} aria-label="Páginas">
+          {pagina > 1 ? <Link href={href(filtro, undefined, pagina - 1)}>← Mais novos</Link> : <span />}
+          <span>
+            Página {pagina} de {paginas}
+          </span>
+          {pagina < paginas ? <Link href={href(filtro, undefined, pagina + 1)}>Mais antigos →</Link> : <span />}
+        </nav>
+      )}
     </div>
   );
 }

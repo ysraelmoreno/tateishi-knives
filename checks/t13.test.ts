@@ -45,7 +45,7 @@ describe("T13 getDashboard", () => {
        (?1,'home',strftime('%Y-%m-%dT%H:%M:%fZ','now','-40 days'))`,
       faca,
     );
-    const d = await getDashboard(t.db);
+    const d = await getDashboard(t.db, null); // linhas de teste em texto puro (legado) passam direto
     expect(d.publicadas).toBe(await n("SELECT COUNT(*) AS n FROM knives WHERE publicado = 1"));
     expect(d.rascunhos).toBe(await n("SELECT COUNT(*) AS n FROM knives WHERE publicado = 0"));
     expect(d.rascunhos).toBeGreaterThan(0);

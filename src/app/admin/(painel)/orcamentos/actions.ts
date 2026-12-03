@@ -2,7 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/guard";
-import { getQuote, isQuoteStatus, NOTA_MAX, setQuoteNote, setQuoteStatus } from "@/lib/quotes/admin-repo";
+import { first } from "@/lib/db";
+import { quotesKey } from "@/lib/quotes/key";
+import { isQuoteStatus, NOTA_MAX, setQuoteNote, setQuoteStatus } from "@/lib/quotes/admin-repo";
 import { getDb } from "@/lib/env";
 
 export type QuoteResult = { ok: true } | { ok: false; erro: string };
@@ -10,7 +12,7 @@ export type QuoteResult = { ok: true } | { ok: false; erro: string };
 const NOT_FOUND: QuoteResult = { ok: false, erro: "Esse orçamento não existe mais. Recarregue a página." };
 
 async function exists(id: unknown) {
-  return typeof id === "string" && id.length <= 120 && !!(await getQuote(getDb(), id));
+  return typeof id === "string" && id.length <= 120 && !!(await first(getDb(), "SELECT 1 FROM quotes WHERE id = ?", id));
 }
 
 // Layout: o selo de novos do menu e o Início contam por status.
@@ -31,7 +33,9 @@ export async function saveQuoteNote(id: string, nota: string): Promise<QuoteResu
   const texto = nota.trim();
   if (texto.length > NOTA_MAX) return { ok: false, erro: `Use no máximo ${NOTA_MAX} caracteres.` };
   if (!(await exists(id))) return NOT_FOUND;
-  await setQuoteNote(getDb(), id, texto);
+  const key = await quotesKey();
+  if (!key) return { ok: false, erro: "Chave dos orçamentos ausente (QUOTES_KEY). A nota não foi salva." };
+  await setQuoteNote(getDb(), key, id, texto);
   revalidate();
   return { ok: true };
 }

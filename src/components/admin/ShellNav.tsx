@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/admin/Pending";
 import { usePathname } from "next/navigation";
 import s from "./Shell.module.css";
 

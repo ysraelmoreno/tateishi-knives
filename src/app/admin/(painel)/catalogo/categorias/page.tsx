@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/admin/Pending";
 import { all } from "@/lib/db";
 import { listCategorias } from "@/lib/catalog/categorias";
 import { typeContent } from "@/lib/catalog/types";

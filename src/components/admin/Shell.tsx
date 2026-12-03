@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/admin/Pending";
 import type { ReactNode } from "react";
 import { logout } from "@/app/admin/login/actions";
 import { ShellNav, ShellTitle } from "./ShellNav";

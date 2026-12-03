@@ -1,5 +1,6 @@
-import Link from "next/link";
+import Link from "@/components/admin/Pending";
 import { getDashboard } from "@/lib/admin/dashboard";
+import { quotesKey } from "@/lib/quotes/key";
 import { getDb } from "@/lib/env";
 import { getWhatsapp, WHATSAPP_FALLBACK } from "@/lib/settings";
 import { WhatsappForm } from "./WhatsappForm";
@@ -24,7 +25,7 @@ const quando = (iso: string) =>
 
 export default async function InicioPage() {
   const db = getDb();
-  const [d, whatsapp] = await Promise.all([getDashboard(db), getWhatsapp(db)]);
+  const [d, whatsapp] = await Promise.all([getDashboard(db, await quotesKey()), getWhatsapp(db)]);
   const now = new Date();
   const totalInteresses = d.interessesPorOrigem.reduce((a, o) => a + o.total, 0);
   return (

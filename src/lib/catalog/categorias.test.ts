@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { first, run } from "@/lib/db";
 import { createQuote } from "@/lib/quotes/submit";
 import { openTestEnv } from "@/test/d1";
+import { testQuotesKey } from "@/test/quotes-key";
 import { deleteCategoria, getCategoria, knifeTipos, listCategorias, quoteTipos, saveCategoria } from "./categorias";
 
 let t: Awaited<ReturnType<typeof openTestEnv>>;
@@ -64,7 +65,7 @@ describe("categorias", () => {
       uf: "SP",
       lgpd: true,
     };
-    const ctx = { turnstileOk: true, ip: "10.0.0.9", salt: "s" };
+    const ctx = { turnstileOk: true, ip: "10.0.0.9", salt: "s", key: await testQuotesKey() };
     const r = await createQuote(t.db, { ...raw, tipo: "Machado" }, ctx);
     expect(r.ok === false && r.campos?.tipo).toBeTruthy();
     expect((await createQuote(t.db, { ...raw, tipo: "Gyuto K-tip" }, ctx)).ok).toBe(true);

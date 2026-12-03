@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/admin/Pending";
 import { useState } from "react";
 import type { Knife } from "@/lib/catalog/schema";
 import { KnifeItem } from "./KnifeItem";

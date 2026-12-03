@@ -7,7 +7,7 @@ export type QuoteResult =
   | { ok: true; id: string }
   | {
       ok: false;
-      erro: "turnstile" | "limite" | "campos";
+      erro: "turnstile" | "limite" | "campos" | "indisponivel";
       mensagem: string;
       campos?: Record<string, string>;
     };
@@ -17,12 +17,12 @@ export const QUOTE_WINDOW_SEC = 3600;
 
 /**
  * Pedido de orçamento público. Ordem: Turnstile → limite por IP (5/h, a tentativa recusada também conta)
- * → QuoteInputSchema → insert. `raw` já no formato do schema (a action converte o FormData).
+ * → QuoteInputSchema → insert com os dados pessoais cifrados (crypto.ts). `raw` já no formato do schema (a action converte o FormData).
  */
 export async function createQuote(
   db: D1Database,
   raw: unknown,
-  ctx: { turnstileOk: boolean; ip: string; salt: string },
+  ctx: { turnstileOk: boolean; ip: string; salt: string; key: CryptoKey | null },
 ): Promise<QuoteResult> {
   if (!ctx.turnstileOk)
     return {
@@ -53,5 +53,12 @@ export async function createQuote(
     };
   if (!quoteTipos(await listCategorias(db)).includes(parsed.data.tipo))
     return { ok: false, erro: "campos", mensagem: "Confira os campos marcados.", campos: { tipo: QUOTE_MESSAGES.tipo } };
-  return { ok: true, id: await insertQuote(db, parsed.data) };
+  // Sem QUOTES_KEY não grava dado pessoal em texto puro: recusa (falha fechada).
+  if (!ctx.key)
+    return {
+      ok: false,
+      erro: "indisponivel",
+      mensagem: "Não conseguimos registrar o pedido agora. Tente mais tarde ou chame no WhatsApp.",
+    };
+  return { ok: true, id: await insertQuote(db, parsed.data, ctx.key) };
 }

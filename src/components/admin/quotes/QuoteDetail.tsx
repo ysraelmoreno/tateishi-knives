@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/admin/Pending";
 import type { QuoteRow } from "@/lib/quotes/admin-repo";
 import { QUOTE_LABELS } from "@/lib/quotes/schema";
 import { digits, waLink } from "@/lib/whatsapp";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/admin/Pending";
 import { CatalogList } from "@/components/admin/catalog/CatalogList";
 import { listAdminKnives } from "@/lib/catalog/admin-repo";
 import { getDb } from "@/lib/env";

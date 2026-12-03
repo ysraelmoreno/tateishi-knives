@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { first, run } from "@/lib/db";
-import { countQuotesByStatus, getQuote, listQuotes, setQuoteNote, setQuoteStatus } from "@/lib/quotes/admin-repo";
+import { countQuotesByStatus, encryptLegacyQuotes, getQuote, listQuotes, setQuoteNote, setQuoteStatus } from "@/lib/quotes/admin-repo";
+import { testQuotesKey } from "@/test/quotes-key";
 import { openTestEnv } from "@/test/d1";
 
 let t: Awaited<ReturnType<typeof openTestEnv>>;
@@ -21,21 +22,28 @@ afterAll(async () => {
 
 describe("T16 quotes admin-repo", () => {
   it("lista do mais novo para o mais antigo, com filtro por status", async () => {
-    expect((await listQuotes(t.db)).map((q) => q.id)).toEqual(["new", "mid", "old"]);
-    expect((await listQuotes(t.db, "novo")).map((q) => q.id)).toEqual(["new"]);
+    expect((await listQuotes(t.db, null)).map((q) => q.id)).toEqual(["new", "mid", "old"]);
+    expect((await listQuotes(t.db, null, "novo")).map((q) => q.id)).toEqual(["new"]);
   });
   it("contagens por status", async () => {
     expect(await countQuotesByStatus(t.db)).toEqual({ novo: 1, respondido: 1, fechado: 1, perdido: 0 });
   });
   it("troca de status persiste; status inválido recusado", async () => {
     await setQuoteStatus(t.db, "new", "respondido");
-    expect((await getQuote(t.db, "new"))?.status).toBe("respondido");
+    expect((await getQuote(t.db, null, "new"))?.status).toBe("respondido");
     await expect(Promise.resolve().then(() => setQuoteStatus(t.db, "new", "hackeado"))).rejects.toThrow();
     expect((await first<{ status: string }>(t.db, "SELECT status FROM quotes WHERE id='new'"))?.status).toBe("respondido");
   });
   it("nota interna persiste", async () => {
-    await setQuoteNote(t.db, "mid", "ligar sexta");
-    expect((await getQuote(t.db, "mid"))?.nota).toBe("ligar sexta");
-    expect(await getQuote(t.db, "nao-existe")).toBeNull();
+    const key = await testQuotesKey();
+    await setQuoteNote(t.db, key, "mid", "ligar sexta");
+    expect((await first<{ nota: string }>(t.db, "SELECT nota FROM quotes WHERE id='mid'"))?.nota).toMatch(/^enc:v1:/);
+    expect((await getQuote(t.db, key, "mid"))?.nota).toBe("ligar sexta");
+    expect(await getQuote(t.db, key, "nao-existe")).toBeNull();
+    // Legado em texto puro: cifrado uma vez, continua legível com a chave.
+    expect(await encryptLegacyQuotes(t.db, key)).toBeGreaterThan(0);
+    expect(await encryptLegacyQuotes(t.db, key)).toBe(0);
+    expect((await first<{ nome: string }>(t.db, "SELECT nome FROM quotes WHERE id='old'"))?.nome).toMatch(/^enc:v1:/);
+    expect((await getQuote(t.db, key, "mid"))?.nota).toBe("ligar sexta");
   });
 });

@@ -272,3 +272,49 @@
     transition: none;
   }
 }
+
+/* Carregando (Pending.tsx marca o link clicado): barra no topo, link clicado pulsa, conteúdo esmaece. */
+.shell:has([data-pending])::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 200;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--hanko) 40%, var(--hanko) 60%, transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: rt-load 1s linear infinite;
+}
+.shell:has([data-pending]) .main {
+  cursor: progress;
+}
+.shell:has([data-pending]) .main > * {
+  opacity: 0.6;
+  transition: opacity 0.2s 0.15s; /* só esmaece se demorar */
+}
+.shell a:has(> [data-pending]) {
+  animation: rt-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes rt-load {
+  from {
+    background-position: -50% 0;
+  }
+  to {
+    background-position: 150% 0;
+  }
+}
+@keyframes rt-pulse {
+  to {
+    background-color: var(--washi-3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell:has([data-pending])::after {
+    animation: none;
+    background: var(--hanko);
+  }
+  .shell a:has(> [data-pending]) {
+    animation: none;
+    background-color: var(--washi-3);
+  }
+}
