@@ -7,6 +7,8 @@ import { QuoteForm } from "./QuoteForm";
 // (Santoku, Nakiri, Churrasco) e "Não sei" → bigorna.
 const FOTOS: Record<string, { src: string; alt: string }> = {
   Gyuto: { src: "/fotos/gyuto-com-saya-1.jpg", alt: "Gyuto kurouchi R. Tateishi com saya de madeira" },
+  "Gyuto K-tip": { src: "/fotos/gyuto-k-tip-com-saya-1.jpg", alt: "Gyuto K-tip R. Tateishi com saya de madeira" },
+  "Gyuto full tang": { src: "/fotos/gyuto-full-tang-inteira-1.jpg", alt: "Gyuto full tang R. Tateishi com cabo azul" },
   Petty: { src: "/fotos/petty-conjunto-1.jpg", alt: "Quatro facas petty R. Tateishi sobre tábua de madeira" },
   Bunka: { src: "/fotos/bunka-par-com-saya-1.jpg", alt: "Par de bunkas kurouchi R. Tateishi com sayas" },
   Sujihiki: { src: "/fotos/sujihiki-com-saya-1.jpg", alt: "Sujihiki R. Tateishi com saya de madeira escura" },

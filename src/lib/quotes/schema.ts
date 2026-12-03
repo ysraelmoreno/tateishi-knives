@@ -3,6 +3,8 @@ import { z } from "zod";
 // Formulário de orçamento (docs/pages/orcamento). Enums e limites iguais ao protótipo.
 export const QUOTE_TIPOS = [
   "Gyuto",
+  "Gyuto K-tip",
+  "Gyuto full tang",
   "Santoku",
   "Nakiri",
   "Petty",

@@ -28,6 +28,11 @@ describe("quoteFromForm", () => {
     expect(q.lgpd).toBe(true);
     expect(q.faca_ref).toBeNull();
   });
+  it("variação da gyuto vira o tipo; ignorada em outro tipo", () => {
+    expect(quoteFromForm(fd({ ...base, gyuto_variacao: "Gyuto K-tip" })).tipo).toBe("Gyuto K-tip");
+    expect(quoteFromForm(fd({ ...base, tipo: "Petty", gyuto_variacao: "Gyuto K-tip" })).tipo).toBe("Petty");
+    expect(QuoteInputSchema.safeParse({ ...quoteFromForm(fd({ ...base, gyuto_variacao: "Gyuto full tang", lgpd: "on" })) }).success).toBe(true);
+  });
   it("sem lgpd e sem tipo → erro nesses campos", () => {
     const r = QuoteInputSchema.safeParse(quoteFromForm(fd({ ...base, tipo: "" })));
     expect(r.success).toBe(false);

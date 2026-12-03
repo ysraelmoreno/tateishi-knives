@@ -12,7 +12,7 @@ import {
   type FormEvent,
 } from "react";
 import { WhatsAppIcon } from "@/components/site/FloatWhatsApp";
-import { quoteFromForm } from "@/lib/quotes/form";
+import { GYUTO_VARIACOES, quoteFromForm, tipoEfetivo } from "@/lib/quotes/form";
 import { REFERENCIAS_TEXTO } from "@/lib/quotes/repo";
 import {
   fieldErrors,
@@ -98,6 +98,7 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
   const [errs, setErrs] = useState<Record<string, string>>({});
   const [alert, setAlert] = useState("");
   const [faca, setFaca] = useState("");
+  const [tipoSel, setTipoSel] = useState("");
   const [count, setCount] = useState(0);
   const [tsReady, setTsReady] = useState(false);
   const [done, setDone] = useState<Done | null>(null);
@@ -123,7 +124,12 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
       tipos.find((r) => r.value === (/pampa|campo|churras/i.test(f) ? "Churrasco" : "Não sei"));
     if (hit) {
       hit.checked = true;
-      onTipoRef.current?.(hit.value);
+      setTipoSel(hit.value);
+      // Variação da gyuto pelo nome da peça (ex.: "Gyuto K-tip").
+      const v = /k-?tip/i.test(f) ? "Gyuto K-tip" : /full\s*tang/i.test(f) ? "Gyuto full tang" : "Gyuto";
+      const radio = el.querySelector<HTMLInputElement>(`input[name="gyuto_variacao"][value="${v}"]`);
+      if (radio) radio.checked = true;
+      onTipoRef.current?.(tipoEfetivo(hit.value, v));
     }
     const msg = el.elements.namedItem("mensagem") as HTMLTextAreaElement | null;
     if (msg && !msg.value) {
@@ -257,7 +263,11 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
         onSubmit={onSubmit}
         onChange={(e) => {
           const t = e.target as unknown as HTMLInputElement;
-          if (t.name === "tipo") onTipo?.(t.value);
+          if (t.name !== "tipo" && t.name !== "gyuto_variacao") return;
+          const fd = new FormData(e.currentTarget);
+          const tipo = String(fd.get("tipo") ?? "");
+          setTipoSel(tipo);
+          onTipo?.(tipoEfetivo(tipo, String(fd.get("gyuto_variacao") ?? "")));
         }}
         noValidate
         hidden={!!done}
@@ -320,6 +330,18 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
               </label>
             </div>
             {err("tipo")}
+          </fieldset>
+
+          <fieldset className="field" hidden={tipoSel !== "Gyuto"}>
+            <legend>Qual gyuto?</legend>
+            <div className="chips">
+              {GYUTO_VARIACOES.map(([value, label], i) => (
+                <label className="choice" key={value}>
+                  <input type="radio" name="gyuto_variacao" value={value} defaultChecked={i === 0} />
+                  <span className="chip">{label}</span>
+                </label>
+              ))}
+            </div>
           </fieldset>
 
           <fieldset className="field" {...(errs.uso ? { "aria-describedby": "e-uso" } : {})}>
