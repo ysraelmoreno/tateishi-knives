@@ -65,7 +65,7 @@ export function mountEditMode(def: Def, getContent: () => HomeContent | undefine
     box.className = `rt-box ${cls}`;
     const tag = document.createElement("span");
     tag.className = "rt-tag";
-    box.append(tag);
+    box.appendChild(tag);
     return box;
   };
   const boxHover = mkBox("rt-hover");
@@ -81,11 +81,11 @@ export function mountEditMode(def: Def, getContent: () => HomeContent | undefine
     b.textContent = icone;
     b.setAttribute("aria-label", nome);
     b.title = nome;
-    bar.append(b);
+    bar.appendChild(b);
   }
-  ui.append(boxHover, boxSel, bar);
-  document.head.append(style);
-  document.body.append(ui);
+  [boxHover, boxSel, bar].forEach((n) => ui.appendChild(n)); // append() colide com o tipo Element do Workers
+  document.head.appendChild(style);
+  document.body.appendChild(ui);
   document.documentElement.classList.add("rt-edit");
 
   const enviar = (msg: Record<string, unknown>) => parent.postMessage(msg, location.origin);

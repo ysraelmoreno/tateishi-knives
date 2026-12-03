@@ -1,7 +1,7 @@
 // Regras do modo de edição (T20): funções puras sobre o HomeContent v2. Usadas pelo iframe (barra de ações)
 // e pelo admin (T21) ao receber `rt-home-acao`.
 import { BLOCK_ID_RE, type HomeContent } from "@/lib/home/types";
-import { moveSection, toggleHidden } from "@/components/admin/builder/basic/state";
+import { moveSection } from "@/components/admin/builder/basic/state";
 
 export type Acao = "subir" | "descer" | "duplicar" | "ocultar" | "excluir";
 export const ACOES: readonly Acao[] = ["subir", "descer", "duplicar", "ocultar", "excluir"];
@@ -49,7 +49,9 @@ export function applyAction(
     case "descer":
       return moveSection(content, alvo, 1);
     case "ocultar":
-      return toggleHidden(content, def, alvo);
+      return content.ocultas.includes(alvo)
+        ? { ...content, ocultas: content.ocultas.filter((x) => x !== alvo) }
+        : { ...content, ocultas: [...content.ocultas, alvo] };
     case "excluir":
       if (!bloco)
         return content.ocultas.includes(alvo) ? content : { ...content, ocultas: [...content.ocultas, alvo] };
