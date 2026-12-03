@@ -17,8 +17,14 @@
 }
 .row {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+.row .viewtoggle {
+  grid-column: 1 / -1;
+}
+.viewtoggle button {
+  flex: 1;
 }
 @media (min-width: 900px) {
   .toolbar {
@@ -26,6 +32,9 @@
   }
   .row {
     grid-template-columns: 180px 180px auto;
+  }
+  .row .viewtoggle {
+    grid-column: auto;
   }
 }
 .in {
@@ -180,28 +189,40 @@
   color: var(--hanko);
 }
 
+/* Mobile first: "Editar" ocupa a linha toda (ação principal); as outras em 2 colunas, letra legível. */
 .acts {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: 1fr 1fr;
   border-top: 1px solid var(--line);
 }
 .acts > * {
   min-height: 48px;
   border: 0;
   border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
   background: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 2px;
-  font: 700 10px/1.2 var(--sans);
-  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  font: 700 14px/1.2 var(--sans);
   text-align: center;
   color: var(--sumi-2);
   text-decoration: none;
   cursor: pointer;
 }
 .acts > *:first-child {
+  grid-column: 1 / -1;
+  border-left: 0;
+  border-top: 0;
+  background: var(--sumi);
+  color: var(--washi);
+}
+.acts > *:first-child:hover {
+  background: var(--sumi-2);
+  color: var(--washi);
+}
+.acts > *:nth-child(2n) {
   border-left: 0;
 }
 .acts > *:hover {
@@ -232,7 +253,7 @@
 .btn {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--sumi);
   background: var(--sumi);
@@ -286,8 +307,7 @@
   flex: 1 1 200px;
 }
 .list .acts {
-  border-top: 0;
-  flex: 0 1 420px;
+  flex: 1 1 100%;
 }
 .list .offer {
   flex: 1 1 100%;

@@ -18,6 +18,19 @@
 :global(body) {
   margin: 0;
 }
+/* O painel não carrega globals.css do site: sem isto, campo com width:100% + padding passa da tela no celular. */
+.shell *,
+.shell *::before,
+.shell *::after {
+  box-sizing: border-box;
+}
+/* iOS dá zoom ao focar campo com fonte < 16px. */
+.shell input:not([type="checkbox"]):not([type="radio"]),
+.shell select,
+.shell textarea {
+  font-size: 16px;
+  max-width: 100%;
+}
 .shell :focus-visible {
   outline: 2px solid var(--hanko);
   outline-offset: 2px;
@@ -93,7 +106,7 @@
   justify-content: center;
   gap: 4px;
   text-decoration: none;
-  font: 600 11px/1 var(--sans);
+  font: 600 12px/1 var(--sans);
   letter-spacing: 0.04em;
   color: var(--sumi-3);
 }

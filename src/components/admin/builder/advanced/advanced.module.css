@@ -28,7 +28,7 @@
 .small,
 .tabs button,
 .lib button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 10px;
   border: 1px solid var(--line-2);
   background: var(--paper);
@@ -85,7 +85,7 @@
 .field textarea,
 .field select {
   width: 100%;
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 10px;
   border: 1px solid var(--line-2);
   background: var(--washi);
