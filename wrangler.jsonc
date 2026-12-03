@@ -9,6 +9,11 @@
     "binding": "ASSETS"
   },
   "observability": { "enabled": true },
+  // www vira 301 para a raiz por Redirect Rule no painel (Regras); aqui só cria o DNS com proxy.
+  "routes": [
+    { "pattern": "tateishiknives.com", "custom_domain": true },
+    { "pattern": "www.tateishiknives.com", "custom_domain": true }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
