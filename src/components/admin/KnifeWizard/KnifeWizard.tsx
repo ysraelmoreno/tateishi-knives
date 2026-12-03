@@ -17,7 +17,7 @@ import s from "./wizard.module.css";
 
 const JP: Record<string, string> = {
   Gyuto: "牛刀", Santoku: "三徳", Nakiri: "菜切", Petty: "ペティ", Bunka: "文化", Kiritsuke: "切付",
-  Yanagiba: "柳刃", Churrasco: "肉切", Campo: "野", "Sob encomenda": "注文",
+  Yanagiba: "柳刃", Sujihiki: "筋引", Churrasco: "肉切", Campo: "野", "Sob encomenda": "注文",
 };
 const ACOS = ["VG10", "Aogami #2", "Shirogami #2", "AUS-10", "52100", "Damasco"];
 const OUTRO = "Outro";

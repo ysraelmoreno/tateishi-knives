@@ -51,6 +51,7 @@ const TIPOS = [
   { value: "Nakiri", k: "菜切", sub: "Vegetais · 160–180 mm" },
   { value: "Petty", k: "ペティ", sub: "Detalhes · 120–150 mm" },
   { value: "Bunka", k: "文化", sub: "Ponta k-tip · 165–180 mm" },
+  { value: "Sujihiki", k: "筋引", sub: "Fatiar carnes · 240–300 mm" },
   { value: "Churrasco", k: "炎", sub: "Fogo e brasa · 150–250 mm" },
 ] as const;
 const PRAZOS = [

@@ -63,8 +63,8 @@ const hero: FieldDef[] = [
   ...img(
     "hero.foto",
     "Foto principal",
-    "/fotos/hero.jpg",
-    "Faca de chef com cabo preto sobre fundo claro",
+    "/fotos/gyuto-com-saya-1.jpg",
+    "Gyuto kurouchi R. Tateishi com saya de madeira, sobre tábua",
   ),
 ];
 
@@ -160,12 +160,12 @@ const sobre: FieldDef[] = [
 ];
 
 const FOTOS = [
-  ["bigorna", "Bigorna e martelo na oficina"],
-  ["ervas", "Faca de chef picando ervas"],
-  ["brisket", "Fatiando brisket defumado"],
-  ["corte-churrasco", "Ponto da carne, corte limpo"],
-  ["tabua", "Faca de trinchar e garfo na tábua"],
-  ["oficina", "Luz de fim de tarde na forja"],
+  ["bunka-detalhe-kurouchi-kanji", "Kurouchi e o kanji 立石 na lâmina"],
+  ["yanagiba-conjunto-nas-sayas", "Yanagibas nas sayas de madeira"],
+  ["sujihiki-com-saya-2", "Sujihiki e saya de madeira escura"],
+  ["petty-conjunto-2", "Conjunto de facas petty"],
+  ["gyuto-k-tip-detalhe-cabo", "Cabo octogonal da gyuto k-tip"],
+  ["gyuto-na-caixa", "Gyuto na caixa, pronta para a entrega"],
 ];
 const galeria: FieldDef[] = [
   f("galeria.titulo", "Título", "texto", "Peças com dono"),

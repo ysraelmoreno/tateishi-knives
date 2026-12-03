@@ -7,6 +7,7 @@ export const QUOTE_TIPOS = [
   "Nakiri",
   "Petty",
   "Bunka",
+  "Sujihiki",
   "Churrasco",
   "Não sei",
 ] as const;

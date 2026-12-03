@@ -623,8 +623,9 @@
   max-width: 64ch;
 }
 
+/* 7 tipos + "Não sei" = 8 células: o cartão de ajuda ocupa 1, as linhas fecham em 4 (e em 2 no celular). */
 .orc .choice.wide {
-  grid-column: span 2;
+  grid-column: span 1;
 }
 .orc .sr {
   position: absolute;

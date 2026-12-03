@@ -19,5 +19,5 @@ for i, m in enumerate(fns):
     assert "requireAdmin(" in body, f"{sys.argv[1]}: {m.group(1)} sem requireAdmin()"
 PY
 }
-migrate() { npx wrangler d1 migrations apply rt-db --local --persist-to .wrangler/test >/dev/null; }
+migrate() { npx wrangler d1 migrations apply rt-db --local --persist-to .wrangler/test >/dev/null && npx wrangler d1 execute rt-db --local --persist-to .wrangler/test --file src/test/seed.sql >/dev/null; }
 vt() { npx vitest run --config checks/vitest.config.ts "$@"; }

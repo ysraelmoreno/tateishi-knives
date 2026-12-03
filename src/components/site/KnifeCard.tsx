@@ -23,6 +23,7 @@ export const KANJI: Record<string, string> = {
   Bunka: "文化",
   Kiritsuke: "切付",
   Yanagiba: "柳刃",
+  Sujihiki: "筋引",
   Churrasco: "炎",
   Campo: "鋼",
   "Sob encomenda": "注",

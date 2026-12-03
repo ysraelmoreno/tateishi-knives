@@ -11,6 +11,7 @@ export const TYPE_SLUGS: Record<string, KnifeType> = {
   bunka: "Bunka",
   kiritsuke: "Kiritsuke",
   yanagiba: "Yanagiba",
+  sujihiki: "Sujihiki",
   churrasco: "Churrasco",
   campo: "Campo",
 };
@@ -109,6 +110,17 @@ const FACTORY: Record<string, TypeContent> = {
     intro: [
       "Yanagiba quer dizer “lâmina de folha de salgueiro”. É a faca de sushi e de sashimi: longa, estreita e de ponta fina, feita para fatiar peixe cru puxando a lâmina num único movimento, do calcanhar à ponta, sem serrar.",
       "O corte limpo preserva a textura do peixe e deixa a superfície da fatia lisa e brilhante. O comprimento é o que faz isso possível, por isso a yanagiba costuma ser bem mais longa que uma faca de uso geral. Tradicionalmente o fio é de um lado só, o que pede atenção para quem é canhoto: vale combinar isso antes, na conversa da encomenda.",
+      ENCOMENDA,
+      CUIDADO,
+    ].join("\n\n"),
+  },
+  sujihiki: {
+    titulo: "Faca Sujihiki artesanal",
+    descricao:
+      "A faca de fatiar japonesa: lâmina longa e estreita, fio dos dois lados, para carnes e peixes.",
+    intro: [
+      "Sujihiki quer dizer, ao pé da letra, “puxar o músculo”: é a faca de fatiar da cozinha japonesa. A lâmina é longa, estreita e de ponta fina, pensada para atravessar a peça inteira num único movimento, puxando do calcanhar até a ponta, sem serrar e sem rasgar as fibras.",
+      "É parente próxima da yanagiba, mas tem fio dos dois lados, como uma faca ocidental, o que deixa o uso mais simples para destros e canhotos. Vai bem em rosbife, peito defumado, lombo, salmão e atum: a fatia sai lisa, do mesmo tamanho do começo ao fim, e o suco fica na carne. Os comprimentos mais comuns ficam entre 240 e 300 mm, porque é o comprimento da lâmina que permite o corte de uma vez só.",
       ENCOMENDA,
       CUIDADO,
     ].join("\n\n"),

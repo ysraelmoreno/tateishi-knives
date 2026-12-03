@@ -61,8 +61,8 @@ export default function OrcamentoPage() {
             <figure className="intro-img">
               {/* eslint-disable-next-line @next/next/no-img-element -- foto estática de /public, fora do loader do R2 */}
               <img
-                src="/fotos/santoku.jpg"
-                alt="Faca santoku artesanal sobre a bancada"
+                src="/fotos/yanagiba-conjunto-nas-sayas.jpg"
+                alt="Yanagibas R. Tateishi nas sayas de madeira"
                 width={1200}
                 height={900}
                 fetchPriority="high"

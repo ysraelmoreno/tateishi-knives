@@ -14,8 +14,8 @@
     "check": "npm run typecheck && npm run lint && npm run test",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "db:migrate:local": "wrangler d1 migrations apply rt-db --local",
-    "pretest": "wrangler d1 migrations apply rt-db --local --persist-to .wrangler/test > /dev/null",
-    "pretest:db": "wrangler d1 migrations apply rt-db --local --persist-to .wrangler/test > /dev/null",
+    "pretest": "wrangler d1 migrations apply rt-db --local --persist-to .wrangler/test > /dev/null && wrangler d1 execute rt-db --local --persist-to .wrangler/test --file src/test/seed.sql > /dev/null",
+    "pretest:db": "wrangler d1 migrations apply rt-db --local --persist-to .wrangler/test > /dev/null && wrangler d1 execute rt-db --local --persist-to .wrangler/test --file src/test/seed.sql > /dev/null",
     "test:db": "vitest run",
     "hash-password": "node scripts/hash-password.mjs",
     "seo:check": "node scripts/seo/check.mjs"

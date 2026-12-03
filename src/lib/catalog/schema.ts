@@ -9,6 +9,7 @@ export const KNIFE_TYPES = [
   "Bunka",
   "Kiritsuke",
   "Yanagiba",
+  "Sujihiki",
   "Churrasco",
   "Campo",
   "Sob encomenda",

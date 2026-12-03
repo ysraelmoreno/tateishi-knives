@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { QuoteForm } from "./QuoteForm";
 
-// Foto da lateral conforme o tipo escolhido. ponytail: fotos de simulação de public/fotos; Nakiri e Bunka
-// ainda sem foto própria → bigorna (trocar quando houver).
+// Foto da lateral conforme o tipo escolhido: fotos do Rafael (public/fotos). Tipo sem foto própria ainda
+// (Santoku, Nakiri, Churrasco) e "Não sei" → bigorna.
 const FOTOS: Record<string, { src: string; alt: string }> = {
-  Gyuto: { src: "/fotos/gyuto.jpg", alt: "Faca gyuto artesanal" },
-  Santoku: { src: "/fotos/santoku.jpg", alt: "Faca santoku artesanal" },
-  Petty: { src: "/fotos/petty.jpg", alt: "Faca petty artesanal" },
-  Churrasco: { src: "/fotos/churrasco.jpg", alt: "Faca de churrasco artesanal" },
+  Gyuto: { src: "/fotos/gyuto-com-saya-1.jpg", alt: "Gyuto kurouchi R. Tateishi com saya de madeira" },
+  Petty: { src: "/fotos/petty-conjunto-1.jpg", alt: "Quatro facas petty R. Tateishi sobre tábua de madeira" },
+  Bunka: { src: "/fotos/bunka-par-com-saya-1.jpg", alt: "Par de bunkas kurouchi R. Tateishi com sayas" },
+  Sujihiki: { src: "/fotos/sujihiki-com-saya-1.jpg", alt: "Sujihiki R. Tateishi com saya de madeira escura" },
 };
 const PADRAO = { src: "/fotos/bigorna.jpg", alt: "Bigorna e martelo na oficina do cuteleiro" };
 

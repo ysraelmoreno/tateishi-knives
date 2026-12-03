@@ -11,7 +11,7 @@ describe("tipos (T25)", () => {
     expect(typeSlug("Sob encomenda")).toBeNull();
   });
   it("uma regra 308 por tipo", () => {
-    expect(typeRedirects()).toHaveLength(9);
+    expect(typeRedirects()).toHaveLength(10);
     expect(typeRedirects().every((r) => r.permanent && r.source === "/catalogo")).toBe(true);
   });
 });

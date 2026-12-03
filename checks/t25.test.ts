@@ -11,7 +11,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await t?.dispose();
 });
-const SLUGS = ["gyuto", "santoku", "nakiri", "petty", "bunka", "kiritsuke", "yanagiba", "churrasco", "campo"];
+const SLUGS = ["gyuto", "santoku", "nakiri", "petty", "bunka", "kiritsuke", "yanagiba", "sujihiki", "churrasco", "campo"];
 
 describe("T25 tipos", () => {
   it("slug ↔ tipo, sem 'Sob encomenda'", () => {
