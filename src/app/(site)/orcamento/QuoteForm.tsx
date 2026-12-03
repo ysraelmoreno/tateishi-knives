@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useSearchParams } from "next/navigation";
 import {
+  Fragment,
   Suspense,
   useCallback,
   useEffect,
@@ -313,16 +314,35 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
             <legend>Tipo de faca</legend>
             <div className="cards">
               {TIPOS.map((t) => (
-                <label className="choice" key={t.value}>
-                  <input type="radio" name="tipo" value={t.value} />
-                  <span className="tcard">
-                    <span className="k" lang="ja" aria-hidden="true">
-                      {t.k}
+                <Fragment key={t.value}>
+                  <label className="choice">
+                    <input type="radio" name="tipo" value={t.value} />
+                    <span className="tcard">
+                      <span className="k" lang="ja" aria-hidden="true">
+                        {t.k}
+                      </span>
+                      <b>{t.value}</b>
+                      <small>{t.sub}</small>
                     </span>
-                    <b>{t.value}</b>
-                    <small>{t.sub}</small>
-                  </span>
-                </label>
+                  </label>
+                  {t.value === "Gyuto" ? (
+                    // Linha inteira logo abaixo do Gyuto; grid dense deixa os outros tipos fecharem a linha de cima.
+                    <div className="variacoes" role="group" aria-label="Qual gyuto?" hidden={tipoSel !== "Gyuto"}>
+                      <span className="variacoes-t" aria-hidden="true">Qual gyuto?</span>
+                      <div className="cards sm">
+                        {GYUTO_VARIACOES.map(([value, label], i) => (
+                          <label className="choice" key={value}>
+                            <input type="radio" name="gyuto_variacao" value={value} defaultChecked={i === 0} />
+                            <span className="tcard">
+                              <b>{label}</b>
+                              <small>{GYUTO_SUB[value]}</small>
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </Fragment>
               ))}
               <label className="choice wide">
                 <input type="radio" name="tipo" value="Não sei" />
@@ -338,20 +358,6 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
             {err("tipo")}
           </fieldset>
 
-          <fieldset className="field" hidden={tipoSel !== "Gyuto"}>
-            <legend>Qual gyuto?</legend>
-            <div className="cards sm">
-              {GYUTO_VARIACOES.map(([value, label], i) => (
-                <label className="choice" key={value}>
-                  <input type="radio" name="gyuto_variacao" value={value} defaultChecked={i === 0} />
-                  <span className="tcard">
-                    <b>{label}</b>
-                    <small>{GYUTO_SUB[value]}</small>
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
 
           <fieldset className="field" {...(errs.uso ? { "aria-describedby": "e-uso" } : {})}>
             <legend>Uso principal</legend>
