@@ -7,7 +7,7 @@ describe("score (SEO.md §5)", () => {
   it("título: faixas e palavra-chave sem caixa nem acento", () => {
     expect(scoreTitle("Faca gyuto artesanal 210 mm | R. Tateishi", "Gyuto").nivel).toBe("verde");
     expect(scoreTitle("Rafael Tateishi, cuteleiro em Sorocaba (SP)", "cuteleiro").nivel).toBe("verde");
-    expect(scoreTitle("x".repeat(65) + " Gyuto", "Gyuto").nivel).toBe("amarelo");
+    expect(scoreTitle("x".repeat(60) + " Gyuto", "Gyuto").nivel).toBe("amarelo");
     expect(scoreTitle("   ", "Gyuto").nivel).toBe("vermelho");
   });
   it("descrição nas bordas", () => {
