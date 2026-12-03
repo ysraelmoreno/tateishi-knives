@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo/meta";
-import { QuoteForm } from "./QuoteForm";
+import { OrderGrid } from "./OrderGrid";
 import "./orcamento.css";
 
 // Canonical sempre "/orcamento" (?faca= é lido no cliente; a página continua estática). SEO.md §4.2.
@@ -86,42 +86,7 @@ export default function OrcamentoPage() {
       </section>
 
       <section className="order" id="pedido" aria-labelledby="form-t">
-        <div className="wrap order-grid">
-          <div className="panel">
-            <h2 id="form-t" className="sr">
-              Formulário de pedido de orçamento
-            </h2>
-            <QuoteForm />
-          </div>
-          <aside className="aside" aria-label="Atendimento">
-            <figure>
-              {/* eslint-disable-next-line @next/next/no-img-element -- foto estática de /public */}
-              <img
-                src="/fotos/bigorna.jpg"
-                alt="Bigorna e martelo na oficina do cuteleiro"
-                width={900}
-                height={1125}
-                loading="lazy"
-              />
-            </figure>
-            <div className="note">
-              <b>Sem compromisso</b>
-              <p>Pedir orçamento é grátis. Você só paga o sinal se aprovar a proposta.</p>
-            </div>
-            <div className="note">
-              <b>Uma de cada vez</b>
-              <p>Cada faca é forjada à mão por Rafael, do bloco de aço ao fio final.</p>
-            </div>
-            <a
-              className="btn ghost wa-alt"
-              href="/api/interesse/geral?origem=outro"
-              target="_blank"
-              rel="noopener nofollow"
-            >
-              Prefere conversar? WhatsApp
-            </a>
-          </aside>
-        </div>
+        <OrderGrid />
       </section>
 
       <section className="faq-sec" aria-labelledby="faq-t">

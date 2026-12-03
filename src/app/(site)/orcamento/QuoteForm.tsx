@@ -84,8 +84,13 @@ function FacaFromUrl({ onFaca }: { onFaca: (f: string) => void }) {
 
 type Done = { data: QuoteInput; wa: string };
 
-export function QuoteForm() {
+/** `onTipo`: tipo de faca escolhido (clique ou ?faca=), para a foto da lateral. */
+export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) {
   const form = useRef<HTMLFormElement>(null);
+  const onTipoRef = useRef(onTipo);
+  useEffect(() => {
+    onTipoRef.current = onTipo;
+  });
   const widget = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const [step, setStep] = useState(0);
@@ -115,7 +120,10 @@ export function QuoteForm() {
     const hit =
       tipos.find((r) => f.toLowerCase().includes(r.value.toLowerCase())) ??
       tipos.find((r) => r.value === (/pampa|campo|churras/i.test(f) ? "Churrasco" : "Não sei"));
-    if (hit) hit.checked = true;
+    if (hit) {
+      hit.checked = true;
+      onTipoRef.current?.(hit.value);
+    }
     const msg = el.elements.namedItem("mensagem") as HTMLTextAreaElement | null;
     if (msg && !msg.value) {
       msg.value = `Gostaria de uma faca parecida com a ${f}.`;
@@ -243,7 +251,16 @@ export function QuoteForm() {
         </div>
       ) : null}
 
-      <form ref={form} onSubmit={onSubmit} noValidate hidden={!!done}>
+      <form
+        ref={form}
+        onSubmit={onSubmit}
+        onChange={(e) => {
+          const t = e.target as unknown as HTMLInputElement;
+          if (t.name === "tipo") onTipo?.(t.value);
+        }}
+        noValidate
+        hidden={!!done}
+      >
         <ol className="progress" aria-label="Progresso do pedido">
           {STEPS.map((s, i) => (
             <li
