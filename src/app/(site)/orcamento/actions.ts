@@ -21,7 +21,14 @@ export async function submitQuote(fd: FormData): Promise<SubmitQuoteResult> {
   // ponytail: sem RATE_LIMIT_SALT o hash do IP fica sem sal (o limite continua valendo).
   const salt = authEnv().RATE_LIMIT_SALT ?? "";
   const db = getDb();
-  const r = await createQuote(db, quoteFromForm(fd), { turnstileOk, ip, salt, key: await quotesKey() });
+  const r = await createQuote(db, quoteFromForm(fd), {
+    turnstileOk,
+    ip,
+    salt,
+    key: await quotesKey(),
+    fotos: fd.getAll("fotos"),
+    media: getEnv().MEDIA,
+  });
   // Sucesso: número do WhatsApp para o link do resumo (a página é estática, não o conhece).
   return r.ok ? { ...r, whatsapp: await getWhatsapp(db) } : r;
 }

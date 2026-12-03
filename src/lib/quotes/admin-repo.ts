@@ -27,6 +27,8 @@ export type QuoteRow = {
   contato_pref: string;
   faca_ref: string | null;
   nota: string;
+  /** Quantas fotos de referência (photos.ts). */
+  fotos: number;
 };
 
 export const NOTA_MAX = 2000;

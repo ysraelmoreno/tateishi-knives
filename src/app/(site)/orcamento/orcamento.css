@@ -709,3 +709,48 @@
 .orc .intro {
   padding-top: calc(var(--header-h) + clamp(40px, 8vw, 96px));
 }
+
+/* Fotos de referência (passo 2): miniaturas com "×" e botão de adicionar. */
+.orc .fotos {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+}
+.orc .fotos li {
+  position: relative;
+}
+.orc .fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.orc .fotos button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: linear-gradient(225deg, rgb(0 0 0 / 0.55), transparent 60%);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: start end;
+  padding: 4px 8px;
+}
+.orc .addfoto {
+  position: relative;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.orc .addfoto:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

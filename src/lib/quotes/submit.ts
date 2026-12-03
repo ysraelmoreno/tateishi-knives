@@ -1,5 +1,7 @@
 import { hit, ipKey } from "@/lib/rate-limit";
+import { run } from "@/lib/db";
 import { insertQuote } from "./repo";
+import { readQuotePhotos, saveQuotePhotos } from "./photos";
 import { listCategorias, quoteTipos } from "@/lib/catalog/categorias";
 import { fieldErrors, QUOTE_MESSAGES, QuoteInputSchema } from "./schema";
 
@@ -22,7 +24,15 @@ export const QUOTE_WINDOW_SEC = 3600;
 export async function createQuote(
   db: D1Database,
   raw: unknown,
-  ctx: { turnstileOk: boolean; ip: string; salt: string; key: CryptoKey | null },
+  ctx: {
+    turnstileOk: boolean;
+    ip: string;
+    salt: string;
+    key: CryptoKey | null;
+    /** Fotos de referência (arquivos do FormData) e o bucket onde gravar. */
+    fotos?: FormDataEntryValue[];
+    media?: R2Bucket;
+  },
 ): Promise<QuoteResult> {
   if (!ctx.turnstileOk)
     return {
@@ -53,6 +63,8 @@ export async function createQuote(
     };
   if (!quoteTipos(await listCategorias(db)).includes(parsed.data.tipo))
     return { ok: false, erro: "campos", mensagem: "Confira os campos marcados.", campos: { tipo: QUOTE_MESSAGES.tipo } };
+  const fotos = await readQuotePhotos(ctx.fotos ?? []);
+  if (!fotos.ok) return { ok: false, erro: "campos", mensagem: "Confira os campos marcados.", campos: { fotos: fotos.erro } };
   // Sem QUOTES_KEY não grava dado pessoal em texto puro: recusa (falha fechada).
   if (!ctx.key)
     return {
@@ -60,5 +72,10 @@ export async function createQuote(
       erro: "indisponivel",
       mensagem: "Não conseguimos registrar o pedido agora. Tente mais tarde ou chame no WhatsApp.",
     };
-  return { ok: true, id: await insertQuote(db, parsed.data, ctx.key) };
+  const id = await insertQuote(db, parsed.data, ctx.key);
+  if (fotos.fotos.length && ctx.media) {
+    const n = await saveQuotePhotos(ctx.media, ctx.key, id, fotos.fotos);
+    if (n) await run(db, "UPDATE quotes SET fotos = ? WHERE id = ?", n, id);
+  }
+  return { ok: true, id };
 }

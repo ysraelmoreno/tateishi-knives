@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     loaderFile: "./src/lib/images.ts",
     deviceSizes: [480, 960, 1600],
   },
+  // Orçamento com até 5 fotos de 1 MB (lib/quotes/photos.ts) + campos.
+  experimental: { serverActions: { bodySizeLimit: "6mb" } },
   // T25: /catalogo?tipo=<Tipo> → 308 para a landing /catalogo/<slug>.
   redirects: async () => typeRedirects(),
 };

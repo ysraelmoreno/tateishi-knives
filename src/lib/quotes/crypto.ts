@@ -69,3 +69,30 @@ export async function decryptRow<T extends { id: string }>(key: CryptoKey | null
   for (const f of SENSITIVE) if (typeof out[f] === "string") out[f] = await decryptField(key, row.id, f, out[f] as string);
   return out as T;
 }
+
+/** Foto do orçamento (bytes): iv(12) + cifra; AAD amarra ao orçamento e à posição. */
+export async function encryptBytes(key: CryptoKey, id: string, n: number, bytes: Uint8Array): Promise<Uint8Array> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(
+    await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad(id, `foto${n}`) }, key, bytes as BufferSource),
+  );
+  const out = new Uint8Array(12 + ct.length);
+  out.set(iv);
+  out.set(ct, 12);
+  return out;
+}
+
+/** null se a chave não bate ou o arquivo foi trocado. */
+export async function decryptBytes(key: CryptoKey, id: string, n: number, data: Uint8Array): Promise<Uint8Array | null> {
+  try {
+    return new Uint8Array(
+      await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: data.slice(0, 12), additionalData: aad(id, `foto${n}`) },
+        key,
+        data.slice(12) as BufferSource,
+      ),
+    );
+  } catch {
+    return null;
+  }
+}

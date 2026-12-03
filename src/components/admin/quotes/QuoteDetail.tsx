@@ -61,6 +61,24 @@ export function QuoteDetail({ q, voltar }: { q: QuoteRow; voltar: string }) {
           );
         })}
       </dl>
+      {q.fotos > 0 && (
+        <section className={s.fotos} aria-label="Fotos de referência">
+          <h3>Fotos que o cliente enviou</h3>
+          <ul>
+            {Array.from({ length: q.fotos }, (_, n) => {
+              const src = `/api/admin/orcamentos/${q.id}/foto/${n}`;
+              return (
+                <li key={n}>
+                  <a href={src} target="_blank" rel="noopener">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- foto privada, servida decifrada pelo painel */}
+                    <img src={src} alt={`Foto ${n + 1} do cliente`} loading="lazy" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       <QuoteActions key={q.id} id={q.id} status={q.status} nota={q.nota} wa={wa} />
     </article>
   );

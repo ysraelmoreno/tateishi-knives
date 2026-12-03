@@ -16,6 +16,7 @@ import { WhatsAppIcon } from "@/components/site/FloatWhatsApp";
 import { tipoEfetivo, type Categoria } from "@/lib/catalog/categorias";
 import { quoteFromForm } from "@/lib/quotes/form";
 import { REFERENCIAS_TEXTO } from "@/lib/quotes/repo";
+import { QUOTE_PHOTOS_MAX, shrinkQuotePhoto } from "@/lib/quotes/photos";
 import {
   fieldErrors,
   QUOTE_ACOS,
@@ -57,7 +58,7 @@ const PRAZOS = [
 const STEPS = ["A faca", "Orçamento", "Contato"] as const;
 const STEP_FIELDS: readonly (readonly string[])[] = [
   ["tipo", "uso", "comprimento", "aco", "cabo", "personalizacao"],
-  ["faixa", "prazo", "referencias", "mensagem"],
+  ["faixa", "prazo", "referencias", "fotos", "mensagem"],
   ["nome", "whatsapp", "email", "cidade", "uf", "contato_pref", "lgpd"],
 ];
 
@@ -78,7 +79,9 @@ function FacaFromUrl({ onFaca }: { onFaca: (f: string) => void }) {
   return null;
 }
 
-type Done = { data: QuoteInput; wa: string };
+type Done = { data: QuoteInput; wa: string; fotos: number };
+type Foto = { key: number; blob: Blob; url: string };
+let fotoSeq = 0;
 
 /** `onTipo`: tipo de faca escolhido (clique ou ?faca=), para a foto da lateral. */
 export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: (tipo: string) => void }) {
@@ -107,6 +110,41 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
   const [tsReady, setTsReady] = useState(false);
   const [done, setDone] = useState<Done | null>(null);
   const [pending, start] = useTransition();
+  const [fotos, setFotos] = useState<Foto[]>([]);
+  const [lendoFotos, setLendoFotos] = useState(false);
+
+  /** Reduz cada foto no navegador (1600 px, JPEG, sem GPS) logo ao escolher: o envio fica leve. */
+  async function addFotos(files: FileList | null) {
+    if (!files?.length) return;
+    setLendoFotos(true);
+    const novas: Foto[] = [];
+    let falhou = 0;
+    for (const file of [...files].slice(0, QUOTE_PHOTOS_MAX - fotos.length)) {
+      try {
+        const blob = await shrinkQuotePhoto(file);
+        novas.push({ key: ++fotoSeq, blob, url: URL.createObjectURL(blob) });
+      } catch {
+        falhou++;
+      }
+    }
+    setFotos((l) => [...l, ...novas].slice(0, QUOTE_PHOTOS_MAX));
+    setLendoFotos(false);
+    const sobra = files.length - (QUOTE_PHOTOS_MAX - fotos.length);
+    setErrs((e) => {
+      const rest = { ...e };
+      delete rest.fotos;
+      if (falhou) rest.fotos = "Não conseguimos abrir alguma foto. Tente outra (JPG ou PNG).";
+      else if (sobra > 0) rest.fotos = `Até ${QUOTE_PHOTOS_MAX} fotos.`;
+      return rest;
+    });
+  }
+  function removeFoto(key: number) {
+    setFotos((l) => {
+      const f = l.find((x) => x.key === key);
+      if (f) URL.revokeObjectURL(f.url);
+      return l.filter((x) => x.key !== key);
+    });
+  }
 
   // Widget só quando o passo 3 aparece (o token vale 5 min).
   useEffect(() => {
@@ -170,6 +208,8 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
       return focusFirst(e);
     }
     const fd = new FormData(ev.currentTarget);
+    fd.delete("fotos");
+    for (const f of fotos) fd.append("fotos", f.blob, "foto.jpg");
     start(async () => {
       let r: Awaited<ReturnType<typeof submitQuote>>;
       try {
@@ -180,7 +220,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
       }
       if (r.ok) {
         const data = QuoteInputSchema.parse(quoteFromForm(fd));
-        setDone({ data, wa: waLink(r.whatsapp ?? "", quoteWaText(data)) });
+        setDone({ data, wa: waLink(r.whatsapp ?? "", quoteWaText(data)), fotos: fotos.length });
         window.scrollTo({ top: form.current?.parentElement?.offsetTop ?? 0 });
         return;
       }
@@ -197,6 +237,8 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
   function again() {
     form.current?.reset();
     setDone(null);
+    for (const f of fotos) URL.revokeObjectURL(f.url);
+    setFotos([]);
     setStep(0);
     setErrs({});
     setAlert("");
@@ -249,6 +291,12 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
                 </div>
               ) : null;
             })}
+            {done.fotos > 0 && (
+              <div>
+                <dt>Fotos</dt>
+                <dd>{done.fotos === 1 ? "1 foto enviada" : `${done.fotos} fotos enviadas`}</dd>
+              </div>
+            )}
           </dl>
           <div className="actions">
             <a className="btn" href={done.wa} target="_blank" rel="noopener">
@@ -457,13 +505,41 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
           </fieldset>
 
           <div className="field">
-            <label className="check">
-              <input type="checkbox" name="referencias" />
-              <span>
-                Tenho fotos para enviar pelo WhatsApp
-                <span className="opt"> — facas que você gostou, cabos, gravações</span>
-              </span>
-            </label>
+            <span className="lbl" id="fotosL">
+              Fotos de referência <span className="opt">(opcional, até {QUOTE_PHOTOS_MAX})</span>
+            </span>
+            <p className="hint">Facas que você gostou, cabos, gravações, o que ajudar a mostrar a ideia.</p>
+            {fotos.length > 0 && (
+              <ul className="fotos" aria-labelledby="fotosL">
+                {fotos.map((f, i) => (
+                  <li key={f.key}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- prévia local (blob:) */}
+                    <img src={f.url} alt={`Foto ${i + 1}`} />
+                    <button type="button" onClick={() => removeFoto(f.key)} aria-label={`Remover foto ${i + 1}`}>
+                      ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {fotos.length < QUOTE_PHOTOS_MAX && (
+              <label className="btn ghost addfoto">
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="sr"
+                  disabled={lendoFotos}
+                  aria-describedby={errs.fotos ? "e-fotos" : undefined}
+                  onChange={(e) => {
+                    void addFotos(e.currentTarget.files);
+                    e.currentTarget.value = "";
+                  }}
+                />
+                {lendoFotos ? "Preparando fotos…" : fotos.length ? "+ Adicionar mais fotos" : "+ Adicionar fotos"}
+              </label>
+            )}
+            {err("fotos")}
           </div>
 
           <div className="field">
