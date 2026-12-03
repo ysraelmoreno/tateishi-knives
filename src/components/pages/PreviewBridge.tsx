@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { HomeContent } from "@/lib/home/types";
 import { KEY_RE } from "@/lib/home/types";
+import { defaultValues } from "@/lib/pages/definition";
 import { PAGES, sanitizeOptions } from "@/lib/pages/registry";
 import { sanitizePage, type PageId } from "@/lib/pages/schema";
 import { PageRenderer } from "./PageRenderer";
+import { mountEditMode, type EditMode } from "./edit-mode/editMode";
 
 // Ponte da prévia do editor (PLANO §1): só montada em draft mode + sessão (DraftPreview, import dinâmico).
 
@@ -52,26 +54,44 @@ export default function PreviewBridge({
   children: ReactNode;
 }) {
   const [content, setContent] = useState<HomeContent>();
+  const contentRef = useRef(content);
+  contentRef.current = content;
+  const edit = useRef<EditMode | null>(null);
 
   useEffect(() => {
     const onMessage = (ev: MessageEvent) => {
       const m = parsePreviewMessage(ev, location.origin, page);
       if (!m) return;
       if (m.type === "rt-home-preview") setContent(m.dados);
-      else if (m.type === "rt-home-modo")
+      else if (m.type === "rt-home-modo") {
         document.documentElement.dataset.rtModo = m.avancado ? "avancado" : "basico";
-      else
+        // T20: modo Avançado liga a seleção/edição dentro da página.
+        if (m.avancado && !edit.current) {
+          const def = PAGES[page].def;
+          edit.current = mountEditMode(def, () => contentRef.current, defaultValues(def));
+        } else if (!m.avancado) {
+          edit.current?.destroy();
+          edit.current = null;
+        }
+      } else {
         document
           .querySelector(`[data-section="${CSS.escape(m.alvo)}"]`)
           ?.scrollIntoView({ block: "start", behavior: "smooth" });
+        edit.current?.selecionar(m.alvo, false);
+      }
     };
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      edit.current?.destroy();
+      edit.current = null;
+    };
   }, [page]);
 
   // Seções redesenhadas não passam pelo observer do Header: revela tudo (nada fica em branco).
   useEffect(() => {
     document.querySelectorAll(".rv:not(.in)").forEach((el) => el.classList.add("in"));
+    edit.current?.atualizar();
   }, [content]);
 
   return content ? <PageRenderer def={PAGES[page].def} content={content} data={data} /> : children;
