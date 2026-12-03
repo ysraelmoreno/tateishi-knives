@@ -21,6 +21,14 @@ export type InterestOrigem = (typeof ORIGENS)[number] | "outro";
 export const GERAL = "geral";
 export const GERAL_TEXT = "Olá! Vim pelo site.";
 
+/**
+ * Robô (buscador, prévia de link do WhatsApp/Telegram, monitor, script) não conta como interesse:
+ * ainda vai para o WhatsApp, mas não grava linha. Sem User-Agent também é robô.
+ * ponytail: lista por User-Agent; robô que finge ser navegador passa. Se voltar a inflar, contar por clique via JS.
+ */
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|slack|skype|headless|lighthouse|monitor|curl|wget|python|httpclient|http-client|okhttp|axios|node-fetch|undici|go-http|java\//i;
+export const isBot = (ua: string | null | undefined) => !ua || BOT.test(ua);
+
 /** `origem` fora da lista vira `outro`. */
 export const normalizeOrigem = (v: string | null | undefined): InterestOrigem =>
   (ORIGENS as readonly string[]).includes(v ?? "") ? (v as InterestOrigem) : "outro";
@@ -35,18 +43,19 @@ export async function registerInterest(
   id: string,
   origem: string | null | undefined,
   siteOrigin: string,
+  gravar = true,
 ): Promise<string> {
   let numero = WHATSAPP_FALLBACK;
   try {
     numero = await getWhatsapp(db);
     if (id === GERAL) {
-      await record(db, GERAL, origem);
+      if (gravar) await record(db, GERAL, origem);
       return waLink(numero, GERAL_TEXT);
     }
     const knife = await getKnife(db, id);
     if (!knife) return waLink(numero);
     const url = `${siteOrigin}/faca/${encodeURIComponent(knife.id)}`;
-    await record(db, knife.id, origem);
+    if (gravar) await record(db, knife.id, origem);
     return waLink(numero, interestText(knife.nome, url));
   } catch (err) {
     console.error("interesse: falha ao ler", err instanceof Error ? err.message : err);

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { first, run } from "./db";
 import { openTestEnv } from "@/test/d1";
-import { normalizeOrigem, registerInterest } from "./interests";
+import { isBot, normalizeOrigem, registerInterest } from "./interests";
 
 let t: Awaited<ReturnType<typeof openTestEnv>>;
 beforeAll(async () => {
@@ -16,6 +16,18 @@ const count = async (id: string) =>
 const SITE = "https://tateishiknives.com";
 
 describe("interesse no WhatsApp", () => {
+  it("isBot: buscadores, prévias de link e scripts são robôs; navegador não", () => {
+    for (const ua of [null, "", "Mozilla/5.0 (compatible; Googlebot/2.1)", "WhatsApp/2.23.20.0", "facebookexternalhit/1.1", "curl/8.4.0", "Mozilla/5.0 HeadlessChrome/120"])
+      expect(isBot(ua)).toBe(true);
+    expect(isBot("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1")).toBe(false);
+  });
+
+  it("gravar=false (robô) leva ao WhatsApp sem gravar linha", async () => {
+    const antes = (await first<{ n: number }>(t.db, "SELECT count(*) n FROM interests"))!.n;
+    expect(await registerInterest(t.db, "geral", "home", SITE, false)).toMatch(/^https:\/\/wa\.me\//);
+    expect((await first<{ n: number }>(t.db, "SELECT count(*) n FROM interests"))!.n).toBe(antes);
+  });
+
   it("normalizeOrigem: fora da lista vira outro", () => {
     expect(normalizeOrigem("home")).toBe("home");
     expect(normalizeOrigem("catalogo")).toBe("catalogo");
