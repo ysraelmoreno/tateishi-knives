@@ -1,4 +1,8 @@
 /* Visual do protótipo docs/pages/orcamento/index.html, escopado em .orc (não vaza para o site). */
+/* Como no protótipo: `hidden` (passos do formulário) vence qualquer display vindo de fora. */
+.orc [hidden] {
+  display: none !important;
+}
 /* intro */
 .orc .intro {
   padding-block: clamp(40px, 8vw, 96px) clamp(32px, 6vw, 64px);

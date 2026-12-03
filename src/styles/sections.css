@@ -19,19 +19,19 @@
 .brush{--s:.025;display:block;flex:none;background:url(/logo-claro.png) no-repeat calc(-922px*var(--s)) calc(-279px*var(--s))/calc(2381px*var(--s)) auto;width:calc(880px*var(--s));height:calc(1536px*var(--s));mix-blend-mode:multiply}
 .vert{writing-mode:vertical-rl;font:500 12px/1 var(--serif);letter-spacing:.5em;color:var(--sumi-3)}
 
-/* processo (home e cuteleiro) */
+/* processo (home e cuteleiro). .step/.steps sempre sob .process: o orçamento e o wizard têm o próprio .step */
 .process{background:var(--sumi);color:var(--washi)}
 .process .sec-head p{color:#b9b3a8}
 .process .eyebrow{color:#8f897f}
 .process .sec-num{color:#e0786f}
-.steps{display:grid;list-style:none;margin:0;padding:0}
-.step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:28px 0;border-top:1px solid rgba(244,241,234,.16)}
-.step .k{font:400 40px/1 var(--serif);color:var(--washi)}
-.step h3{font-size:22px;display:flex;gap:12px;align-items:baseline}
-.step h3 small{font:500 11px var(--sans);letter-spacing:.16em;color:#8f897f}
-.step p{color:#b9b3a8;font-size:15px;margin-top:8px;max-width:38ch}
-.step:hover .k{color:#e0786f}
-@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:0}.step{grid-template-columns:1fr;padding:36px 28px 0 0;border-top:0;border-left:1px solid rgba(244,241,234,.16);padding-left:24px}.step .k{font-size:56px;margin-bottom:36px}}
+.process .steps{display:grid;list-style:none;margin:0;padding:0}
+.process .step{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:28px 0;border-top:1px solid rgba(244,241,234,.16)}
+.process .step .k{font:400 40px/1 var(--serif);color:var(--washi)}
+.process .step h3{font-size:22px;display:flex;gap:12px;align-items:baseline}
+.process .step h3 small{font:500 11px var(--sans);letter-spacing:.16em;color:#8f897f}
+.process .step p{color:#b9b3a8;font-size:15px;margin-top:8px;max-width:38ch}
+.process .step:hover .k{color:#e0786f}
+@media(min-width:900px){.process .steps{grid-template-columns:repeat(4,1fr);gap:0}.process .step{grid-template-columns:1fr;padding:36px 28px 0 0;border-top:0;border-left:1px solid rgba(244,241,234,.16);padding-left:24px}.process .step .k{font-size:56px;margin-bottom:36px}}
 .proc-img{margin:0 0 clamp(40px,6vw,72px);aspect-ratio:16/7;overflow:hidden}
 .proc-img img{width:100%;height:100%;object-fit:cover;object-position:center 68%}
 @media(max-width:640px){.proc-img{aspect-ratio:4/3}}
