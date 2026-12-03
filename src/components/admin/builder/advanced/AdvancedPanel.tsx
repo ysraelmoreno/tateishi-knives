@@ -37,12 +37,15 @@ export function AdvancedPanel({
   onChange,
   frame,
   onBasic,
+  onTela,
 }: {
   page: PageId;
   content: HomeContent;
   onChange: (c: HomeContent) => void;
   frame: RefObject<HTMLIFrameElement | null>;
   onBasic: () => void;
+  /** Aba Desktop/Celular: o editor estreita a prévia no Celular, para o @media do celular valer. */
+  onTela: (t: Breakpoint) => void;
 }) {
   const def = PAGES[page].def;
   const [alvo, setAlvo] = useState<string>(content.ordem[0] ?? "");
@@ -73,14 +76,8 @@ export function AdvancedPanel({
     return () => {
       el.removeEventListener("load", on);
       el.contentWindow?.postMessage({ type: "rt-home-modo", avancado: false }, location.origin);
-      el.style.width = "";
     };
   }, [frame]);
-
-  // Aba Celular: prévia estreita, para o @media do celular valer.
-  useEffect(() => {
-    if (frame.current) frame.current.style.width = tela === "celular" ? "390px" : "";
-  }, [tela, frame]);
 
   // Mensagens do iframe: só da mesma origem e do próprio iframe.
   useEffect(() => {
@@ -101,12 +98,13 @@ export function AdvancedPanel({
         KEY_RE.test(d.key) &&
         typeof d.valor === "string"
       ) {
-        const b = c.blocos.find((x) => d.key.startsWith(`${x.id}.`));
-        const campo = b ? (d.key as string).slice(b.id.length + 1) : "";
+        const key = d.key;
+        const b = c.blocos.find((x) => key.startsWith(`${x.id}.`));
+        const campo = b ? key.slice(b.id.length + 1) : "";
         set(
           b && !campo.includes(".")
             ? setBlockField(c, b.id, campo, d.valor)
-            : setValue(c, d.key, d.valor),
+            : setValue(c, key, d.valor),
         );
       } else if (
         d.type === "rt-home-acao" &&
@@ -279,7 +277,10 @@ export function AdvancedPanel({
                   type="button"
                   role="tab"
                   aria-selected={tela === t}
-                  onClick={() => setTela(t)}
+                  onClick={() => {
+                    setTela(t);
+                    onTela(t);
+                  }}
                 >
                   {l}
                 </button>

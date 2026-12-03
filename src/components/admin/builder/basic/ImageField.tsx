@@ -24,9 +24,13 @@ export function ImageField(props: {
     setBusy(true);
     try {
       const img = await resizeInBrowser(file);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: uploadForm(img, alt || label) });
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: uploadForm(img, alt || label),
+      });
       const body = (await res.json().catch(() => ({}))) as { src?: unknown; error?: string };
-      if (!res.ok || typeof body.src !== "string") throw new Error(body.error || "Não foi possível enviar a foto.");
+      if (!res.ok || typeof body.src !== "string")
+        throw new Error(body.error || "Não foi possível enviar a foto.");
       onSrc(body.src);
     } catch (e) {
       toast(e instanceof Error ? e.message : "Não foi possível enviar a foto.");
@@ -42,7 +46,13 @@ export function ImageField(props: {
       {src && <img src={src} alt="" />}
       <label className={s.field} htmlFor={id}>
         <span>{busy ? "Enviando…" : "Trocar foto"}</span>
-        <input id={id} type="file" accept="image/*" disabled={busy} onChange={(e) => upload(e.target.files?.[0])} />
+        <input
+          id={id}
+          type="file"
+          accept="image/*"
+          disabled={busy}
+          onChange={(e) => upload(e.target.files?.[0])}
+        />
       </label>
       <label className={s.field} htmlFor={`${id}-alt`}>
         <span>Descrição da foto (alt)</span>

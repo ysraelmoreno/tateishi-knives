@@ -12,7 +12,10 @@ export function usePreview(dados: HomeContent) {
   const latest = useRef(dados);
 
   const send = useCallback(() => {
-    ref.current?.contentWindow?.postMessage({ type: "rt-home-preview", dados: latest.current }, location.origin);
+    ref.current?.contentWindow?.postMessage(
+      { type: "rt-home-preview", dados: latest.current },
+      location.origin,
+    );
   }, []);
 
   useEffect(() => {

@@ -52,6 +52,7 @@ export function BasicEditor({
   const [content, setContent] = useState(() => initialEditorContent(def, saved));
   const [status, setStatus] = useState<Status>("salvo");
   const [modo, setModo] = useState<Modo>(modoInicial);
+  const [celular, setCelular] = useState(false);
   const [askReset, setAskReset] = useState(false);
   const [askLeave, setAskLeave] = useState<PageId | null>(null);
   const { ref, onLoad } = usePreview(content);
@@ -151,7 +152,10 @@ export function BasicEditor({
           <button
             type="button"
             aria-pressed={modo === "avancado"}
-            onClick={() => setModo("avancado")}
+            onClick={() => {
+              setModo("avancado");
+              setCelular(false);
+            }}
           >
             Avançado
           </button>
@@ -241,6 +245,7 @@ export function BasicEditor({
               onChange={edit}
               frame={ref}
               onBasic={() => setModo("basico")}
+              onTela={(t) => setCelular(t === "celular")}
             />
           </div>
         ) : (
@@ -346,6 +351,7 @@ export function BasicEditor({
             onLoad={onLoad}
             src={`/api/admin/preview?p=${page}`}
             title={`Prévia de ${PAGES[page].label}`}
+            style={modo === "avancado" && celular ? { width: 390 } : undefined}
           />
         </div>
       </div>

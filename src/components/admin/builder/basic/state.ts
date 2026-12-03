@@ -2,7 +2,11 @@
 import type { HomeContent } from "@/lib/home/types";
 
 /** O que o editor usa da PageDefinition (estrutural: aceita qualquer PageDefinition<D>). */
-type Def = { ordemPadrao: string[]; ocultasPadrao?: string[]; sections: { id: string; fixa?: boolean }[] };
+type Def = {
+  ordemPadrao: string[];
+  ocultasPadrao?: string[];
+  sections: { id: string; fixa?: boolean }[];
+};
 
 /** Estado de fábrica: ordem e ocultas padrão da definição (Imprensa do cuteleiro já oculta), sem valores. */
 export function factoryContent(def: Def): HomeContent {
@@ -24,7 +28,11 @@ export const initialEditorContent = (def: Def, saved: HomeContent | null): HomeC
 export function toggleHidden(content: HomeContent, def: Def, id: string): HomeContent {
   const fixa = def.sections.some((s) => s.id === id && s.fixa);
   const hidden = content.ocultas.includes(id);
-  const ocultas = hidden ? content.ocultas.filter((x) => x !== id) : fixa ? content.ocultas : [...content.ocultas, id];
+  const ocultas = hidden
+    ? content.ocultas.filter((x) => x !== id)
+    : fixa
+      ? content.ocultas
+      : [...content.ocultas, id];
   return { ...content, ocultas };
 }
 
