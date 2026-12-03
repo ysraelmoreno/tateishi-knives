@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Gera o ADMIN_PASSWORD_HASH do painel. Uso: npm run hash-password (pede a senha sem mostrar na tela).
-// Cole a saída com `npx wrangler secret put ADMIN_PASSWORD_HASH` (produção) ou no .dev.vars (local).
+// Produção: npm run -s hash-password | npx wrangler secret put ADMIN_PASSWORD_HASH --name rafa-website
+// Local: cole a saída no .dev.vars.
 // Mesmo formato e iterações de src/lib/auth/password.ts.
 import { createInterface } from "node:readline";
 
@@ -9,13 +10,14 @@ const b64 = (bytes) => Buffer.from(bytes).toString("base64");
 
 function ask(question) {
   return new Promise((resolve) => {
-    const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
+    // Pergunta vai para o stderr: o stdout tem só o hash, para poder ir direto no `| wrangler secret put`.
+    const rl = createInterface({ input: process.stdin, output: process.stderr, terminal: true });
     rl._writeToOutput = (s) => {
-      if (s.startsWith(question)) process.stdout.write(s);
+      if (s.startsWith(question)) process.stderr.write(s);
     };
     rl.question(question, (answer) => {
       rl.close();
-      process.stdout.write("\n");
+      process.stderr.write("\n");
       resolve(answer);
     });
   });

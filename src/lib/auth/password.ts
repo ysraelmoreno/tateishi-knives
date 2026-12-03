@@ -47,7 +47,7 @@ export async function verifyPassword(
   password: string,
   stored: string | undefined,
 ): Promise<boolean> {
-  const parts = (stored ?? "").split("$");
+  const parts = (stored ?? "").trim().split("$");
   if (parts.length !== 4 || parts[0] !== PREFIX) return false;
   const iterations = Number(parts[1]);
   if (!Number.isInteger(iterations) || iterations < 1 || iterations > MAX_ITERATIONS) return false;
