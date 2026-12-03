@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { all, first } from "@/lib/db";
-import { QUOTE_FAIXAS, QUOTE_TIPOS } from "@/lib/quotes/schema";
+import { QUOTE_FAIXAS } from "@/lib/quotes/schema";
 import { createQuote } from "@/lib/quotes/submit";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { openTestEnv } from "@/test/d1";
@@ -15,7 +15,7 @@ afterAll(async () => {
 afterEach(() => vi.unstubAllGlobals());
 
 const valid = {
-  tipo: QUOTE_TIPOS[0],
+  tipo: "Gyuto", // categoria do seed (0005_categorias)
   uso: "Doméstico",
   faixa: QUOTE_FAIXAS[0],
   nome: "Ana Souza",

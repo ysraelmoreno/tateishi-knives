@@ -18,7 +18,7 @@ import {
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WhatsAppIcon } from "@/components/site/FloatWhatsApp";
-import { KANJI, STATUS_LABEL } from "@/components/site/KnifeCard";
+import { kanjiOf, STATUS_LABEL } from "@/components/site/KnifeCard";
 import { getKnife, listCatalog, listPortfolio } from "@/lib/catalog/queries";
 import type { Knife } from "@/lib/catalog/schema";
 import { product } from "@/lib/seo/jsonld";
@@ -98,13 +98,13 @@ export default async function KnifePage({ params }: Params) {
         {ld && <JsonLd data={ld} />}
 
         <article className="pdp" aria-labelledby="nome">
-          <KnifeGallery nome={k.nome} tipo={k.tipo} fotos={fotos} posicao={k.posicao} />
+          <KnifeGallery nome={k.nome} tipo={k.tipo} kanji={k.kanji} fotos={fotos} posicao={k.posicao} />
 
           <div className="info">
             <span className="eyebrow">
               {k.tipo}
               <span className="jp" lang="ja" aria-hidden="true">
-                {KANJI[k.tipo] ?? ""}
+                {kanjiOf(k)}
               </span>
             </span>
             <h1 id="nome">{k.nome}</h1>

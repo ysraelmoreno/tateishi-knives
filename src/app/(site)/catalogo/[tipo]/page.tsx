@@ -5,39 +5,34 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { CatalogCard } from "@/components/catalog/CatalogCard";
 import { TypeIntro } from "@/components/catalog/TypeIntro";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
-import { KANJI, KnifeCard } from "@/components/site/KnifeCard";
+import { KnifeCard } from "@/components/site/KnifeCard";
 import { listCatalog, listPortfolio } from "@/lib/catalog/queries";
-import { getTypeContent, TYPE_SLUGS, typeFromSlug, typeLabel } from "@/lib/catalog/types";
+import { getCategoria, listCategorias } from "@/lib/catalog/categorias";
+import { typeContent, typeLabel } from "@/lib/catalog/types";
 import { BRAND, pageMetadata } from "@/lib/seo/meta";
 import { interestHref } from "@/lib/whatsapp";
 import "@/components/catalog/catalog.css";
 
-// Landing por tipo (T25, SEO.md §2.1/§4.2). Estática: os 9 slugs no build, revalidada pelo painel
-// (affectedPaths da T14 já inclui /catalogo/<slug>). Slug fora da lista → 404.
+// Landing por categoria (T25, SEO.md §2.1/§4.2). Estática: as categorias do banco no build; categoria criada
+// depois no painel é gerada no primeiro acesso. Revalidada pelo painel. Slug sem categoria → 404.
 type Params = { params: Promise<{ tipo: string }> };
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return Object.keys(TYPE_SLUGS).map((tipo) => ({ tipo }));
-}
 
 const db = async () => (await getCloudflareContext({ async: true })).env.DB;
 
+export async function generateStaticParams() {
+  return (await listCategorias(await db())).map((c) => ({ tipo: c.slug }));
+}
+
 /** À venda/encomenda do tipo e as já entregues (vendidas) do tipo. */
 async function load(slug: string) {
-  const tipo = typeFromSlug(slug);
-  if (!tipo) return null;
   const d = await db();
-  const [content, cat, port] = await Promise.all([
-    getTypeContent(d, slug),
-    listCatalog(d),
-    listPortfolio(d),
-  ]);
-  if (!content) return null;
+  const [c, cat, port] = await Promise.all([getCategoria(d, slug), listCatalog(d), listPortfolio(d)]);
+  if (!c) return null;
+  const tipo = c.nome;
   return {
     tipo,
-    content,
+    kanji: c.kanji,
+    content: typeContent(c),
     venda: cat.filter((k) => k.tipo === tipo),
     entregues: port.filter((k) => k.tipo === tipo && k.status === "vendida"),
   };
@@ -65,7 +60,7 @@ export default async function TypePage({ params }: Params) {
   const slug = (await params).tipo;
   const t = await load(slug);
   if (!t) notFound();
-  const { tipo, content, venda, entregues } = t;
+  const { tipo, kanji, content, venda, entregues } = t;
   const label = typeLabel(tipo);
   const nome = tipo === "Churrasco" ? "de churrasco" : tipo.toLowerCase();
 
@@ -82,7 +77,7 @@ export default async function TypePage({ params }: Params) {
         <h1>
           Faca {label} artesanal
           <span lang="ja" aria-hidden="true">
-            {KANJI[tipo] ?? ""}
+            {kanji}
           </span>
         </h1>
         <p>{content.descricao}</p>

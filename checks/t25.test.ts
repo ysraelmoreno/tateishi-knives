@@ -1,6 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { run } from "@/lib/db";
-import { getTypeContent, TYPE_SLUGS, typeFromSlug, typeRedirects, typeSlug } from "@/lib/catalog/types";
+import { getCategoria } from "@/lib/catalog/categorias";
+import { typeContent, TYPE_SLUGS, typeRedirects, typeSlug } from "@/lib/catalog/types";
+
+// Depois das categorias (0005): textos vêm da categoria; vazio → fábrica. Antes eram settings['tipo.<slug>'].
+const getTypeContent = async (db: D1Database, slug: string) => {
+  const c = await getCategoria(db, slug);
+  return c ? typeContent(c) : null;
+};
 import { FORBIDDEN_WORDS } from "@/lib/seo/meta";
 import { openTestEnv } from "@/test/d1";
 
@@ -14,10 +21,10 @@ afterAll(async () => {
 const SLUGS = ["gyuto", "santoku", "nakiri", "petty", "bunka", "kiritsuke", "yanagiba", "sujihiki", "churrasco", "campo"];
 
 describe("T25 tipos", () => {
-  it("slug ↔ tipo, sem 'Sob encomenda'", () => {
+  it("slug ↔ tipo, sem 'Sob encomenda'", async () => {
     expect(Object.keys(TYPE_SLUGS).sort()).toEqual([...SLUGS].sort());
-    expect(typeFromSlug("gyuto")).toBe("Gyuto");
-    expect(typeFromSlug("xyz")).toBeNull();
+    expect((await getCategoria(t.db, "gyuto"))!.nome).toBe("Gyuto");
+    expect(await getCategoria(t.db, "xyz")).toBeNull();
     expect(typeSlug("Churrasco")).toBe("churrasco");
     expect(typeSlug("Sob encomenda")).toBeNull();
   });
@@ -31,11 +38,11 @@ describe("T25 tipos", () => {
     }
     expect(await getTypeContent(t.db, "xyz")).toBeNull();
   });
-  it("settings['tipo.<slug>'] sobrescreve; JSON inválido cai na fábrica", async () => {
+  it("texto da categoria sobrescreve; vazio volta à fábrica", async () => {
     const fabrica = await getTypeContent(t.db, "gyuto");
-    await run(t.db, "INSERT OR REPLACE INTO settings (key, value) VALUES ('tipo.gyuto', ?)", JSON.stringify({ intro: "<script>x</script> Texto do dono" }));
+    await run(t.db, "UPDATE categorias SET intro = ? WHERE slug = 'gyuto'", "<script>x</script> Texto do dono");
     expect((await getTypeContent(t.db, "gyuto"))!.intro).toBe("<script>x</script> Texto do dono");
-    await run(t.db, "INSERT OR REPLACE INTO settings (key, value) VALUES ('tipo.gyuto', '{quebrado')");
+    await run(t.db, "UPDATE categorias SET intro = '' WHERE slug = 'gyuto'");
     expect(await getTypeContent(t.db, "gyuto")).toEqual(fabrica);
   });
   it("redirects 308 de /catalogo?tipo=<Tipo>", () => {

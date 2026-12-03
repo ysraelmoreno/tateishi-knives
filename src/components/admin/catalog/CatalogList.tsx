@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { KNIFE_TYPES, type Knife } from "@/lib/catalog/schema";
+import type { Knife } from "@/lib/catalog/schema";
 import { KnifeItem } from "./KnifeItem";
 import s from "./catalog.module.css";
 
@@ -48,7 +48,7 @@ export function CatalogList({ knives, initialStatus }: { knives: Knife[]; initia
             <span className={s.sr}>Filtrar por tipo</span>
             <select className={s.in} value={tipo} onChange={(e) => setTipo(e.target.value)}>
               <option value="">Todos os tipos</option>
-              {KNIFE_TYPES.map((t) => (
+              {[...new Set(knives.map((k) => k.tipo))].map((t) => (
                 <option key={t}>{t}</option>
               ))}
             </select>

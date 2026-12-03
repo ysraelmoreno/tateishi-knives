@@ -13,7 +13,11 @@ export type KnifeCardData = {
   status: "disponivel" | "vendida" | "encomenda";
   fotos: string[];
   posicao?: string | null;
+  kanji?: string | null;
 };
+
+/** Kanji do tipo: o da categoria (painel, vem nas queries públicas) ou o padrão dos tipos de antes. */
+export const kanjiOf = (k: { tipo: string; kanji?: string | null }) => k.kanji || KANJI[k.tipo] || "";
 
 export const KANJI: Record<string, string> = {
   Gyuto: "牛刀",
@@ -76,7 +80,7 @@ export function KnifeCard({
             <Link href={href}>{knife.nome}</Link>
           </h3>
           <span className="jp" lang="ja">
-            {KANJI[knife.tipo] ?? ""}
+            {kanjiOf(knife)}
           </span>
         </div>
         <dl className="specs">

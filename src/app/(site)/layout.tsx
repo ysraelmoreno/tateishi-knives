@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/site/Footer";
 import { FloatWhatsApp } from "@/components/site/FloatWhatsApp";
 import { Header } from "@/components/site/Header";
+import { listCategorias } from "@/lib/catalog/categorias";
 import { getWhatsapp, WHATSAPP_FALLBACK } from "@/lib/settings";
 import { organization, website } from "@/lib/seo/jsonld";
 import "@/styles/globals.css";
@@ -18,7 +19,7 @@ const BEACON = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   // Modo async também funciona no build; o número entra só no JSON-LD (revalidado junto com a página).
   const { env } = await getCloudflareContext({ async: true });
-  const whatsapp = await getWhatsapp(env.DB);
+  const [whatsapp, cats] = await Promise.all([getWhatsapp(env.DB), listCategorias(env.DB)]);
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
@@ -33,7 +34,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       </a>
       <Header />
       <main id="main">{children}</main>
-      <Footer whatsappHref="/api/interesse/geral?origem=rodape" />
+      <Footer whatsappHref="/api/interesse/geral?origem=rodape" tipos={cats.map((c) => ({ slug: c.slug, nome: c.nome }))} />
       <FloatWhatsApp href="/api/interesse/geral?origem=flutuante" />
       {BEACON && (
         <script

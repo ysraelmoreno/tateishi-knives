@@ -9,10 +9,13 @@ import { rowToKnife, SLUG_RE, type Knife, type KnifeRow } from "./schema";
 export const COLS =
   "id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, status, publicado, destaque, portfolio, descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem, seo_title, seo_description, og_image";
 
+// Kanji da categoria do tipo (cards e página da faca).
+const SELECT = `SELECT ${COLS}, (SELECT kanji FROM categorias c WHERE c.nome = knives.tipo) AS kanji FROM knives`;
+
 async function listPublished(db: D1Database): Promise<Knife[]> {
   const rows = await all<KnifeRow>(
     db,
-    `SELECT ${COLS} FROM knives WHERE publicado = 1 ORDER BY ordem, id`,
+    `${SELECT} WHERE publicado = 1 ORDER BY ordem, id`,
   );
   return rows.map(rowToKnife);
 }
@@ -26,7 +29,7 @@ export async function getKnife(db: D1Database, id: string): Promise<Knife | null
   if (!SLUG_RE.test(id) || id.length > 80) return null;
   const row = await first<KnifeRow>(
     db,
-    `SELECT ${COLS} FROM knives WHERE id = ? AND publicado = 1`,
+    `${SELECT} WHERE id = ? AND publicado = 1`,
     id,
   );
   return row ? rowToKnife(row) : null;

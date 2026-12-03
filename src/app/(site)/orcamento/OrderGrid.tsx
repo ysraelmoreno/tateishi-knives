@@ -1,30 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { QuoteForm } from "./QuoteForm";
+import { QuoteForm, type TipoOrcamento } from "./QuoteForm";
 
-// Foto da lateral conforme o tipo escolhido: fotos do Rafael (public/fotos). Tipo sem foto própria ainda
-// (Santoku, Nakiri, Churrasco) e "Não sei" → bigorna.
-const FOTOS: Record<string, { src: string; alt: string }> = {
-  Gyuto: { src: "/fotos/gyuto-com-saya-1.jpg", alt: "Gyuto kurouchi R. Tateishi com saya de madeira" },
-  "Gyuto K-tip": { src: "/fotos/gyuto-k-tip-com-saya-1.jpg", alt: "Gyuto K-tip R. Tateishi com saya de madeira" },
-  "Gyuto full tang": { src: "/fotos/gyuto-full-tang-inteira-1.jpg", alt: "Gyuto full tang R. Tateishi com cabo azul" },
-  Petty: { src: "/fotos/petty-conjunto-1.jpg", alt: "Quatro facas petty R. Tateishi sobre tábua de madeira" },
-  Bunka: { src: "/fotos/bunka-par-com-saya-1.jpg", alt: "Par de bunkas kurouchi R. Tateishi com sayas" },
-  Sujihiki: { src: "/fotos/sujihiki-com-saya-1.jpg", alt: "Sujihiki R. Tateishi com saya de madeira escura" },
-};
+// Foto da lateral conforme o tipo escolhido: a da variação, senão a da categoria (painel), senão a bigorna.
 const PADRAO = { src: "/fotos/bigorna.jpg", alt: "Bigorna e martelo na oficina do cuteleiro" };
 
-export function OrderGrid() {
+export function OrderGrid({ tipos, fotos }: { tipos: TipoOrcamento[]; fotos: Record<string, string> }) {
   const [tipo, setTipo] = useState("");
-  const foto = FOTOS[tipo] ?? PADRAO;
+  const foto = fotos[tipo] ? { src: fotos[tipo], alt: `Faca ${tipo} R. Tateishi` } : PADRAO;
   return (
     <div className="wrap order-grid">
       <div className="panel">
         <h2 id="form-t" className="sr">
           Formulário de pedido de orçamento
         </h2>
-        <QuoteForm onTipo={setTipo} />
+        <QuoteForm tipos={tipos} onTipo={setTipo} />
       </div>
       <aside className="aside" aria-label="Atendimento">
         <figure>

@@ -41,6 +41,9 @@ const knife = (p: Partial<Knife> = {}): Knife => ({
   ...p,
 });
 
+// Tipos presentes no catálogo (CatalogBrowser deriva das peças).
+const TIPOS = ["Gyuto", "Petty", "Santoku", "Nakiri"];
+
 describe("regras do CONTRATO", () => {
   it("catálogo: publicada e não vendida", () => {
     expect(inCatalog(knife())).toBe(true);
@@ -123,7 +126,7 @@ describe("filtros e ordenação", () => {
   const ids = (l: Knife[]) => l.map((k) => k.id);
 
   it("tipo, status, comprimento, aço e busca sem acento", () => {
-    expect(ids(applyFilters(items, parseFilters({ tipo: "petty" })))).toEqual(["b"]);
+    expect(ids(applyFilters(items, parseFilters({ tipo: "petty" }, [], TIPOS)))).toEqual(["b"]);
     expect(ids(applyFilters(items, parseFilters({ status: "encomenda" })))).toEqual(["c"]);
     expect(ids(applyFilters(items, parseFilters({ comp: "ate-150" })))).toEqual(["b"]);
     expect(ids(applyFilters(items, parseFilters({ comp: "150-210" })))).toEqual(["a", "c"]);
@@ -163,14 +166,18 @@ describe("filtros e ordenação", () => {
   });
 
   it("valores fora das opções são ignorados", () => {
-    const f = parseFilters({
+    const f = parseFilters(
+      {
       tipo: "Machado",
       status: "vendida",
       comp: "x",
       aco: "Titânio",
       ordem: "<script>",
       q: "a".repeat(100),
-    });
+      },
+      [],
+      TIPOS,
+    );
     expect(f).toEqual({
       tipo: undefined,
       status: undefined,
@@ -182,9 +189,9 @@ describe("filtros e ordenação", () => {
   });
 
   it("query string sem padrões, ida e volta", () => {
-    const f = parseFilters({ tipo: "Gyuto", ordem: "recentes", q: "kiri" });
+    const f = parseFilters({ tipo: "Gyuto", ordem: "recentes", q: "kiri" }, [], TIPOS);
     expect(filtersToQuery(f)).toBe("tipo=Gyuto&q=kiri");
-    expect(parseFilters(Object.fromEntries(new URLSearchParams(filtersToQuery(f))))).toEqual(f);
+    expect(parseFilters(Object.fromEntries(new URLSearchParams(filtersToQuery(f))), [], TIPOS)).toEqual(f);
   });
 
   it("normalize tira acento e caixa", () => {

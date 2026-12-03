@@ -13,7 +13,8 @@ import {
   type FormEvent,
 } from "react";
 import { WhatsAppIcon } from "@/components/site/FloatWhatsApp";
-import { GYUTO_VARIACOES, quoteFromForm, tipoEfetivo } from "@/lib/quotes/form";
+import { tipoEfetivo, type Categoria } from "@/lib/catalog/categorias";
+import { quoteFromForm } from "@/lib/quotes/form";
 import { REFERENCIAS_TEXTO } from "@/lib/quotes/repo";
 import {
   fieldErrors,
@@ -33,12 +34,6 @@ import { submitQuote } from "./actions";
 
 // Chave de teste da Cloudflare (sempre passa) se o build não tiver a real: o segredo de produção a recusa,
 // então um deploy sem a chave falha fechado em vez de aceitar pedidos sem verificação.
-const GYUTO_SUB: Record<string, string> = {
-  Gyuto: "Perfil clássico do chef",
-  "Gyuto K-tip": "Ponta reta, estilo kiritsuke",
-  "Gyuto full tang": "Espiga inteira no cabo",
-};
-
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
@@ -52,15 +47,8 @@ declare global {
   }
 }
 
-const TIPOS = [
-  { value: "Gyuto", k: "牛刀", sub: "A faca do chef · 210–240 mm" },
-  { value: "Santoku", k: "三徳", sub: "Uma para tudo · 165–180 mm" },
-  { value: "Nakiri", k: "菜切", sub: "Vegetais · 160–180 mm" },
-  { value: "Petty", k: "ペティ", sub: "Detalhes · 120–150 mm" },
-  { value: "Bunka", k: "文化", sub: "Ponta k-tip · 165–180 mm" },
-  { value: "Sujihiki", k: "筋引", sub: "Fatiar carnes · 240–300 mm" },
-  { value: "Churrasco", k: "炎", sub: "Fogo e brasa · 150–250 mm" },
-] as const;
+/** Card do orçamento: categoria do painel com "mostrar no orçamento". */
+export type TipoOrcamento = Pick<Categoria, "nome" | "kanji" | "resumo" | "variacoes">;
 const PRAZOS = [
   ["Sem pressa", "Sem pressa"],
   ["Em até 2 meses", "Em até 2 meses"],
@@ -93,7 +81,7 @@ function FacaFromUrl({ onFaca }: { onFaca: (f: string) => void }) {
 type Done = { data: QuoteInput; wa: string };
 
 /** `onTipo`: tipo de faca escolhido (clique ou ?faca=), para a foto da lateral. */
-export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) {
+export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: (tipo: string) => void }) {
   const form = useRef<HTMLFormElement>(null);
   const onTipoRef = useRef(onTipo);
   useEffect(() => {
@@ -106,6 +94,15 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
   const [alert, setAlert] = useState("");
   const [faca, setFaca] = useState("");
   const [tipoSel, setTipoSel] = useState("");
+  const [varSel, setVarSel] = useState("");
+  const variacoesDe = (nome: string) => tipos.find((t) => t.nome === nome)?.variacoes ?? [];
+  /** Escolhe o tipo (e a variação: a pedida ou a primeira) e avisa a foto da lateral. */
+  const escolher = (nome: string, variacao?: string) => {
+    const v = variacao ?? variacoesDe(nome)[0]?.nome ?? "";
+    setTipoSel(nome);
+    setVarSel(v);
+    onTipoRef.current?.(tipoEfetivo(nome, v));
+  };
   const [count, setCount] = useState(0);
   const [tsReady, setTsReady] = useState(false);
   const [done, setDone] = useState<Done | null>(null);
@@ -125,24 +122,20 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
     setFaca(f);
     const el = form.current;
     if (!el) return;
-    const tipos = [...el.querySelectorAll<HTMLInputElement>('input[name="tipo"]')];
+    // Tipo e variação pelo nome da peça (ex.: "Gyuto K-tip" → Gyuto, variação K-tip); sem tipo → "Não sei".
+    const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const nf = norm(f);
     const hit =
-      tipos.find((r) => f.toLowerCase().includes(r.value.toLowerCase())) ??
-      tipos.find((r) => r.value === (/pampa|campo|churras/i.test(f) ? "Churrasco" : "Não sei"));
-    if (hit) {
-      hit.checked = true;
-      setTipoSel(hit.value);
-      // Variação da gyuto pelo nome da peça (ex.: "Gyuto K-tip").
-      const v = /k-?tip/i.test(f) ? "Gyuto K-tip" : /full\s*tang/i.test(f) ? "Gyuto full tang" : "Gyuto";
-      const radio = el.querySelector<HTMLInputElement>(`input[name="gyuto_variacao"][value="${v}"]`);
-      if (radio) radio.checked = true;
-      onTipoRef.current?.(tipoEfetivo(hit.value, v));
-    }
+      [...tipos].sort((a, b) => b.nome.length - a.nome.length).find((t) => nf.includes(norm(t.nome))) ??
+      tipos.find((t) => /pampa|campo|churras/i.test(f) && t.nome === "Churrasco");
+    if (hit) escolher(hit.nome, hit.variacoes.find((v) => nf.includes(norm(v.nome)))?.nome);
+    else escolher("Não sei");
     const msg = el.elements.namedItem("mensagem") as HTMLTextAreaElement | null;
     if (msg && !msg.value) {
       msg.value = `Gostaria de uma faca parecida com a ${f}.`;
       setCount(msg.value.length);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- tipos vem do servidor e não muda
   }, []);
 
   /** Erros do zod só dos campos do passo; vazio = pode seguir. */
@@ -209,6 +202,9 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
     setAlert("");
     setCount(0);
     setFaca("");
+    setTipoSel("");
+    setVarSel("");
+    onTipoRef.current?.("");
     if (widgetId.current) window.turnstile?.reset(widgetId.current);
   }
 
@@ -268,14 +264,6 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
       <form
         ref={form}
         onSubmit={onSubmit}
-        onChange={(e) => {
-          const t = e.target as unknown as HTMLInputElement;
-          if (t.name !== "tipo" && t.name !== "gyuto_variacao") return;
-          const fd = new FormData(e.currentTarget);
-          const tipo = String(fd.get("tipo") ?? "");
-          setTipoSel(tipo);
-          onTipo?.(tipoEfetivo(tipo, String(fd.get("gyuto_variacao") ?? "")));
-        }}
         noValidate
         hidden={!!done}
       >
@@ -313,29 +301,37 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
           <fieldset className="field" {...(errs.tipo ? { "aria-describedby": "e-tipo" } : {})}>
             <legend>Tipo de faca</legend>
             <div className="cards">
-              {TIPOS.map((t) => (
-                <Fragment key={t.value}>
+              {tipos.map((t) => (
+                <Fragment key={t.nome}>
                   <label className="choice">
-                    <input type="radio" name="tipo" value={t.value} />
+                    <input type="radio" name="tipo" value={t.nome} checked={tipoSel === t.nome} onChange={() => escolher(t.nome)} />
                     <span className="tcard">
                       <span className="k" lang="ja" aria-hidden="true">
-                        {t.k}
+                        {t.kanji}
                       </span>
-                      <b>{t.value}</b>
-                      <small>{t.sub}</small>
+                      <b>{t.nome}</b>
+                      <small>{t.resumo}</small>
                     </span>
                   </label>
-                  {t.value === "Gyuto" ? (
-                    // Linha inteira logo abaixo do Gyuto; grid dense deixa os outros tipos fecharem a linha de cima.
-                    <div className="variacoes" role="group" aria-label="Qual gyuto?" hidden={tipoSel !== "Gyuto"}>
-                      <span className="variacoes-t" aria-hidden="true">Qual gyuto?</span>
+                  {t.variacoes.length > 0 && tipoSel === t.nome ? (
+                    // Linha inteira logo abaixo do card; grid dense deixa os outros tipos fecharem a linha de cima.
+                    <div className="variacoes" role="radiogroup" aria-label={`Qual ${t.nome.toLowerCase()}?`}>
+                      <span className="variacoes-t" aria-hidden="true">
+                        Qual {t.nome.toLowerCase()}?
+                      </span>
                       <div className="cards sm">
-                        {GYUTO_VARIACOES.map(([value, label], i) => (
-                          <label className="choice" key={value}>
-                            <input type="radio" name="gyuto_variacao" value={value} defaultChecked={i === 0} />
+                        {t.variacoes.map((v) => (
+                          <label className="choice" key={v.nome}>
+                            <input
+                              type="radio"
+                              name="variacao"
+                              value={v.nome}
+                              checked={varSel === v.nome}
+                              onChange={() => escolher(t.nome, v.nome)}
+                            />
                             <span className="tcard">
-                              <b>{label}</b>
-                              <small>{GYUTO_SUB[value]}</small>
+                              <b>{v.nome}</b>
+                              {v.resumo && <small>{v.resumo}</small>}
                             </span>
                           </label>
                         ))}
@@ -345,7 +341,7 @@ export function QuoteForm({ onTipo }: { onTipo?: (tipo: string) => void } = {}) 
                 </Fragment>
               ))}
               <label className="choice wide">
-                <input type="radio" name="tipo" value="Não sei" />
+                <input type="radio" name="tipo" value="Não sei" checked={tipoSel === "Não sei"} onChange={() => escolher("Não sei")} />
                 <span className="tcard help">
                   <span className="k" aria-hidden="true">
                     ？

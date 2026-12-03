@@ -1,0 +1,54 @@
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+.k {
+  font-family: var(--serif);
+  color: var(--hanko);
+}
+.meta {
+  font: 12px var(--sans);
+  color: var(--sumi-3);
+}
+.err {
+  color: var(--hanko);
+}
+.vars {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  margin: 0;
+}
+.vars legend {
+  font: 600 13px var(--sans);
+  padding: 0 4px;
+}
+.var {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr auto;
+  gap: 6px;
+}
+.var input {
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  background: var(--washi);
+  font: 14px var(--sans);
+}
+.vars > button {
+  justify-self: start;
+}
+.textos summary {
+  cursor: pointer;
+  font: 600 13px var(--sans);
+  padding: 4px 0;
+}
+@media (max-width: 640px) {
+  .grid,
+  .var {
+    grid-template-columns: 1fr;
+  }
+}

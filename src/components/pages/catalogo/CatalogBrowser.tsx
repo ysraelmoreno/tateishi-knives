@@ -17,7 +17,7 @@ import {
   type LengthRange,
   type SortKey,
 } from "@/lib/catalog/rules";
-import { KNIFE_TYPES, type Knife } from "@/lib/catalog/schema";
+import type { Knife } from "@/lib/catalog/schema";
 
 const EMPTY: CatalogFilters = { ordem: DEFAULT_SORT };
 const STATUS_OPTS = ["disponivel", "encomenda"] as const;
@@ -35,6 +35,8 @@ export function CatalogBrowser({
   empty: { titulo: string; texto: string; botao: string };
 }) {
   const acos = steels(knives);
+  // Tipos com peça no catálogo, na ordem das peças (a ordem das categorias já vem do painel).
+  const tipos = [...new Set(knives.map((k) => k.tipo))];
   const [f, setF] = useState<CatalogFilters>(EMPTY);
   const [open, setOpen] = useState(false);
   const panelTitle = useRef<HTMLHeadingElement>(null);
@@ -43,7 +45,7 @@ export function CatalogBrowser({
   // Estado inicial vem da URL (?tipo=&status=&comp=&aco=&ordem=&q=), só no cliente.
   useEffect(() => {
     const query = Object.fromEntries(new URLSearchParams(location.search));
-    setF(parseFilters(query, acos)); // eslint-disable-line react-hooks/set-state-in-effect
+    setF(parseFilters(query, acos, tipos)); // eslint-disable-line react-hooks/set-state-in-effect
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -81,7 +83,6 @@ export function CatalogBrowser({
 
   const list = applyFilters(knives, f);
   const count = (pred: (k: Knife) => boolean) => knives.filter(pred).length;
-  const tipos = KNIFE_TYPES.filter((t) => knives.some((k) => k.tipo === t));
   const ativos = (["tipo", "status", "comp", "aco"] as const).filter((k) => f[k]).length;
   const n = list.length;
 

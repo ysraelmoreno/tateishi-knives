@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Knife } from "@/lib/catalog/schema";
-import { KANJI, STATUS_LABEL } from "@/components/site/KnifeCard";
+import { kanjiOf, STATUS_LABEL } from "@/components/site/KnifeCard";
 import { BRL, metaLine, photoUrl } from "./format";
 
 export type CatalogCardData = Pick<
@@ -25,7 +25,7 @@ export function CatalogCard({ knife: k }: { knife: CatalogCardData }) {
           />
         ) : (
           <span className="k" lang="ja" aria-hidden="true">
-            {KANJI[k.tipo] ?? "刃"}
+            {kanjiOf(k) || "刃"}
           </span>
         )}
         <span className={`tag${k.status === "encomenda" ? " dark" : ""}`}>
@@ -38,7 +38,7 @@ export function CatalogCard({ knife: k }: { knife: CatalogCardData }) {
             <Link href={`/faca/${encodeURIComponent(k.id)}`}>{k.nome}</Link>
           </h3>
           <span className="jp" lang="ja" aria-hidden="true">
-            {KANJI[k.tipo] ?? ""}
+            {kanjiOf(k)}
           </span>
         </div>
         <p className="meta">{metaLine(k)}</p>

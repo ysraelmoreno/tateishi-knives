@@ -1,19 +1,7 @@
 import { z } from "zod";
 
 // Formato em docs/pages/CONTRATO.md; colunas em migrations/0001_init.sql.
-export const KNIFE_TYPES = [
-  "Gyuto",
-  "Santoku",
-  "Nakiri",
-  "Petty",
-  "Bunka",
-  "Kiritsuke",
-  "Yanagiba",
-  "Sujihiki",
-  "Churrasco",
-  "Campo",
-  "Sob encomenda",
-] as const;
+// Tipo: nome de uma categoria (tabela categorias, painel) ou "Sob encomenda"; validado em upsert.ts.
 export const KNIFE_STATUS = ["disponivel", "vendida", "encomenda"] as const;
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -29,7 +17,7 @@ const intOrNull = (min: number, max: number) => z.number().int().min(min).max(ma
 export const KnifeSchema = z.object({
   id: z.string().min(2).max(80).regex(SLUG_RE),
   nome: z.string().trim().min(2).max(80),
-  tipo: z.enum(KNIFE_TYPES),
+  tipo: z.string().trim().min(1).max(40),
   aco: text(60),
   comprimento_mm: intOrNull(30, 600),
   hrc: intOrNull(40, 70),
@@ -53,10 +41,12 @@ export const KnifeSchema = z.object({
   seo_title: z.string().trim().max(60).nullable().optional(),
   seo_description: z.string().trim().max(155).nullable().optional(),
   og_image: z.string().regex(PHOTO_RE).nullable().optional(),
+  /** Só leitura: kanji da categoria (queries.ts), nunca gravado. */
+  kanji: z.string().nullable().optional(),
 });
 
 export type Knife = z.infer<typeof KnifeSchema>;
-export type KnifeType = (typeof KNIFE_TYPES)[number];
+export type KnifeType = string;
 export type KnifeStatus = (typeof KNIFE_STATUS)[number];
 
 /** Linha crua do D1 (booleanos como 0/1, fotos como JSON). */

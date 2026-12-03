@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { TextLines } from "@/components/pages/PageRenderer";
-import { TYPE_SLUGS } from "@/lib/catalog/types";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/seo/meta";
 import { WhatsAppIcon } from "./FloatWhatsApp";
 
@@ -46,9 +45,12 @@ function InstagramIcon() {
 export function Footer({
   whatsappHref,
   texts,
+  tipos = [],
 }: {
   whatsappHref: string;
   texts?: Partial<FooterTexts>;
+  /** Categorias do painel (landings /catalogo/<slug>). */
+  tipos?: { slug: string; nome: string }[];
 }) {
   const t = { ...FOOTER_DEFAULTS, ...texts };
   return (
@@ -99,11 +101,11 @@ export function Footer({
           </div>
           <div>
             <h4>Tipos de faca</h4>
-            {/* ponytail: as 9 landings sempre (o layout é estático e não sabe quais têm peça); landing sem peça é noindex. */}
+            {/* ponytail: todas as landings (o layout é estático e não sabe quais têm peça); landing sem peça é noindex. */}
             <ul>
-              {Object.entries(TYPE_SLUGS).map(([slug, tipo]) => (
+              {tipos.map(({ slug, nome }) => (
                 <li key={slug}>
-                  <Link href={`/catalogo/${slug}`}>{tipo}</Link>
+                  <Link href={`/catalogo/${slug}`}>{nome}</Link>
                 </li>
               ))}
             </ul>

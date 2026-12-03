@@ -9,7 +9,7 @@ export default async function CatalogoPage({ searchParams }: { searchParams: Pro
     <>
       <CatalogList knives={knives} initialStatus={f === "rascunho" ? "rascunho" : ""} />
       <p>
-        <Link href="/admin/catalogo/tipos">Textos dos tipos</Link> (páginas /catalogo/gyuto e outras)
+        <Link href="/admin/catalogo/categorias">Categorias</Link> (tipos de faca, variações e páginas /catalogo/gyuto e outras)
       </p>
     </>
   );

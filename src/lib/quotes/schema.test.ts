@@ -48,7 +48,7 @@ describe("QuoteInputSchema", () => {
     ["uf", "XX", M.uf],
     ["personalizacao", "x".repeat(61), M.personalizacao],
     ["mensagem", "x".repeat(1001), M.mensagem],
-    ["tipo", "Machado", M.tipo],
+    ["tipo", "", M.tipo],
     ["uso", "Revenda", M.uso],
     ["faixa", "R$ 1", M.faixa],
     ["prazo", "Ontem", M.invalido],

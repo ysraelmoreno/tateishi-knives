@@ -1,3 +1,6 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { photoUrl } from "@/components/catalog/format";
+import { listCategorias, tipoEfetivo } from "@/lib/catalog/categorias";
 import { pageMetadata } from "@/lib/seo/meta";
 import { OrderGrid } from "./OrderGrid";
 import "./orcamento.css";
@@ -40,7 +43,19 @@ const FAQ = [
   ],
 ] as const;
 
-export default function OrcamentoPage() {
+export default async function OrcamentoPage() {
+  const { env } = await getCloudflareContext({ async: true });
+  const cats = (await listCategorias(env.DB)).filter((c) => c.orcamento);
+  const tipos = cats.map(({ nome, kanji, resumo, variacoes }) => ({ nome, kanji, resumo, variacoes }));
+  // Foto da lateral por valor de tipo: a da variação, senão a da categoria.
+  const fotos: Record<string, string> = {};
+  for (const c of cats) {
+    if (c.foto) fotos[c.nome] = photoUrl(c.foto);
+    for (const v of c.variacoes) {
+      const f = v.foto ?? c.foto;
+      if (f) fotos[tipoEfetivo(c.nome, v.nome)] = photoUrl(f);
+    }
+  }
   return (
     <div className="orc">
       <section className="intro" aria-labelledby="intro-t">
@@ -86,7 +101,7 @@ export default function OrcamentoPage() {
       </section>
 
       <section className="order" id="pedido" aria-labelledby="form-t">
-        <OrderGrid />
+        <OrderGrid tipos={tipos} fotos={fotos} />
       </section>
 
       <section className="faq-sec" aria-labelledby="faq-t">

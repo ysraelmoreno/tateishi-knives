@@ -1,4 +1,4 @@
-import { KNIFE_TYPES, type Knife, type KnifeStatus } from "./schema";
+import type { Knife, KnifeStatus } from "./schema";
 
 // Regras do CONTRATO.md e filtros/ordenação do protótipo docs/pages/catalogo.
 
@@ -78,9 +78,9 @@ const one = (v: string | string[] | undefined) =>
  * Lê os filtros da query string (?tipo=&status=&comp=&aco=&ordem=&q=). Como no protótipo, valor fora das opções
  * é ignorado; `aco` só vale se existir entre os aços do catálogo.
  */
-export function parseFilters(query: Query, acos: readonly string[] = []): CatalogFilters {
+export function parseFilters(query: Query, acos: readonly string[] = [], tipos: readonly string[] = []): CatalogFilters {
   return {
-    tipo: pick(one(query.tipo), KNIFE_TYPES),
+    tipo: pick(one(query.tipo), tipos),
     status: pick(one(query.status), FILTER_STATUS),
     comp: pick(one(query.comp), Object.keys(LENGTH_RANGES) as LengthRange[]),
     aco: pick(one(query.aco), acos),

@@ -47,9 +47,9 @@ describe("D1 local", () => {
     ).rejects.toThrow(/CHECK/);
   });
 
-  it("CHECK recusa tipo fora da lista", async () => {
+  it("CHECK recusa status fora da lista (o tipo é validado no app, contra categorias)", async () => {
     await expect(
-      run(t.db, "insert into knives (id, nome, tipo) values (?, ?, ?)", "t-y", "Y", "Machado"),
+      run(t.db, "insert into knives (id, nome, tipo, status) values (?, ?, ?, ?)", "t-y", "Y", "Gyuto", "roubada"),
     ).rejects.toThrow(/CHECK/);
   });
 

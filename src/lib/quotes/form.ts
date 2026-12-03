@@ -1,13 +1,4 @@
-/** Variações da gyuto no orçamento: valor gravado em `tipo` (quotes.tipo é texto livre validado pelo schema). */
-export const GYUTO_VARIACOES = [
-  ["Gyuto", "Tradicional"],
-  ["Gyuto K-tip", "K-tip"],
-  ["Gyuto full tang", "Full tang"],
-] as const;
-
-/** Tipo efetivo: a variação escolhida quando o tipo é Gyuto. */
-export const tipoEfetivo = (tipo: string, variacao: string) =>
-  tipo === "Gyuto" && variacao ? variacao : tipo;
+import { tipoEfetivo } from "@/lib/catalog/categorias";
 
 /** FormData do formulário de orçamento → objeto no formato do QuoteInputSchema (cliente e servidor). */
 export function quoteFromForm(fd: FormData) {
@@ -16,7 +7,7 @@ export function quoteFromForm(fd: FormData) {
     return typeof v === "string" ? v : "";
   };
   return {
-    tipo: tipoEfetivo(s("tipo"), s("gyuto_variacao")),
+    tipo: tipoEfetivo(s("tipo"), s("variacao")),
     uso: s("uso"),
     comprimento: s("comprimento"),
     aco: s("aco") || undefined,

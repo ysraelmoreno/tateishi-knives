@@ -1,6 +1,7 @@
 import { hit, ipKey } from "@/lib/rate-limit";
 import { insertQuote } from "./repo";
-import { fieldErrors, QuoteInputSchema } from "./schema";
+import { listCategorias, quoteTipos } from "@/lib/catalog/categorias";
+import { fieldErrors, QUOTE_MESSAGES, QuoteInputSchema } from "./schema";
 
 export type QuoteResult =
   | { ok: true; id: string }
@@ -50,5 +51,7 @@ export async function createQuote(
       mensagem: "Confira os campos marcados.",
       campos: fieldErrors(parsed.error),
     };
+  if (!quoteTipos(await listCategorias(db)).includes(parsed.data.tipo))
+    return { ok: false, erro: "campos", mensagem: "Confira os campos marcados.", campos: { tipo: QUOTE_MESSAGES.tipo } };
   return { ok: true, id: await insertQuote(db, parsed.data) };
 }

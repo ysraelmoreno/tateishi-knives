@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { KANJI } from "@/components/site/KnifeCard";
+import { kanjiOf } from "@/components/site/KnifeCard";
 import type { Knife } from "@/lib/catalog/schema";
 import { photoAlt, photoUrl } from "./format";
 
@@ -12,9 +12,10 @@ import { photoAlt, photoUrl } from "./format";
 export function KnifeGallery({
   nome,
   tipo,
+  kanji,
   fotos,
   posicao,
-}: Pick<Knife, "nome" | "tipo" | "fotos" | "posicao">) {
+}: Pick<Knife, "nome" | "tipo" | "fotos" | "posicao" | "kanji">) {
   const [cur, setCur] = useState(0);
   const [zoom, setZoom] = useState(false);
   const lb = useRef<HTMLDialogElement>(null);
@@ -26,7 +27,7 @@ export function KnifeGallery({
       <div className="gallery">
         <div className="main">
           <span className="k" lang="ja" aria-hidden="true">
-            {KANJI[tipo] ?? "刃"}
+            {kanjiOf({ tipo, kanji }) || "刃"}
           </span>
         </div>
       </div>

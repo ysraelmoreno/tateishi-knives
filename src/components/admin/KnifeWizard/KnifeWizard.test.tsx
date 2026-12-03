@@ -46,9 +46,13 @@ function fillEssencial() {
   fireEvent.change(screen.getByRole("spinbutton", { name: /Lâmina/ }), { target: { value: "210" } });
 }
 
+const TIPOS = ["Gyuto", "Santoku", "Nakiri", "Petty", "Bunka", "Kiritsuke", "Yanagiba", "Sujihiki", "Churrasco", "Campo", "Sob encomenda"].map(
+  (nome) => ({ nome, kanji: "" }),
+);
+
 describe("KnifeWizard", () => {
   it("passos do protótipo; nome e endereço gerados; tipo obrigatório", () => {
-    render(<KnifeWizard />);
+    render(<KnifeWizard tipos={TIPOS} />);
     expect(screen.getByRole("heading", { name: "O essencial" })).toBeTruthy();
     expect(screen.getByText("Mais detalhes")).toBeTruthy();
     next();
@@ -71,7 +75,7 @@ describe("KnifeWizard", () => {
       descricao: "", historia: "", ano: 2025, fotos: ["/fotos/gyuto.jpg"], posicao: null, peso_g: null,
       espessura_mm: null, chanfro: "", saya: false, ordem: 0,
     } satisfies Knife;
-    render(<KnifeWizard knife={knife} />);
+    render(<KnifeWizard knife={knife} tipos={TIPOS} />);
     // aço fora da lista vira "Outro" + texto livre
     expect((screen.getByRole("textbox", { name: "Qual aço?" }) as HTMLInputElement).value).toBe("Aço de mola");
     next();
@@ -88,7 +92,7 @@ describe("KnifeWizard", () => {
           ? Response.json({ src: `/img/fotos/${UUID}/960.webp` }, { status: 201 })
           : Response.json({ error: "Foto grande demais." }, { status: 413 }),
     );
-    render(<KnifeWizard />);
+    render(<KnifeWizard tipos={TIPOS} />);
     fillEssencial();
     next();
     pick([img("a.jpg"), img("b.jpg")]);
@@ -108,7 +112,7 @@ describe("KnifeWizard", () => {
 
   it("erro do servidor fica no wizard e mostra a mensagem", async () => {
     saveKnife.mockResolvedValue({ ok: false, campos: { id: "Já existe uma faca com este endereço." } });
-    render(<KnifeWizard />);
+    render(<KnifeWizard tipos={TIPOS} />);
     fillEssencial();
     next();
     next();

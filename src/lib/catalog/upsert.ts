@@ -1,4 +1,5 @@
 import { first, run } from "@/lib/db";
+import { knifeTipos, listCategorias } from "./categorias";
 import { KnifeSchema } from "./schema";
 
 // Criar/editar faca pelo wizard do painel (T15). Quem chama (saveKnife) faz requireAdmin() e revalida.
@@ -66,6 +67,7 @@ export async function upsertKnife(
 
   const campos: Record<string, string> = {};
   if (k.publicado && !k.fotos.length) campos.fotos = "Adicione pelo menos uma foto para publicar.";
+  if (!knifeTipos(await listCategorias(db)).includes(k.tipo)) campos.tipo = MSG.tipo;
   if (originalId) {
     const orig = await first<{ publicado: number }>(db, "SELECT publicado FROM knives WHERE id = ?", originalId);
     if (!orig) return { ok: false, campos: { id: "Essa faca não existe mais. Recarregue a página." } };

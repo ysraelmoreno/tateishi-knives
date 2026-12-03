@@ -1,18 +1,8 @@
 import { z } from "zod";
 
 // Formulário de orçamento (docs/pages/orcamento). Enums e limites iguais ao protótipo.
-export const QUOTE_TIPOS = [
-  "Gyuto",
-  "Gyuto K-tip",
-  "Gyuto full tang",
-  "Santoku",
-  "Nakiri",
-  "Petty",
-  "Bunka",
-  "Sujihiki",
-  "Churrasco",
-  "Não sei",
-] as const;
+// Tipo: categoria do orçamento, "Categoria Variação" ou "Não sei" (lista em categorias.ts/quoteTipos);
+// o schema só limita o texto e createQuote confere contra as categorias do banco.
 export const QUOTE_USOS = ["Profissional", "Doméstico", "Presente", "Coleção"] as const;
 export const QUOTE_COMPRIMENTOS = [
   "",
@@ -102,7 +92,7 @@ const choice = <T extends readonly [string, ...string[]]>(
 
 export const QuoteInputSchema = z
   .object({
-    tipo: choice(QUOTE_TIPOS, M.tipo),
+    tipo: z.string({ error: M.tipo }).trim().min(1, M.tipo).max(80, M.tipo),
     uso: choice(QUOTE_USOS, M.uso),
     comprimento: choice(QUOTE_COMPRIMENTOS).default(""),
     aco: choice(QUOTE_ACOS).default("Deixar com o cuteleiro"),

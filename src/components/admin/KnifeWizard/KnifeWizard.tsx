@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "r
 import { saveKnife } from "@/app/admin/(painel)/catalogo/nova/actions";
 import { useToast } from "@/components/admin/Toast";
 import { BRL, photoAlt, photoUrl } from "@/components/catalog/format";
-import { KNIFE_TYPES, type Knife, type KnifeStatus } from "@/lib/catalog/schema";
+import type { Knife, KnifeStatus } from "@/lib/catalog/schema";
 import { slugify } from "@/lib/catalog/upsert";
 import { resizeInBrowser, uploadForm } from "@/lib/images";
 import { SeoStep, seoPayload, toSeo } from "./SeoStep";
@@ -15,10 +15,8 @@ import s from "./wizard.module.css";
 // Fotos: resizeInBrowser + POST /api/admin/upload; só as que subiram entram em `fotos`.
 // Alt padrão de cada foto (photoAlt): "{nome}, faca {tipo} artesanal — foto {n}".
 
-const JP: Record<string, string> = {
-  Gyuto: "牛刀", Santoku: "三徳", Nakiri: "菜切", Petty: "ペティ", Bunka: "文化", Kiritsuke: "切付",
-  Yanagiba: "柳刃", Sujihiki: "筋引", Churrasco: "肉切", Campo: "野", "Sob encomenda": "注文",
-};
+/** Tipos do passo 1: categorias do painel (nome e kanji) + "Sob encomenda". */
+export type WizardTipo = { nome: string; kanji: string };
 const ACOS = ["VG10", "Aogami #2", "Shirogami #2", "AUS-10", "52100", "Damasco"];
 const OUTRO = "Outro";
 const STATUS: [KnifeStatus, string][] = [["disponivel", "Disponível"], ["vendida", "Vendida"], ["encomenda", "Sob encomenda"]];
@@ -60,7 +58,8 @@ const num = (v: string) => (v.trim() ? Number(v.replace(",", ".")) : null);
 const uuidOf = (src: string) => src.match(/[0-9a-f]{8}-[0-9a-f-]{27}/i)?.[0] ?? "";
 let seq = 0;
 
-export function KnifeWizard({ knife }: { knife?: Knife }) {
+export function KnifeWizard({ knife, tipos }: { knife?: Knife; tipos: WizardTipo[] }) {
+  const JP = Object.fromEntries(tipos.map((t) => [t.nome, t.kanji]));
   const router = useRouter();
   const toast = useToast();
   const locked = !!knife?.publicado; // endereço permanente depois da 1ª publicação
@@ -243,11 +242,11 @@ export function KnifeWizard({ knife }: { knife?: Knife }) {
               <div>
                 <span className={s.flabel} id="tipoL">Tipo</span>
                 <div className={s.chips} role="radiogroup" aria-labelledby="tipoL">
-                  {KNIFE_TYPES.map((t) => (
+                  {tipos.map(({ nome: t, kanji }) => (
                     <label key={t} className={s.chip}>
                       <input type="radio" name="tipo" value={t} checked={d.tipo === t} onChange={onText("tipo")} />
                       <span>
-                        {t} <b aria-hidden="true">{JP[t]}</b>
+                        {t} <b aria-hidden="true">{kanji}</b>
                       </span>
                     </label>
                   ))}

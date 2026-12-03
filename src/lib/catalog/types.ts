@@ -1,9 +1,8 @@
 // Landings por tipo (/catalogo/<slug>, T25). O next.config.ts importa este arquivo (redirects): só imports
 // relativos e nada de Cloudflare/D1 em nível de módulo; o D1 chega por parâmetro.
-import { z } from "zod";
-import type { KnifeType } from "./schema";
 
-export const TYPE_SLUGS: Record<string, KnifeType> = {
+/** Tipos de antes das categorias (0005): só para os redirects de /catalogo?tipo= e os textos de fábrica. */
+export const TYPE_SLUGS: Record<string, string> = {
   gyuto: "Gyuto",
   santoku: "Santoku",
   nakiri: "Nakiri",
@@ -16,15 +15,22 @@ export const TYPE_SLUGS: Record<string, KnifeType> = {
   campo: "Campo",
 };
 
-export const typeFromSlug = (slug: string): KnifeType | null =>
-  Object.hasOwn(TYPE_SLUGS, slug) ? TYPE_SLUGS[slug] : null;
+/** Slug sem acento, minúsculo, com hífens (endereço da landing de uma categoria). */
+export const slugify = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 40);
 
-/** Slug da landing do tipo. "Sob encomenda" (e tipo desconhecido) não tem landing. */
+/** Slug da landing do tipo (sempre slugify do nome da categoria). "Sob encomenda" não tem landing. */
 export const typeSlug = (tipo: string): string | null =>
-  Object.keys(TYPE_SLUGS).find((s) => TYPE_SLUGS[s] === tipo) ?? null;
+  tipo && tipo !== "Sob encomenda" ? slugify(tipo) || null : null;
 
 /** Nome no texto: "Faca {Tipo} artesanal"; churrasco vira "Faca de churrasco artesanal" (SEO.md §4.2). */
-export const typeLabel = (tipo: KnifeType) => (tipo === "Churrasco" ? "de churrasco" : tipo);
+export const typeLabel = (tipo: string) => (tipo === "Churrasco" ? "de churrasco" : tipo);
 
 export type TypeContent = { titulo: string; descricao: string; intro: string };
 
@@ -149,34 +155,17 @@ const FACTORY: Record<string, TypeContent> = {
   },
 };
 
-export const TypeContentSchema = z
-  .object({
-    titulo: z.string().trim().min(1).max(120),
-    descricao: z.string().trim().min(1).max(300),
-    intro: z.string().trim().min(1).max(8000),
-  })
-  .partial();
-
 /**
- * Textos da landing: fábrica sobrescrita campo a campo por settings['tipo.<slug>'] (JSON). JSON inválido ou
- * fora do formato → fábrica. Slug desconhecido → null. O texto do dono é sempre renderizado como texto.
+ * Textos da landing: os da categoria (painel) campo a campo; vazio → fábrica do slug; sem fábrica (categoria nova)
+ * → texto genérico. O texto do dono é sempre renderizado como texto.
  */
-export async function getTypeContent(db: D1Database, slug: string): Promise<TypeContent | null> {
-  if (!typeFromSlug(slug)) return null;
-  const factory = FACTORY[slug];
-  const row = await db
-    .prepare("SELECT value FROM settings WHERE key = ?")
-    .bind(`tipo.${slug}`)
-    .first<{ value: string }>();
-  if (!row) return { ...factory };
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(row.value);
-  } catch {
-    return { ...factory };
-  }
-  const r = TypeContentSchema.safeParse(parsed);
-  return r.success ? { ...factory, ...r.data } : { ...factory };
+export function typeContent(c: { slug: string; nome: string; titulo: string; descricao: string; intro: string }): TypeContent {
+  const f = FACTORY[c.slug] ?? {
+    titulo: `Faca ${typeLabel(c.nome)} artesanal`,
+    descricao: `Faca ${typeLabel(c.nome)} feita à mão, peça única ou sob encomenda.`,
+    intro: [ENCOMENDA, CUIDADO].join("\n\n"),
+  };
+  return { titulo: c.titulo || f.titulo, descricao: c.descricao || f.descricao, intro: c.intro || f.intro };
 }
 
 /** /catalogo?tipo=<Tipo> → 308 para a landing (uma regra por tipo; next.config.ts). */
