@@ -17,3 +17,4 @@ graphify-out/
 .vitest/
 docs/pages/*.png
 pnpm-lock.yaml
+!.env.production
