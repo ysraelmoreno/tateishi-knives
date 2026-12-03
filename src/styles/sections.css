@@ -2,6 +2,8 @@
    PageRenderer): nada vaza para /faca, /orcamento, /privacidade… depois de navegar pelo cliente. */
 [data-page]>section{padding-block:clamp(72px,11vw,140px)}
 [data-page]>section.pt0{padding-top:0}
+/* pt0 conta com uma seção clara acima; depois da faixa escura (.process), por ordem ou seção oculta, volta o respiro */
+[data-page]>section.process+section.pt0{padding-top:clamp(72px,11vw,140px)}
 /* seção reordenada para o topo: não fica sob o header fixo */
 [data-page]>[data-section]:not(.hero):first-child{padding-top:calc(var(--header-h) + clamp(40px,6vw,72px))!important}
 [data-page] .ruled{border-top:1px solid var(--line)}
