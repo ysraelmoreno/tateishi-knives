@@ -55,7 +55,6 @@ export default function PreviewBridge({
 }) {
   const [content, setContent] = useState<HomeContent>();
   const contentRef = useRef(content);
-  contentRef.current = content;
   const edit = useRef<EditMode | null>(null);
 
   useEffect(() => {
@@ -91,6 +90,7 @@ export default function PreviewBridge({
   // Seções redesenhadas não passam pelo observer do Header: revela tudo (nada fica em branco).
   useEffect(() => {
     document.querySelectorAll(".rv:not(.in)").forEach((el) => el.classList.add("in"));
+    contentRef.current = content;
     edit.current?.atualizar();
   }, [content]);
 
