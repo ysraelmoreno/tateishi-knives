@@ -28,6 +28,7 @@ const MSG: Record<string, string> = {
   hrc: "Dureza: entre 40 e 70 HRC.",
   cabo: "Cabo: até 80 letras.",
   preco: "Preço inválido.",
+  preco_max: "O “até” precisa ser maior que o “de”.",
   status: "Escolha a situação.",
   descricao: "Descrição longa demais.",
   historia: "História longa demais.",
@@ -66,6 +67,7 @@ export async function upsertKnife(
   const { originalId } = opts;
 
   const campos: Record<string, string> = {};
+  if (k.preco_max != null && (k.preco == null || k.preco_max <= k.preco)) campos.preco_max = MSG.preco_max;
   if (k.publicado && !k.fotos.length) campos.fotos = "Adicione pelo menos uma foto para publicar.";
   if (!knifeTipos(await listCategorias(db)).includes(k.tipo)) campos.tipo = MSG.tipo;
   if (originalId) {
@@ -79,7 +81,7 @@ export async function upsertKnife(
   if (Object.keys(campos).length) return { ok: false, campos };
 
   const values = [
-    k.id, k.nome, k.tipo, k.aco, k.comprimento_mm, k.hrc, k.cabo, k.preco, k.status,
+    k.id, k.nome, k.tipo, k.aco, k.comprimento_mm, k.hrc, k.cabo, k.preco, k.preco_max ?? null, k.status,
     +k.publicado, +k.destaque, +k.portfolio, k.descricao, k.historia, k.ano, JSON.stringify(k.fotos),
     k.posicao, k.peso_g, k.espessura_mm, k.chanfro, +k.saya, k.ordem,
     k.seo_title || null, k.seo_description || null, k.og_image && k.fotos.includes(k.og_image) ? k.og_image : null,
@@ -87,7 +89,7 @@ export async function upsertKnife(
   if (originalId) {
     await run(
       db,
-      `UPDATE knives SET id = ?, nome = ?, tipo = ?, aco = ?, comprimento_mm = ?, hrc = ?, cabo = ?, preco = ?,
+      `UPDATE knives SET id = ?, nome = ?, tipo = ?, aco = ?, comprimento_mm = ?, hrc = ?, cabo = ?, preco = ?, preco_max = ?,
          status = ?, publicado = ?, destaque = ?, portfolio = ?, descricao = ?, historia = ?, ano = ?, fotos = ?,
          posicao = ?, peso_g = ?, espessura_mm = ?, chanfro = ?, saya = ?, ordem = ?,
          seo_title = ?, seo_description = ?, og_image = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
@@ -98,7 +100,7 @@ export async function upsertKnife(
   } else {
     await run(
       db,
-      `INSERT INTO knives (id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, status, publicado, destaque,
+      `INSERT INTO knives (id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, preco_max, status, publicado, destaque,
          portfolio, descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem,
          seo_title, seo_description, og_image)
        VALUES (${values.map(() => "?").join(", ")})`,

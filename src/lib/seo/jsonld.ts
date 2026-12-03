@@ -98,9 +98,11 @@ export function product(k: Knife, imageUrls: string[]): object | null {
     ...(k.aco ? { material: k.aco } : {}),
     category: k.tipo,
     additionalProperty: props.map((p) => ({ "@type": "PropertyValue", ...p })),
+    // Faixa → AggregateOffer (lowPrice/highPrice); preço único → Offer.
     offers: {
-      "@type": "Offer",
-      price: k.preco,
+      ...(k.preco_max != null && k.preco_max > k.preco
+        ? { "@type": "AggregateOffer", lowPrice: k.preco, highPrice: k.preco_max, offerCount: 1 }
+        : { "@type": "Offer", price: k.preco }),
       priceCurrency: "BRL",
       availability: AVAILABILITY[k.status],
       itemCondition: "https://schema.org/NewCondition",

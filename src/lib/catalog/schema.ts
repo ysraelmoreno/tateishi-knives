@@ -23,6 +23,8 @@ export const KnifeSchema = z.object({
   hrc: intOrNull(40, 70),
   cabo: text(80),
   preco: intOrNull(0, 1_000_000),
+  /** Faixa: "até" (maior que `preco`); null = preço único. */
+  preco_max: intOrNull(0, 1_000_000).optional(),
   status: z.enum(KNIFE_STATUS),
   publicado: z.boolean(),
   destaque: z.boolean(),
@@ -71,6 +73,7 @@ export function rowToKnife(row: KnifeRow): Knife {
     destaque: !!row.destaque,
     portfolio: !!row.portfolio,
     saya: !!row.saya,
+    preco_max: row.preco_max ?? null,
     seo_title: row.seo_title || null,
     seo_description: row.seo_description || null,
     og_image: row.og_image && PHOTO_RE.test(row.og_image) ? row.og_image : null,

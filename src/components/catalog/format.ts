@@ -8,6 +8,15 @@ export const BRL = new Intl.NumberFormat("pt-BR", {
 });
 export const NUM = new Intl.NumberFormat("pt-BR");
 
+/** "R$ 1.200", faixa "R$ 1.200 – R$ 1.800" ou null (sem preço = "Sob consulta" em quem chama). */
+export function priceText(k: { preco: number | null; preco_max?: number | null }): string | null {
+  if (k.preco == null) return null;
+  return k.preco_max != null && k.preco_max > k.preco ? `${BRL.format(k.preco)} – ${BRL.format(k.preco_max)}` : BRL.format(k.preco);
+}
+/** Faixa já diz "de… até"; "a partir de" só para preço único. */
+export const isRange = (k: { preco: number | null; preco_max?: number | null }) =>
+  k.preco != null && k.preco_max != null && k.preco_max > k.preco;
+
 /** Slug da landing do tipo (/catalogo/<slug>, T25): fonte única em lib/catalog/types.ts. */
 export { typeSlug };
 

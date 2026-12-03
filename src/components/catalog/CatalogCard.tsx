@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { Knife } from "@/lib/catalog/schema";
 import { kanjiOf, STATUS_LABEL } from "@/components/site/KnifeCard";
-import { BRL, metaLine, photoUrl } from "./format";
+import { isRange, metaLine, photoUrl, priceText } from "./format";
 
 export type CatalogCardData = Pick<
   Knife,
-  "id" | "nome" | "tipo" | "aco" | "hrc" | "comprimento_mm" | "preco" | "status" | "fotos" | "posicao"
+  "id" | "nome" | "tipo" | "aco" | "hrc" | "comprimento_mm" | "preco" | "preco_max" | "status" | "fotos" | "posicao"
 >;
 
 /** Card do catálogo e de "Outras facas" (protótipo docs/pages/catalogo): sem botão de WhatsApp. */
@@ -43,8 +43,8 @@ export function CatalogCard({ knife: k }: { knife: CatalogCardData }) {
         </div>
         <p className="meta">{metaLine(k)}</p>
         <p className="price">
-          {k.preco != null && k.status === "encomenda" && <small>a partir de</small>}
-          {k.preco == null ? "Sob consulta" : BRL.format(k.preco)}
+          {k.preco != null && !isRange(k) && k.status === "encomenda" && <small>a partir de</small>}
+          {priceText(k) ?? "Sob consulta"}
         </p>
       </div>
     </article>

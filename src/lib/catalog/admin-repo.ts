@@ -50,9 +50,9 @@ export async function duplicateKnife(db: D1Database, id: string): Promise<string
   for (let n = 2; taken.has(novo); n++) novo = `${base}-${n}`;
   const r = await run(
     db,
-    `INSERT INTO knives (id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, status, publicado, destaque, portfolio,
+    `INSERT INTO knives (id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, preco_max, status, publicado, destaque, portfolio,
        descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem)
-     SELECT ?, nome || ' (cópia)', tipo, aco, comprimento_mm, hrc, cabo, preco,
+     SELECT ?, nome || ' (cópia)', tipo, aco, comprimento_mm, hrc, cabo, preco, preco_max,
        CASE status WHEN 'vendida' THEN 'disponivel' ELSE status END, 0, 0, 0,
        descricao, '', ano, '[]', NULL, peso_g, espessura_mm, chanfro, saya, ordem
      FROM knives WHERE id = ?`,

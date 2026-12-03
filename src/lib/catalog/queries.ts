@@ -7,7 +7,7 @@ import { rowToKnife, SLUG_RE, type Knife, type KnifeRow } from "./schema";
 // ponytail: lê tudo de uma vez; trocar por WHERE/LIMIT no SQL se passar de algumas centenas de facas.
 
 export const COLS =
-  "id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, status, publicado, destaque, portfolio, descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem, seo_title, seo_description, og_image";
+  "id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, preco_max, status, publicado, destaque, portfolio, descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem, seo_title, seo_description, og_image";
 
 // Kanji da categoria do tipo (cards e página da faca).
 const SELECT = `SELECT ${COLS}, (SELECT kanji FROM categorias c WHERE c.nome = knives.tipo) AS kanji FROM knives`;

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { saveKnife } from "@/app/admin/(painel)/catalogo/nova/actions";
 import { useToast } from "@/components/admin/Toast";
-import { BRL, photoAlt, photoUrl } from "@/components/catalog/format";
+import { photoAlt, photoUrl, priceText } from "@/components/catalog/format";
 import type { Knife, KnifeStatus } from "@/lib/catalog/schema";
 import { slugify } from "@/lib/catalog/upsert";
 import { resizeInBrowser, uploadForm } from "@/lib/images";
@@ -24,12 +24,12 @@ const CHANFROS = ["50/50 (simétrico)", "70/30", "Single bevel (um lado)", "Conv
 const MADEIRAS = ["Pau-ferro", "Ébano", "Jacarandá", "Wenge", "Ipê", "Imbuia", "Micarta", "Madeira estabilizada"];
 const PASSOS = [["一", "O essencial"], ["二", "Fotos"], ["三", "Venda"]];
 /** Passo de cada campo, para levar o dono até o erro que o servidor devolveu. */
-const STEP_OF: Record<string, number> = { fotos: 2, id: 3, seo_title: 3, seo_description: 3, og_image: 3, preco: 3, status: 3, descricao: 3 };
+const STEP_OF: Record<string, number> = { fotos: 2, id: 3, seo_title: 3, seo_description: 3, og_image: 3, preco: 3, preco_max: 3, status: 3, descricao: 3 };
 
 type Draft = {
   id: string; nome: string; tipo: string; aco: string; acoOutro: string; mm: string; hrc: string; cabo: string;
   ano: string; peso: string; espessura: string; chanfro: string; saya: boolean; historia: string;
-  preco: string; status: KnifeStatus; descricao: string; destaque: boolean; portfolio: boolean;
+  preco: string; precoMax: string; status: KnifeStatus; descricao: string; destaque: boolean; portfolio: boolean;
 };
 type Foto = { key: string; src?: string; file?: File; preview: string; erro?: string };
 
@@ -40,7 +40,7 @@ function toDraft(k?: Knife): Draft {
     id: k?.id ?? "", nome: k?.nome ?? "", tipo: k?.tipo ?? "", aco: outro ? OUTRO : (k?.aco ?? ""),
     acoOutro: outro ? k!.aco : "", mm: str(k?.comprimento_mm), hrc: str(k?.hrc), cabo: k?.cabo ?? "",
     ano: str(k ? k.ano : new Date().getFullYear()), peso: str(k?.peso_g), espessura: str(k?.espessura_mm),
-    chanfro: k?.chanfro ?? "", saya: k?.saya ?? false, historia: k?.historia ?? "", preco: str(k?.preco),
+    chanfro: k?.chanfro ?? "", saya: k?.saya ?? false, historia: k?.historia ?? "", preco: str(k?.preco), precoMax: str(k?.preco_max),
     status: k?.status ?? "disponivel", descricao: k?.descricao ?? "", destaque: k?.destaque ?? false,
     portfolio: k?.portfolio ?? false,
   };
@@ -172,6 +172,7 @@ export function KnifeWizard({ knife, tipos }: { knife?: Knife; tipos: WizardTipo
       hrc: num(d.hrc),
       cabo: d.cabo.trim(),
       preco: parsePrice(d.preco),
+      preco_max: parsePrice(d.precoMax),
       status: d.status,
       publicado: publicar,
       destaque: d.destaque,
@@ -212,7 +213,7 @@ export function KnifeWizard({ knife, tipos }: { knife?: Knife; tipos: WizardTipo
     setOver(false);
     addFiles(e.dataTransfer.files);
   };
-  const preco = parsePrice(d.preco);
+  const preco = priceText({ preco: parsePrice(d.preco), preco_max: parsePrice(d.precoMax) });
 
   return (
     <section>
@@ -442,15 +443,22 @@ export function KnifeWizard({ knife, tipos }: { knife?: Knife; tipos: WizardTipo
                 <h2>Venda e publicação</h2>
                 <p>Confira a prévia e publique.</p>
               </div>
-              <label className={s.f}>
-                <span>
-                  Preço <em>— vazio aparece “Sob consulta”</em>
-                </span>
-                <span className={`${s.unit} ${s.pre}`}>
-                  <i>R$</i>
-                  <input className={s.in} name="preco" inputMode="decimal" placeholder="Sob consulta" autoComplete="off" value={d.preco} onChange={onText("preco")} />
-                </span>
-              </label>
+              <fieldset className={`${s.f} ${s.fs}`}>
+                <legend className={s.flabel}>
+                  Preço <em>— vazio aparece “Sob consulta”; preencha o “até” para uma faixa</em>
+                </legend>
+                <div className={s.range}>
+                  <label className={`${s.unit} ${s.pre}`}>
+                    <i>R$</i>
+                    <input className={s.in} name="preco" aria-label="Preço (de)" inputMode="decimal" placeholder="Sob consulta" autoComplete="off" value={d.preco} onChange={onText("preco")} />
+                  </label>
+                  <label className={`${s.unit} ${s.pre} ${s.ate}`}>
+                    <i>até R$</i>
+                    <input className={s.in} name="preco_max" aria-label="Preço (até), opcional" inputMode="decimal" placeholder="opcional" autoComplete="off" value={d.precoMax} onChange={onText("precoMax")} />
+                  </label>
+                </div>
+                {campos.preco_max && <small className={s.err}>{campos.preco_max}</small>}
+              </fieldset>
               <div>
                 <span className={s.flabel} id="statusL">Situação</span>
                 <div className={s.chips} role="radiogroup" aria-labelledby="statusL">
@@ -515,7 +523,7 @@ export function KnifeWizard({ knife, tipos }: { knife?: Knife; tipos: WizardTipo
                 </p>
                 {campos.id && <p className={s.err}>{campos.id}</p>}
               </label>
-              <SeoStep knife={{ id: d.id, nome: nomeFinal(d), tipo: d.tipo as Knife["tipo"], aco: acoFinal(d), comprimento_mm: num(d.mm), hrc: num(d.hrc), cabo: d.cabo.trim(), preco, status: d.status }} fotos={fotos.filter((f) => f.src).map((f) => ({ src: f.src!, preview: f.preview }))} value={seo} onChange={setSeo} />
+              <SeoStep knife={{ id: d.id, nome: nomeFinal(d), tipo: d.tipo as Knife["tipo"], aco: acoFinal(d), comprimento_mm: num(d.mm), hrc: num(d.hrc), cabo: d.cabo.trim(), preco: parsePrice(d.preco), status: d.status }} fotos={fotos.filter((f) => f.src).map((f) => ({ src: f.src!, preview: f.preview }))} value={seo} onChange={setSeo} />
             </fieldset>
           )}
 
@@ -557,7 +565,7 @@ export function KnifeWizard({ knife, tipos }: { knife?: Knife; tipos: WizardTipo
               )}
             </div>
             <h3>{d.nome.trim() || autoName(d) || "Nome da faca"}</h3>
-            <p className={s.price}>{preco ? BRL.format(preco) : "Sob consulta"}</p>
+            <p className={s.price}>{preco ?? "Sob consulta"}</p>
           </article>
           <p className={s.hint}>
             {knife?.publicado ? "Publicada" : "Ainda não publicada"} · {fotos.filter((f) => f.src).length} foto(s)

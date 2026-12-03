@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isRange, priceText } from "@/components/catalog/format";
 import { WhatsAppIcon } from "./FloatWhatsApp";
 
 /** Campos do card. O `Knife` completo (lib/catalog/schema.ts) é compatível. */
@@ -10,6 +11,7 @@ export type KnifeCardData = {
   hrc: number | null;
   comprimento_mm: number | null;
   preco: number | null;
+  preco_max?: number | null;
   status: "disponivel" | "vendida" | "encomenda";
   fotos: string[];
   posicao?: string | null;
@@ -39,11 +41,6 @@ export const STATUS_LABEL = {
   vendida: "Vendida",
 } as const;
 
-const BRL = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-  maximumFractionDigits: 0,
-});
 const FALLBACK_FOTO = "/fotos/oficina.jpg";
 
 /**
@@ -105,8 +102,8 @@ export function KnifeCard({
               </>
             ) : (
               <>
-                <small>a partir de</small>
-                {BRL.format(knife.preco)}
+                <small>{isRange(knife) ? "valor" : "a partir de"}</small>
+                {priceText(knife)}
               </>
             )}
           </p>

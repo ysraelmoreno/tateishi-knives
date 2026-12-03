@@ -12,7 +12,7 @@ import {
   type CatalogResult,
 } from "@/app/admin/(painel)/catalogo/actions";
 import { useToast } from "@/components/admin/Toast";
-import { BRL, photoUrl } from "@/components/catalog/format";
+import { photoUrl, priceText } from "@/components/catalog/format";
 import type { Knife } from "@/lib/catalog/schema";
 import s from "./catalog.module.css";
 
@@ -67,7 +67,7 @@ export function KnifeItem({ k }: { k: Knife }) {
       <div className={s.info}>
         <h3>{k.nome || "Sem nome"}</h3>
         <p className={s.meta}>{meta || "—"}</p>
-        <p className={s.price}>{k.preco == null ? "Sob consulta" : BRL.format(k.preco)}</p>
+        <p className={s.price}>{priceText(k) ?? "Sob consulta"}</p>
         <Selos k={k} />
         {k.publicado && (
           <a className={s.seesite} href={`/faca/${encodeURIComponent(k.id)}`} target="_blank" rel="noopener">

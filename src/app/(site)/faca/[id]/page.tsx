@@ -7,7 +7,8 @@ import { CatalogCard } from "@/components/catalog/CatalogCard";
 import { KnifeGallery } from "@/components/catalog/KnifeGallery";
 import { KnifeSpecs } from "@/components/catalog/KnifeSpecs";
 import {
-  BRL,
+  isRange,
+  priceText,
   isStainless,
   ogUrl,
   photoAlt,
@@ -72,7 +73,7 @@ export default async function KnifePage({ params }: Params) {
   const fotos = k.fotos;
   if (fotos[0]) preload(photoUrl(fotos[0], 1600), { as: "image", fetchPriority: "high" });
   const resumo = k.descricao.split(/(?<=[.!?])\s/)[0];
-  const price = sold ? "Vendida" : k.preco == null ? "Sob consulta" : BRL.format(k.preco);
+  const price = sold ? "Vendida" : (priceText(k) ?? "Sob consulta");
   const orcamento = `/orcamento?faca=${encodeURIComponent(k.nome)}`;
   const crumbs = sold
     ? [
@@ -110,7 +111,7 @@ export default async function KnifePage({ params }: Params) {
             <h1 id="nome">{k.nome}</h1>
             <div className="pricebox">
               <p className="price">
-                {k.status === "encomenda" && k.preco != null && <small>a partir de</small>}
+                {k.status === "encomenda" && k.preco != null && !isRange(k) && <small>a partir de</small>}
                 {price}
               </p>
               <span className={`badge ${k.status}`}>{STATUS_LABEL[k.status]}</span>

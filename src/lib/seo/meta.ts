@@ -1,6 +1,7 @@
 // Metadados de SEO (SEO.md §4 e contrato §12). Puro: sem banco, sem request.
 import type { Metadata } from "next";
 import type { Knife } from "@/lib/catalog/schema";
+import { priceText } from "@/components/catalog/format";
 
 export const SITE_URL = "https://tateishiknives.com";
 export const BRAND = "R. Tateishi";
@@ -62,7 +63,6 @@ export function pageMetadata(o: {
   };
 }
 
-const BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const tipoLabel = (tipo: string) => (tipo === "Churrasco" ? "de churrasco" : tipo.toLowerCase());
 /** "Aço 52100" → "52100" (o template já diz "aço"). */
 const steel = (aco: string) => aco.trim().replace(/^aço\s+/i, "");
@@ -91,6 +91,6 @@ export function knifeDescription(k: Knife): string {
       ? "Peça vendida: encomende uma parecida."
       : k.preco == null
         ? "Preço sob consulta."
-        : `${BRL.format(k.preco).replace(/\s/g, " ")}.`;
+        : `${priceText(k)!.replace(/\s/g, " ")}.`;
   return fitDescription(`${specs.join(", ")}. ${price}`);
 }
