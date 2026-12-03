@@ -3,22 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/guard";
 import { getDb } from "@/lib/env";
-import type { PageDefinition } from "@/lib/pages/definition";
-import { isPageId, PAGES } from "@/lib/pages/registry";
+import { isPageId, PAGES, sanitizeOptions } from "@/lib/pages/registry";
 import { publish, restoreFactory, saveDraft } from "@/lib/pages/repo";
-import { MAX_PAGE_BYTES, type SanitizeOptions } from "@/lib/pages/schema";
+import { MAX_PAGE_BYTES } from "@/lib/pages/schema";
 
 export type SaveDraftResult = { ok: true; descartados: string[] } | { ok: false; erro: string };
 
 const UNKNOWN = "Página desconhecida.";
-
-/** Seções e tipos de campo da definição: o sanitize valida cópias de seção e URLs de imagem/link. */
-function sanitizeOptions(def: PageDefinition<unknown>): SanitizeOptions {
-  return {
-    sections: def.sections.map((s) => s.id),
-    fieldTypes: Object.fromEntries(def.sections.flatMap((s) => s.fields.map((f) => [f.key, f.tipo]))),
-  };
-}
 
 export async function savePageDraft(page: string, json: string): Promise<SaveDraftResult> {
   await requireAdmin();

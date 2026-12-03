@@ -4,7 +4,7 @@ import { cuteleiroDefinition } from "./cuteleiro/definition";
 import type { PageDefinition } from "./definition";
 import { homeDefinition } from "./home/definition";
 import { portfolioDefinition } from "./portfolio/definition";
-import type { PageId } from "./schema";
+import type { PageId, SanitizeOptions } from "./schema";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Entry = { def: PageDefinition<any>; rota: string; label: string };
@@ -20,3 +20,11 @@ export const PAGES: Record<PageId, Entry> = {
 };
 
 export const isPageId = (p: unknown): p is PageId => typeof p === "string" && Object.hasOwn(PAGES, p);
+
+/** Seções e tipos de campo da definição: o sanitize valida cópias de seção e URLs de imagem/link. */
+export function sanitizeOptions(def: PageDefinition<unknown>): SanitizeOptions {
+  return {
+    sections: def.sections.map((s) => s.id),
+    fieldTypes: Object.fromEntries(def.sections.flatMap((s) => s.fields.map((f) => [f.key, f.tipo]))),
+  };
+}

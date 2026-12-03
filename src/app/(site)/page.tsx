@@ -1,8 +1,10 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { DraftPreview } from "@/components/pages/DraftPreview";
 import { PageRenderer } from "@/components/pages/PageRenderer";
 import "@/components/pages/home/home.css";
 import { listFeatured } from "@/lib/catalog/queries";
 import { homeDefinition } from "@/lib/pages/home/definition";
+import { loadPageContent } from "@/lib/pages/load";
 import { pageMetadata } from "@/lib/seo/meta";
 
 export function generateMetadata() {
@@ -12,7 +14,11 @@ export function generateMetadata() {
 export default async function Home() {
   // Modo async: funciona também no build (página estática; revalidada pelo painel com revalidatePath).
   const { env } = await getCloudflareContext({ async: true });
-  const featured = await listFeatured(env.DB);
-  // T17 troca `content={null}` (fábrica) pelo conteúdo publicado.
-  return <PageRenderer def={homeDefinition} content={null} data={{ featured }} />;
+  const [featured, content] = await Promise.all([listFeatured(env.DB), loadPageContent("home")]);
+  const data = { featured };
+  return (
+    <DraftPreview page="home" data={data}>
+      <PageRenderer def={homeDefinition} content={content} data={data} />
+    </DraftPreview>
+  );
 }
