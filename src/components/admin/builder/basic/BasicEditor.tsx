@@ -2,12 +2,17 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
-import { publishPage, restorePageFactory, savePageDraft } from "@/app/admin/(painel)/pagina/actions";
+import {
+  publishPage,
+  restorePageFactory,
+  savePageDraft,
+} from "@/app/admin/(painel)/pagina/actions";
 import { useToast } from "@/components/admin/Toast";
 import type { HomeContent } from "@/lib/home/types";
 import type { FieldDef, SectionDef } from "@/lib/pages/definition";
 import { PAGES } from "@/lib/pages/registry";
 import type { PageId } from "@/lib/pages/schema";
+import { AdvancedPanel } from "../advanced/AdvancedPanel";
 import { usePreview } from "../usePreview";
 import { ImageField } from "./ImageField";
 import { factoryContent, initialEditorContent, moveSection, setValue, toggleHidden } from "./state";
@@ -29,13 +34,24 @@ function altKeyOf(sec: SectionDef, key: string): string {
   return [`${key}.alt`, `${base}.alt`].find((k) => keys.has(k)) ?? `${key}.alt`;
 }
 
-export function BasicEditor({ page, saved }: { page: PageId; saved: HomeContent | null }) {
+export type Modo = "basico" | "avancado";
+
+export function BasicEditor({
+  page,
+  saved,
+  modo: modoInicial = "basico",
+}: {
+  page: PageId;
+  saved: HomeContent | null;
+  modo?: Modo;
+}) {
   const def = PAGES[page].def;
   const router = useRouter();
   const toast = useToast();
   const [pending, start] = useTransition();
   const [content, setContent] = useState(() => initialEditorContent(def, saved));
   const [status, setStatus] = useState<Status>("salvo");
+  const [modo, setModo] = useState<Modo>(modoInicial);
   const [askReset, setAskReset] = useState(false);
   const [askLeave, setAskLeave] = useState<PageId | null>(null);
   const { ref, onLoad } = usePreview(content);
@@ -105,7 +121,8 @@ export function BasicEditor({ page, saved }: { page: PageId; saved: HomeContent 
       }
     });
 
-  const go = (p: PageId) => router.push(`/admin/pagina?p=${p}`);
+  const go = (p: PageId) =>
+    router.push(`/admin/pagina?p=${p}${modo === "avancado" ? "&modo=avancado" : ""}`);
   const pick = (p: PageId) => {
     if (p === page) return;
     if (dirty) setAskLeave(p);
@@ -127,27 +144,59 @@ export function BasicEditor({ page, saved }: { page: PageId; saved: HomeContent 
             </button>
           ))}
         </div>
+        <div className={s.pages} role="group" aria-label="Modo do editor">
+          <button type="button" aria-pressed={modo === "basico"} onClick={() => setModo("basico")}>
+            Básico
+          </button>
+          <button
+            type="button"
+            aria-pressed={modo === "avancado"}
+            onClick={() => setModo("avancado")}
+          >
+            Avançado
+          </button>
+        </div>
         <p className={s.state} role="status">
           {pending ? "Salvando…" : STATUS[status]}
         </p>
         <div className={s.btns}>
-          <button type="button" className={`${s.btn} ${s.link}`} onClick={() => setAskReset(true)} disabled={pending}>
+          <button
+            type="button"
+            className={`${s.btn} ${s.link}`}
+            onClick={() => setAskReset(true)}
+            disabled={pending}
+          >
             Restaurar página original
           </button>
-          <button type="button" className={`${s.btn} ${s.ghost}`} onClick={onDraft} disabled={pending || !dirty}>
+          <button
+            type="button"
+            className={`${s.btn} ${s.ghost}`}
+            onClick={onDraft}
+            disabled={pending || !dirty}
+          >
             Salvar rascunho
           </button>
-          <button type="button" className={`${s.btn} ${s.red}`} onClick={onPublish} disabled={pending}>
+          <button
+            type="button"
+            className={`${s.btn} ${s.red}`}
+            onClick={onPublish}
+            disabled={pending}
+          >
             Publicar
           </button>
         </div>
         {askLeave && (
           <div className={s.confirm} role="group" aria-labelledby="pbLeaveQ">
             <p id="pbLeaveQ">
-              <b>Trocar de página sem salvar?</b> As alterações em {PAGES[page].label} serão perdidas.
+              <b>Trocar de página sem salvar?</b> As alterações em {PAGES[page].label} serão
+              perdidas.
             </p>
             <div>
-              <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => setAskLeave(null)}>
+              <button
+                type="button"
+                className={`${s.btn} ${s.ghost}`}
+                onClick={() => setAskLeave(null)}
+              >
                 Continuar editando
               </button>
               <button type="button" className={`${s.btn} ${s.red}`} onClick={() => go(askLeave)}>
@@ -159,14 +208,23 @@ export function BasicEditor({ page, saved }: { page: PageId; saved: HomeContent 
         {askReset && (
           <div className={s.confirm} role="group" aria-labelledby="pbResetQ">
             <p id="pbResetQ">
-              <b>Restaurar a página original?</b> Isso apaga o rascunho e a versão publicada de {PAGES[page].label}. O
-              site volta a ser como era antes das suas edições.
+              <b>Restaurar a página original?</b> Isso apaga o rascunho e a versão publicada de{" "}
+              {PAGES[page].label}. O site volta a ser como era antes das suas edições.
             </p>
             <div>
-              <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => setAskReset(false)}>
+              <button
+                type="button"
+                className={`${s.btn} ${s.ghost}`}
+                onClick={() => setAskReset(false)}
+              >
                 Cancelar
               </button>
-              <button type="button" className={`${s.btn} ${s.red}`} onClick={onReset} disabled={pending}>
+              <button
+                type="button"
+                className={`${s.btn} ${s.red}`}
+                onClick={onReset}
+                disabled={pending}
+              >
                 Sim, restaurar
               </button>
             </div>
@@ -175,87 +233,111 @@ export function BasicEditor({ page, saved }: { page: PageId; saved: HomeContent 
       </div>
 
       <div className={s.pb}>
-        <ol className={s.secs} aria-label={`Seções de ${PAGES[page].label}`}>
-          {[...ordered, ...extras].map((sec) => {
-            const i = content.ordem.indexOf(sec.id);
-            const hidden = content.ocultas.includes(sec.id);
-            const alts = new Set(sec.fields.filter((f) => f.tipo === "imagem").map((f) => altKeyOf(sec, f.key)));
-            return (
-              <li key={sec.id} className={`${s.sec} ${hidden ? s.off : ""}`}>
-                <details>
-                  <summary>
-                    {sec.label}
-                    {hidden && <small> (oculta)</small>}
-                    {sec.fixa && <small> (fixa)</small>}
-                  </summary>
-                  <div className={s.fields}>
-                    {sec.fields.map((f) => {
-                      if (alts.has(f.key)) return null; // editado junto da imagem
-                      const id = `f-${f.key}`;
-                      if (f.tipo === "imagem") {
-                        const ak = altKeyOf(sec, f.key);
-                        const altDef = sec.fields.find((x) => x.key === ak);
-                        return (
-                          <ImageField
-                            key={f.key}
-                            id={id}
-                            label={f.label}
-                            src={value(f)}
-                            alt={altDef ? value(altDef) : String(content.valores[ak] ?? "")}
-                            onSrc={(v) => setField(f.key, v)}
-                            onAlt={(v) => setField(ak, v)}
-                          />
-                        );
-                      }
-                      // ponytail: opcao/lista (galeria, FAQ) ficam no modo Avançado (T21).
-                      if (f.tipo !== "texto" && f.tipo !== "textoLongo" && f.tipo !== "link") return null;
-                      return (
-                        <label key={f.key} className={s.field} htmlFor={id}>
-                          <span>{f.label}</span>
-                          {f.tipo === "textoLongo" ? (
-                            <textarea id={id} rows={4} value={value(f)} onChange={(e) => setField(f.key, e.target.value)} />
-                          ) : (
-                            <input
+        {modo === "avancado" ? (
+          <div>
+            <AdvancedPanel
+              page={page}
+              content={content}
+              onChange={edit}
+              frame={ref}
+              onBasic={() => setModo("basico")}
+            />
+          </div>
+        ) : (
+          <ol className={s.secs} aria-label={`Seções de ${PAGES[page].label}`}>
+            {[...ordered, ...extras].map((sec) => {
+              const i = content.ordem.indexOf(sec.id);
+              const hidden = content.ocultas.includes(sec.id);
+              const alts = new Set(
+                sec.fields.filter((f) => f.tipo === "imagem").map((f) => altKeyOf(sec, f.key)),
+              );
+              return (
+                <li key={sec.id} className={`${s.sec} ${hidden ? s.off : ""}`}>
+                  <details>
+                    <summary>
+                      {sec.label}
+                      {hidden && <small> (oculta)</small>}
+                      {sec.fixa && <small> (fixa)</small>}
+                    </summary>
+                    <div className={s.fields}>
+                      {sec.fields.map((f) => {
+                        if (alts.has(f.key)) return null; // editado junto da imagem
+                        const id = `f-${f.key}`;
+                        if (f.tipo === "imagem") {
+                          const ak = altKeyOf(sec, f.key);
+                          const altDef = sec.fields.find((x) => x.key === ak);
+                          return (
+                            <ImageField
+                              key={f.key}
                               id={id}
-                              type={f.tipo === "link" ? "url" : "text"}
-                              value={value(f)}
-                              onChange={(e) => setField(f.key, e.target.value)}
+                              label={f.label}
+                              src={value(f)}
+                              alt={altDef ? value(altDef) : String(content.valores[ak] ?? "")}
+                              onSrc={(v) => setField(f.key, v)}
+                              onAlt={(v) => setField(ak, v)}
                             />
-                          )}
-                        </label>
-                      );
-                    })}
-                  </div>
-                </details>
-                {i >= 0 && (
-                  <div className={s.tools}>
-                    <button
-                      type="button"
-                      aria-label={`Subir ${sec.label}`}
-                      disabled={i === 0}
-                      onClick={() => edit(moveSection(content, sec.id, -1))}
-                    >
-                      ↑
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={`Descer ${sec.label}`}
-                      disabled={i === content.ordem.length - 1}
-                      onClick={() => edit(moveSection(content, sec.id, 1))}
-                    >
-                      ↓
-                    </button>
-                    {!sec.fixa && (
-                      <button type="button" aria-pressed={hidden} onClick={() => edit(toggleHidden(content, def, sec.id))}>
-                        {hidden ? "Mostrar" : "Ocultar"}
+                          );
+                        }
+                        // ponytail: opcao/lista (galeria, FAQ) ficam no modo Avançado (T21).
+                        if (f.tipo !== "texto" && f.tipo !== "textoLongo" && f.tipo !== "link")
+                          return null;
+                        return (
+                          <label key={f.key} className={s.field} htmlFor={id}>
+                            <span>{f.label}</span>
+                            {f.tipo === "textoLongo" ? (
+                              <textarea
+                                id={id}
+                                rows={4}
+                                value={value(f)}
+                                onChange={(e) => setField(f.key, e.target.value)}
+                              />
+                            ) : (
+                              <input
+                                id={id}
+                                type={f.tipo === "link" ? "url" : "text"}
+                                value={value(f)}
+                                onChange={(e) => setField(f.key, e.target.value)}
+                              />
+                            )}
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </details>
+                  {i >= 0 && (
+                    <div className={s.tools}>
+                      <button
+                        type="button"
+                        aria-label={`Subir ${sec.label}`}
+                        disabled={i === 0}
+                        onClick={() => edit(moveSection(content, sec.id, -1))}
+                      >
+                        ↑
                       </button>
-                    )}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
+                      <button
+                        type="button"
+                        aria-label={`Descer ${sec.label}`}
+                        disabled={i === content.ordem.length - 1}
+                        onClick={() => edit(moveSection(content, sec.id, 1))}
+                      >
+                        ↓
+                      </button>
+                      {!sec.fixa && (
+                        <button
+                          type="button"
+                          aria-pressed={hidden}
+                          onClick={() => edit(toggleHidden(content, def, sec.id))}
+                        >
+                          {hidden ? "Mostrar" : "Ocultar"}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        )}
         <div className={s.prev}>
           <p className={s.eyebrow}>Prévia ao vivo</p>
           <iframe
