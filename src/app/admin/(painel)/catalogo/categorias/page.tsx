@@ -1,4 +1,4 @@
-import Link from "@/components/admin/Pending";
+import { CatalogTabs } from "@/components/admin/catalog/CatalogTabs";
 import { all } from "@/lib/db";
 import { listCategorias } from "@/lib/catalog/categorias";
 import { typeContent } from "@/lib/catalog/types";
@@ -17,19 +17,16 @@ export default async function CategoriasPage() {
   const n = Object.fromEntries(usos.map((u) => [u.tipo, u.n]));
   return (
     <section className={s.wrap}>
+      <CatalogTabs atual="categorias" />
       <p>
-        <Link href="/admin/catalogo">← Catálogo</Link>
-      </p>
-      <h1>Categorias</h1>
-      <p>
-        Os tipos de faca do site: aparecem no orçamento, no cadastro das facas, no filtro do catálogo e cada um tem a
-        sua página (ex.: /catalogo/gyuto).
+        Os tipos de faca do site (Gyuto, Petty…). Aparecem no orçamento, no cadastro das facas e no filtro do catálogo,
+        e cada um tem a sua página no site. Toque numa categoria para editar, ou em “+ Nova categoria” para criar.
       </p>
       <ol className={s.secs}>
+        <CategoriaForm ordem={(cats.at(-1)?.ordem ?? 0) + 1} />
         {cats.map((c) => (
           <CategoriaForm key={c.slug} categoria={c} padrao={typeContent({ ...c, titulo: "", descricao: "", intro: "" })} facas={n[c.nome] ?? 0} />
         ))}
-        <CategoriaForm ordem={(cats.at(-1)?.ordem ?? 0) + 1} />
       </ol>
     </section>
   );

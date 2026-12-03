@@ -312,3 +312,33 @@
 .list .offer {
   flex: 1 1 100%;
 }
+
+/* Abas Facas | Categorias (CatalogTabs) */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line-2);
+  margin-bottom: 16px;
+}
+.tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font: 700 15px var(--sans);
+  color: var(--sumi-2);
+  text-decoration: none;
+  background: var(--paper);
+}
+.tabs a + a {
+  border-left: 1px solid var(--line-2);
+}
+.tabs a[aria-current="page"] {
+  background: var(--sumi);
+  color: var(--washi);
+}
+@media (min-width: 900px) {
+  .tabs {
+    max-width: 360px;
+  }
+}
