@@ -1,8 +1,8 @@
 // Estado do editor Básico (T18): funções puras sobre o HomeContent v2, sem React.
 import type { HomeContent } from "@/lib/home/types";
-import type { PageDefinition } from "@/lib/pages/definition";
 
-type Def = Pick<PageDefinition<unknown>, "ordemPadrao" | "ocultasPadrao" | "sections">;
+/** O que o editor usa da PageDefinition (estrutural: aceita qualquer PageDefinition<D>). */
+type Def = { ordemPadrao: string[]; ocultasPadrao?: string[]; sections: { id: string; fixa?: boolean }[] };
 
 /** Estado de fábrica: ordem e ocultas padrão da definição (Imprensa do cuteleiro já oculta), sem valores. */
 export function factoryContent(def: Def): HomeContent {
