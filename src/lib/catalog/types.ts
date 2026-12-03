@@ -137,7 +137,7 @@ const FACTORY: Record<string, TypeContent> = {
   },
 };
 
-const TypeContentSchema = z
+export const TypeContentSchema = z
   .object({
     titulo: z.string().trim().min(1).max(120),
     descricao: z.string().trim().min(1).max(300),

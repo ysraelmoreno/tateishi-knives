@@ -7,7 +7,7 @@ import { rowToKnife, SLUG_RE, type Knife, type KnifeRow } from "./schema";
 // ponytail: lê tudo de uma vez; trocar por WHERE/LIMIT no SQL se passar de algumas centenas de facas.
 
 export const COLS =
-  "id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, status, publicado, destaque, portfolio, descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem";
+  "id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, status, publicado, destaque, portfolio, descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem, seo_title, seo_description, og_image";
 
 async function listPublished(db: D1Database): Promise<Knife[]> {
   const rows = await all<KnifeRow>(

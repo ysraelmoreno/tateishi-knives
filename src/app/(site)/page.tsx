@@ -5,11 +5,9 @@ import "@/components/pages/home/home.css";
 import { listFeatured } from "@/lib/catalog/queries";
 import { homeDefinition } from "@/lib/pages/home/definition";
 import { loadPageContent } from "@/lib/pages/load";
-import { pageMetadata } from "@/lib/seo/meta";
+import { builderMetadata } from "@/lib/seo/page-meta";
 
-export function generateMetadata() {
-  return pageMetadata({ ...homeDefinition.seo, path: "/" });
-}
+export const generateMetadata = () => builderMetadata("home");
 
 export default async function Home() {
   // Modo async: funciona também no build (página estática; revalidada pelo painel com revalidatePath).

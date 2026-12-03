@@ -15,6 +15,7 @@ import type { PageId } from "@/lib/pages/schema";
 import { AdvancedPanel } from "../advanced/AdvancedPanel";
 import { usePreview } from "../usePreview";
 import { ImageField } from "./ImageField";
+import { SeoPanel } from "./SeoPanel";
 import { factoryContent, initialEditorContent, moveSection, setValue, toggleHidden } from "./state";
 import s from "./basic.module.css";
 
@@ -341,6 +342,7 @@ export function BasicEditor({
                 </li>
               );
             })}
+            <SeoPanel def={def} content={content} onField={setField} />
           </ol>
         )}
         <div className={s.prev}>

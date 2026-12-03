@@ -48,6 +48,10 @@ export const KnifeSchema = z.object({
   chanfro: text(40),
   saya: z.boolean(),
   ordem: z.number().int(),
+  // SEO (T26): vazio/null = template de SEO.md §4.2; og_image = uma das fotos (null = capa).
+  seo_title: z.string().trim().max(60).nullable().optional(),
+  seo_description: z.string().trim().max(155).nullable().optional(),
+  og_image: z.string().regex(PHOTO_RE).nullable().optional(),
 });
 
 export type Knife = z.infer<typeof KnifeSchema>;
@@ -76,6 +80,9 @@ export function rowToKnife(row: KnifeRow): Knife {
     destaque: !!row.destaque,
     portfolio: !!row.portfolio,
     saya: !!row.saya,
+    seo_title: row.seo_title || null,
+    seo_description: row.seo_description || null,
+    og_image: row.og_image && PHOTO_RE.test(row.og_image) ? row.og_image : null,
     fotos: Array.isArray(fotos)
       ? fotos.filter((f): f is string => typeof f === "string" && PHOTO_RE.test(f))
       : [],

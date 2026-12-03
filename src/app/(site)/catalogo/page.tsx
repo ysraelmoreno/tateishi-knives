@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { DraftPreview } from "@/components/pages/DraftPreview";
 import { PageRenderer } from "@/components/pages/PageRenderer";
 import { listCatalog } from "@/lib/catalog/queries";
 import { catalogoDefinition as def } from "@/lib/pages/catalogo/definition";
 import { loadPageContent } from "@/lib/pages/load";
-import { pageMetadata } from "@/lib/seo/meta";
+import { builderMetadata } from "@/lib/seo/page-meta";
 
 // Estática (sem searchParams): filtros lidos no cliente; canonical /catalogo sem query (SEO.md §2.1).
-export const metadata: Metadata = pageMetadata({ ...def.seo, path: def.rota });
+export const generateMetadata = () => builderMetadata("catalogo");
 
 export default async function CatalogPage() {
   const { env } = await getCloudflareContext({ async: true });

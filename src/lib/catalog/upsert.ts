@@ -35,6 +35,9 @@ const MSG: Record<string, string> = {
   peso_g: "Peso: entre 1 e 5000 g.",
   espessura_mm: "Espessura: entre 0,5 e 20 mm.",
   chanfro: "Chanfro: até 40 letras.",
+  seo_title: "Título no Google: até 60 letras.",
+  seo_description: "Descrição no Google: até 155 letras.",
+  og_image: "Escolha uma das fotos para compartilhamento.",
 };
 
 export const ID_TAKEN = "Já existe uma faca com este endereço.";
@@ -77,6 +80,7 @@ export async function upsertKnife(
     k.id, k.nome, k.tipo, k.aco, k.comprimento_mm, k.hrc, k.cabo, k.preco, k.status,
     +k.publicado, +k.destaque, +k.portfolio, k.descricao, k.historia, k.ano, JSON.stringify(k.fotos),
     k.posicao, k.peso_g, k.espessura_mm, k.chanfro, +k.saya, k.ordem,
+    k.seo_title || null, k.seo_description || null, k.og_image && k.fotos.includes(k.og_image) ? k.og_image : null,
   ];
   if (originalId) {
     await run(
@@ -84,7 +88,7 @@ export async function upsertKnife(
       `UPDATE knives SET id = ?, nome = ?, tipo = ?, aco = ?, comprimento_mm = ?, hrc = ?, cabo = ?, preco = ?,
          status = ?, publicado = ?, destaque = ?, portfolio = ?, descricao = ?, historia = ?, ano = ?, fotos = ?,
          posicao = ?, peso_g = ?, espessura_mm = ?, chanfro = ?, saya = ?, ordem = ?,
-         updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+         seo_title = ?, seo_description = ?, og_image = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
        WHERE id = ?`,
       ...values,
       originalId,
@@ -93,7 +97,8 @@ export async function upsertKnife(
     await run(
       db,
       `INSERT INTO knives (id, nome, tipo, aco, comprimento_mm, hrc, cabo, preco, status, publicado, destaque,
-         portfolio, descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem)
+         portfolio, descricao, historia, ano, fotos, posicao, peso_g, espessura_mm, chanfro, saya, ordem,
+         seo_title, seo_description, og_image)
        VALUES (${values.map(() => "?").join(", ")})`,
       ...values,
     );

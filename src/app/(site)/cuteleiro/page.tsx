@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { DraftPreview } from "@/components/pages/DraftPreview";
 import { PageRenderer } from "@/components/pages/PageRenderer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { cuteleiroDefinition as def } from "@/lib/pages/cuteleiro/definition";
 import { loadPageContent } from "@/lib/pages/load";
 import { person } from "@/lib/seo/jsonld";
-import { pageMetadata, SITE_URL } from "@/lib/seo/meta";
+import { SITE_URL } from "@/lib/seo/meta";
+import { builderMetadata } from "@/lib/seo/page-meta";
 
-export const metadata: Metadata = pageMetadata({ ...def.seo, path: def.rota });
+export const generateMetadata = () => builderMetadata("cuteleiro");
 
 // AboutPage + Person (#rafael), SEO.md §3. A foto é a da abertura (publicada ou de fábrica).
 const aboutPage = {

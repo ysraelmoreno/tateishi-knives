@@ -42,12 +42,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const k = await getKnife(await db(), (await params).id);
   if (!k) return { title: "Faca não encontrada", robots: { index: false } };
+  // T26: seo_title/seo_description/og_image do painel; vazio = template. og_image ≠ capa não tem og.jpg: usa 1600.
   const cover = k.fotos[0];
+  const og = k.og_image && k.fotos.includes(k.og_image) ? k.og_image : cover;
   return pageMetadata({
-    title: knifeTitle(k),
-    description: knifeDescription(k),
+    title: k.seo_title || knifeTitle(k),
+    description: k.seo_description || knifeDescription(k),
     path: `/faca/${k.id}`,
-    image: cover ? { url: ogUrl(cover), alt: photoAlt(k, 1) } : undefined,
+    image: og
+      ? { url: og === cover ? ogUrl(og) : photoUrl(og, 1600), alt: photoAlt(k, k.fotos.indexOf(og) + 1) }
+      : undefined,
   });
 }
 

@@ -8,6 +8,7 @@ import { BRL, photoAlt, photoUrl } from "@/components/catalog/format";
 import { KNIFE_TYPES, type Knife, type KnifeStatus } from "@/lib/catalog/schema";
 import { slugify } from "@/lib/catalog/upsert";
 import { resizeInBrowser, uploadForm } from "@/lib/images";
+import { SeoStep, seoPayload, toSeo } from "./SeoStep";
 import s from "./wizard.module.css";
 
 // Wizard do protótipo (Nova faca): O essencial → Fotos da faca → Venda e publicação, com "Mais detalhes" opcional.
@@ -25,7 +26,7 @@ const CHANFROS = ["50/50 (simétrico)", "70/30", "Single bevel (um lado)", "Conv
 const MADEIRAS = ["Pau-ferro", "Ébano", "Jacarandá", "Wenge", "Ipê", "Imbuia", "Micarta", "Madeira estabilizada"];
 const PASSOS = [["一", "O essencial"], ["二", "Fotos"], ["三", "Venda"]];
 /** Passo de cada campo, para levar o dono até o erro que o servidor devolveu. */
-const STEP_OF: Record<string, number> = { fotos: 2, id: 3, preco: 3, status: 3, descricao: 3 };
+const STEP_OF: Record<string, number> = { fotos: 2, id: 3, seo_title: 3, seo_description: 3, og_image: 3, preco: 3, status: 3, descricao: 3 };
 
 type Draft = {
   id: string; nome: string; tipo: string; aco: string; acoOutro: string; mm: string; hrc: string; cabo: string;
@@ -70,6 +71,7 @@ export function KnifeWizard({ knife }: { knife?: Knife }) {
   const [fotos, setFotos] = useState<Foto[]>(() =>
     (knife?.fotos ?? []).map((src) => ({ key: src, src, preview: photoUrl(src, 480) })),
   );
+  const [seo, setSeo] = useState(() => toSeo(knife));
   const [erro, setErro] = useState("");
   const [campos, setCampos] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -186,6 +188,7 @@ export function KnifeWizard({ knife }: { knife?: Knife }) {
       chanfro: d.chanfro,
       saya: d.saya,
       ordem: knife?.ordem ?? 0,
+      ...seoPayload(seo, enviadas),
     };
     setBusy(true);
     try {
@@ -513,6 +516,7 @@ export function KnifeWizard({ knife }: { knife?: Knife }) {
                 </p>
                 {campos.id && <p className={s.err}>{campos.id}</p>}
               </label>
+              <SeoStep knife={{ id: d.id, nome: nomeFinal(d), tipo: d.tipo as Knife["tipo"], aco: acoFinal(d), comprimento_mm: num(d.mm), hrc: num(d.hrc), cabo: d.cabo.trim(), preco, status: d.status }} fotos={fotos.filter((f) => f.src).map((f) => ({ src: f.src!, preview: f.preview }))} value={seo} onChange={setSeo} />
             </fieldset>
           )}
 
