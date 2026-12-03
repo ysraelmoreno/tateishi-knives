@@ -14,7 +14,7 @@ afterAll(async () => {
 const knife = (over: Record<string, unknown> = {}) => ({
   id: "nakiri-teste-165",
   nome: "Nakiri Teste 165mm",
-  tipo: "Nakiri",
+  tipo: "Petty", // Nakiri saiu das categorias (0006)
   aco: "Aço de mola reciclado", // fora da lista: aceito como texto livre
   comprimento_mm: 165,
   hrc: 60,

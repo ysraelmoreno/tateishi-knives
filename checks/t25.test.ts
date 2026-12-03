@@ -29,7 +29,8 @@ describe("T25 tipos", () => {
     expect(typeSlug("Sob encomenda")).toBeNull();
   });
   it("textos de fábrica: intro ≥ 150 palavras e sem palavra vetada", async () => {
-    for (const s of SLUGS) {
+    // Categorias que existem (0006 removeu as sem peça real).
+    for (const s of SLUGS.filter((x) => ["gyuto", "petty", "bunka", "sujihiki", "yanagiba", "churrasco"].includes(x))) {
       const c = await getTypeContent(t.db, s);
       expect(c, s).not.toBeNull();
       expect(c!.intro.split(/\s+/).filter(Boolean).length, s).toBeGreaterThanOrEqual(150);

@@ -26,13 +26,13 @@ const nova = {
 };
 
 describe("categorias", () => {
-  it("seed: 10 categorias em ordem; variações do Gyuto; tipos do orçamento e das facas", async () => {
+  it("seed (0005 + 0006): categorias reais em ordem; variações; tipos do orçamento e das facas", async () => {
     const cats = await listCategorias(t.db);
-    expect(cats.map((c) => c.slug).slice(0, 3)).toEqual(["gyuto", "santoku", "nakiri"]);
+    expect(cats.map((c) => c.slug)).toEqual(["gyuto", "petty", "bunka", "sujihiki", "yanagiba", "churrasco"]);
     expect(cats.find((c) => c.slug === "gyuto")!.variacoes.map((v) => v.nome)).toContain("K-tip");
     const q = quoteTipos(cats);
     expect(q).toEqual(expect.arrayContaining(["Gyuto", "Gyuto K-tip", "Churrasco Picanheira", "Não sei"]));
-    expect(q).not.toContain("Yanagiba"); // fora do orçamento
+    expect(q).not.toContain("Santoku"); // removida em 0006
     expect(knifeTipos(cats)).toEqual(expect.arrayContaining(["Yanagiba", "Sob encomenda"]));
   });
 
