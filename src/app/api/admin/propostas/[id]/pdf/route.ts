@@ -1,23 +1,27 @@
 import { requireAdminApi } from "@/lib/auth/guard";
 import { getDb, getEnv } from "@/lib/env";
-import { pdfFilename } from "@/lib/proposals/pdf";
 import { getProposal } from "@/lib/proposals/repo";
-import { pdfResponse, proposalPdfBytes } from "@/lib/proposals/storage";
+import { loadProposalPdf, pdfFilename, pdfResponse } from "@/lib/proposals/storage";
 import { quotesKey } from "@/lib/quotes/key";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const notFound = () => new Response("Não encontrada", { status: 404, headers: { "Cache-Control": "no-store" } });
+const missing = (msg: string) =>
+  new Response(msg, { status: 404, headers: { "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" } });
 
-/** PDF da proposta no painel: rascunho gerado na hora (prévia), enviada o arquivo guardado. ?baixar=1 → download. */
+/**
+ * PDF de uma proposta enviada, no painel: só lê do R2 e decifra (o Worker não gera PDF).
+ * Rascunho não tem arquivo: a prévia é gerada no navegador. ?baixar=1 → download.
+ */
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const denied = await requireAdminApi();
   if (denied) return denied;
   const { id } = await params;
-  if (!UUID.test(id)) return notFound();
+  if (!UUID.test(id)) return missing("Proposta não encontrada.");
   const key = await quotesKey();
-  if (!key) return notFound();
+  if (!key) return missing("Chave dos dados (QUOTES_KEY) ausente.");
   const p = await getProposal(getDb(), key, id);
-  if (!p || p.locked) return notFound();
-  const pdf = await proposalPdfBytes(getEnv().MEDIA, key, p);
+  if (!p) return missing("Proposta não encontrada.");
+  const pdf = p.status === "rascunho" ? null : await loadProposalPdf(getEnv().MEDIA, key, id);
+  if (!pdf) return missing("PDF não encontrado. Toque em “Editar de novo” e envie outra vez.");
   return pdfResponse(pdf, pdfFilename(p), new URL(req.url).searchParams.has("baixar"));
 }

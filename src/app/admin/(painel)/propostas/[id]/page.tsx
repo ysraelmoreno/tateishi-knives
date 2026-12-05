@@ -82,7 +82,7 @@ export default async function PropostaPage({ params }: { params: Promise<{ id: s
       <>
         {voltar}
         {head}
-        <ProposalForm key={p.updated_at} id={p.id} quoteId={p.quote_id} inicial={fromProposal(p)} tipos={cats.map((c) => c.nome)} />
+        <ProposalForm key={p.updated_at} id={p.id} numero={p.numero} quoteId={p.quote_id} inicial={fromProposal(p)} tipos={cats.map((c) => c.nome)} />
       </>
     );
   }

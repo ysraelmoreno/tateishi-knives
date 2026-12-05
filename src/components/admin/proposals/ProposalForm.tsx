@@ -1,14 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
-import { removeDraft, saveProposal, sendProposal } from "@/app/admin/(painel)/propostas/actions";
+import { useCallback, useMemo, useRef, useState, useTransition } from "react";
+import { removeDraft, saveProposal } from "@/app/admin/(painel)/propostas/actions";
 import { useToast } from "@/components/admin/Toast";
-import { blankItem, type ItemForm, type ProposalForm as Form, toInput } from "@/lib/proposals/form";
+import { blankItem, type ItemForm, localProposal, type ProposalForm as Form, toInput } from "@/lib/proposals/form";
 import { brl, calcTotais } from "@/lib/proposals/money";
 import { addDays, ITENS_MAX, todaySP } from "@/lib/proposals/schema";
 import { QUOTE_ACOS, QUOTE_CABOS, QUOTE_COMPRIMENTOS, UFS } from "@/lib/quotes/schema";
+import type { BuildPdf } from "./PdfEngine";
 import s from "./proposals.module.css";
+
+// Gerador de PDF só no navegador e só quando pedido (ver PdfEngine).
+const PdfEngine = dynamic(() => import("./PdfEngine"), { ssr: false });
 
 const ACOS = QUOTE_ACOS.filter((a) => a !== "Deixar com o cuteleiro");
 const CABOS = QUOTE_CABOS.filter((a) => a !== "Deixar com o cuteleiro");
@@ -21,11 +26,13 @@ const VALIDADES = [7, 15, 30];
  */
 export function ProposalForm({
   id,
+  numero,
   quoteId,
   inicial,
   tipos,
 }: {
   id?: string;
+  numero?: number;
   quoteId: string | null;
   inicial: Form;
   tipos: string[];
@@ -47,8 +54,8 @@ export function ProposalForm({
     setF((o) => ({ ...o, itens: o.itens.map((it, i) => (i === n ? { ...it, [k]: v } : it)) }));
   const err = (campo: string) => erros[campo] ?? errosNum[campo];
 
-  /** Salva; devolve o id (ou null se falhou). */
-  async function salvar(): Promise<string | null> {
+  /** Salva; devolve id e número (ou null se falhou). */
+  async function salvar(): Promise<{ id: string; numero: number } | null> {
     if (Object.keys(errosNum).length) {
       setErros(errosNum);
       toast("Confira os valores marcados.");
@@ -62,7 +69,31 @@ export function ProposalForm({
     }
     setErros({});
     setSalvo(JSON.stringify(f));
-    return r.id;
+    return { id: r.id, numero: r.numero ?? numero ?? 0 };
+  }
+
+  // Monta o PdfEngine no primeiro pedido e espera ele entregar o gerador.
+  const [motor, setMotor] = useState(false);
+  const motorRef = useRef<{ p: Promise<BuildPdf>; ok: (b: BuildPdf) => void } | null>(null);
+  const onMotor = useCallback((b: BuildPdf) => motorRef.current?.ok(b), []);
+  function gerador(): Promise<BuildPdf> {
+    if (!motorRef.current) {
+      let ok!: (b: BuildPdf) => void;
+      const p = new Promise<BuildPdf>((res, rej) => {
+        ok = res;
+        setTimeout(() => rej(new Error("tempo esgotado")), 30_000);
+      });
+      motorRef.current = { p, ok };
+      p.catch(() => (motorRef.current = null));
+      setMotor(true);
+    }
+    return motorRef.current.p;
+  }
+
+  /** PDF gerado aqui no navegador: o Worker não gera PDF (limite de CPU do plano Free). */
+  async function gerarPdf(motorP: Promise<BuildPdf>, meta: { id: string; numero: number }) {
+    const build = await motorP;
+    return (await build(localProposal(input, { ...meta, quoteId }))).pdf;
   }
 
   const onSubmit = (e: React.FormEvent) => {
@@ -71,21 +102,64 @@ export function ProposalForm({
       const novo = await salvar();
       if (!novo) return;
       toast("Proposta salva.");
-      if (!id) router.replace(`/admin/propostas/${novo}`);
+      if (!id) router.replace(`/admin/propostas/${novo.id}`);
       else router.refresh();
     });
   };
 
-  const enviar = () =>
+  const enviar = () => {
+    // Fora da transição: o PdfEngine precisa montar já (dentro dela, a montagem só sairia no fim — e o fim espera o motor).
+    const motorP = gerador();
+    motorP.catch(() => {});
     start(async () => {
-      const pid = dirty || !id ? await salvar() : id;
-      if (!pid) return;
-      const r = await sendProposal(pid);
-      if (!r.ok) return toast(r.erro);
+      const meta = dirty || !id ? await salvar() : { id, numero: numero ?? 0 };
+      if (!meta) return;
+      let pdf: Uint8Array;
+      try {
+        pdf = await gerarPdf(motorP, meta);
+      } catch {
+        return toast("Não deu para montar o PDF. Confira a internet e tente de novo.");
+      }
+      const body = new FormData();
+      body.set("pdf", new Blob([pdf as BlobPart], { type: "application/pdf" }), "proposta.pdf");
+      let erro = "";
+      try {
+        const res = await fetch(`/api/admin/propostas/${meta.id}/enviar`, { method: "POST", body });
+        if (!res.ok) erro = ((await res.json().catch(() => ({}))) as { error?: string }).error ?? "Não deu para enviar.";
+      } catch {
+        erro = "Sem conexão. Tente de novo.";
+      }
+      if (erro) {
+        toast(erro);
+        if (!id) router.replace(`/admin/propostas/${meta.id}`);
+        return;
+      }
       toast("Proposta pronta. Agora mande o link pelo WhatsApp.");
-      if (!id) router.replace(`/admin/propostas/${pid}`);
+      if (!id) router.replace(`/admin/propostas/${meta.id}`);
       else router.refresh();
     });
+  };
+
+  /** Prévia do rascunho: gera no navegador e abre o PDF numa aba nova (sem ir ao servidor). */
+  const verPdf = () => {
+    if (!id) return;
+    // Abre a aba já no clique (senão o navegador bloqueia o pop-up depois do await).
+    const aba = window.open("", "_blank");
+    const motorP = gerador();
+    motorP.catch(() => {});
+    start(async () => {
+      try {
+        const pdf = await gerarPdf(motorP, { id, numero: numero ?? 0 });
+        const url = URL.createObjectURL(new Blob([pdf as BlobPart], { type: "application/pdf" }));
+        if (aba) aba.location.href = url;
+        else window.location.href = url;
+        setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      } catch {
+        aba?.close();
+        toast("Não deu para montar o PDF. Confira a internet e tente de novo.");
+      }
+    });
+  };
 
   const excluir = () => {
     if (!id) return;
@@ -134,6 +208,7 @@ export function ProposalForm({
 
   return (
     <form className={s.form} onSubmit={onSubmit} aria-busy={pending || undefined} noValidate>
+      {motor && <PdfEngine onReady={onMotor} />}
       <datalist id="pTipos">{tipos.map((t) => <option key={t} value={t} />)}</datalist>
       <datalist id="pAcos">{ACOS.map((t) => <option key={t} value={t} />)}</datalist>
       <datalist id="pCabos">{CABOS.map((t) => <option key={t} value={t} />)}</datalist>
@@ -342,8 +417,8 @@ export function ProposalForm({
       <section className={`${s.card} ${s.send}`}>
         <h2>Pronta para mandar?</h2>
         <p>
-          Ao enviar, o painel gera o PDF e um link para o cliente ver a proposta. Depois disso ela fica fixa; se
-          precisar mudar, dá para editar de novo.
+          Ao enviar, o PDF é montado aqui no seu aparelho e guardado junto com um link para o cliente ver a proposta.
+          Depois disso ela fica fixa; se precisar mudar, dá para editar de novo.
         </p>
         <div className={s.acts}>
           <button type="button" className={s.primary} disabled={pending} onClick={enviar}>
@@ -353,9 +428,9 @@ export function ProposalForm({
             (dirty ? (
               <span className={s.hint}>Salve para ver o PDF.</span>
             ) : (
-              <a className={s.ghost} href={`/api/admin/propostas/${id}/pdf`} target="_blank" rel="noopener">
+              <button type="button" className={s.ghost} disabled={pending} onClick={verPdf}>
                 Ver PDF
-              </a>
+              </button>
             ))}
           {id && (
             <button type="button" className={s.danger} disabled={pending} onClick={excluir}>
