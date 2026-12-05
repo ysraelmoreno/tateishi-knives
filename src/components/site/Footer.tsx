@@ -17,13 +17,13 @@ export type FooterTexts = {
 export const FOOTER_DEFAULTS: FooterTexts = {
   // 2ª linha: sinal de localidade (SEO.md §1.3); cidade oficial Sorocaba (NAP).
   texto:
-    "Facas forjadas à mão desde 2017. Inspiração japonesa, brasa brasileira.\nOficina em Sorocaba (SP) · Envio para todo o Brasil",
+    "Faço facas à mão desde 2017, para a cozinha e para a churrasqueira.\nOficina em Sorocaba (SP) · Envio para todo o Brasil",
   instagram: INSTAGRAM_HANDLE,
   instagramLink: INSTAGRAM_URL,
   // ponytail: sem e-mail real ainda (COPY.md #19): vazio esconde a linha do rodapé.
   email: "",
   emailLink: "",
-  horario: "Atendimento pelo WhatsApp",
+  horario: "Atendo pelo WhatsApp",
   copyright: "R. Tateishi — Cutelaria Artesanal. Feito à mão.",
 };
 

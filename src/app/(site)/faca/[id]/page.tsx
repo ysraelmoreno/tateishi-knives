@@ -118,11 +118,11 @@ export default async function KnifePage({ params }: Params) {
             </div>
             {k.status === "encomenda" && (
               <p className="prazo">
-                Feita sob encomenda: prazo médio de 30 a 60 dias, combinado no orçamento.
+                Faço sob encomenda. Leva em média de 30 a 60 dias, e a gente combina no orçamento.
               </p>
             )}
             {k.status === "disponivel" && (
-              <p className="prazo">Peça pronta. Envio para todo o Brasil em embalagem protegida.</p>
+              <p className="prazo">Pronta para enviar. Mando para todo o Brasil, bem embalada.</p>
             )}
             {resumo && <p className="lead">{resumo}</p>}
 
@@ -177,8 +177,8 @@ export default async function KnifePage({ params }: Params) {
               </li>
               <li>Use tábua de madeira ou polietileno. Evite vidro, pedra e ossos congelados.</li>
               <li>
-                Afie em pedra d&apos;água (1000 e 6000). Afiação de manutenção na oficina sem custo no
-                primeiro ano.
+                Afie em pedra d&apos;água (1000 e 6000). No primeiro ano, a afiação de manutenção comigo
+                sai sem custo.
               </li>
               <li>
                 Guarde em {k.saya ? "sua saya, " : ""}suporte magnético ou protetor de lâmina, nunca

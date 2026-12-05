@@ -35,21 +35,21 @@ export const typeLabel = (tipo: string) => (tipo === "Churrasco" ? "de churrasco
 export type TypeContent = { titulo: string; descricao: string; intro: string };
 
 // Textos de fábrica: guia "Qual faca escolher?" da home + SEO.md §1.2/§1.3. Só fatos gerais do perfil de
-// lâmina e do que o site já diz (conversa no WhatsApp, orçamento, envio para todo o Brasil); nada sobre o
-// Rafael que não esteja confirmado. Parágrafos separados por linha em branco.
+// lâmina e do que o site já diz (conversa no WhatsApp, orçamento, envio para todo o Brasil); nada que o cuteleiro
+// não tenha confirmado. Voz em primeira pessoa (docs/plano/COPY.md §1). Parágrafos separados por linha em branco.
 const ENCOMENDA =
-  "Cada peça é forjada e acabada à mão, uma a uma, por isso o desenho do aço e o acabamento variam de faca para faca. Se nenhuma das peças prontas servir, dá para encomendar: você escolhe o perfil, o aço, o comprimento e o cabo, e a conversa acontece pelo WhatsApp, do desenho à entrega. O envio é para todo o Brasil, em embalagem protegida.";
+  "Faço cada faca à mão, uma de cada vez, então o desenho do aço e o acabamento mudam um pouco de uma para outra. Se nenhuma das prontas servir, faço sob encomenda. Você escolhe o formato, o aço, o tamanho e o cabo, e a gente conversa pelo WhatsApp do desenho até a entrega. Envio para todo o Brasil, bem embalada.";
 const CUIDADO =
-  "Para durar, lave à mão logo depois do uso, seque bem e guarde num suporte ou protetor de lâmina, nunca solta na gaveta. Use tábua de madeira ou polietileno e afie em pedra d'água.";
+  "Para a sua faca durar, lave à mão logo depois de usar, seque bem e guarde num suporte ou numa capa, nunca solta na gaveta. Use tábua de madeira ou de polietileno e afie na pedra d'água.";
 
 const FACTORY: Record<string, TypeContent> = {
   gyuto: {
     titulo: "Faca Gyuto artesanal",
     descricao:
-      "A faca do chef japonesa: perfil longo, para quem cozinha muito e gosta de precisão.",
+      "A faca de chef japonesa, de lâmina longa, para quem cozinha muito e gosta de precisão. Feita à mão, peça única.",
     intro: [
-      "O nome gyuto quer dizer “faca de boi”: no Japão, é a faca do chef, a que fica o tempo todo na mão de quem cozinha. O perfil é longo e a ponta é fina, com uma curva suave que aceita o movimento de balanço e também o corte para a frente, típico da escola japonesa.",
-      "É a faca para quem cozinha muito e gosta de precisão. Fatia carnes e peixes, pica cebola e ervas, corta abóbora e repolho, e dá conta de quase tudo o que vai à tábua. Os comprimentos mais comuns ficam entre 210 e 240 mm: a de 210 mm é mais ágil em cozinhas e tábuas menores; a de 240 mm rende mais em cortes grandes.",
+      "Gyuto quer dizer “faca de boi”. No Japão é a faca de chef, a que fica o tempo todo na mão de quem cozinha. A lâmina é longa, a ponta é fina e a curva é suave, então ela aceita tanto o movimento de balanço quanto o corte empurrando para a frente.",
+      "É a faca para quem cozinha muito e gosta de precisão. Fatia carne e peixe, pica cebola e erva, corta abóbora e repolho. Costumo fazer entre 210 e 240 mm. A de 210 é mais ágil em cozinha e tábua pequenas, a de 240 rende mais no corte grande.",
       ENCOMENDA,
       CUIDADO,
     ].join("\n\n"),
@@ -79,10 +79,10 @@ const FACTORY: Record<string, TypeContent> = {
   petty: {
     titulo: "Faca Petty artesanal",
     descricao:
-      "Faca utilitária japonesa para frutas, ervas, descascar e acabamentos. A companheira da gyuto.",
+      "Faca pequena e leve para fruta, erva, descascar e acabamento. A companheira da gyuto, feita à mão.",
     intro: [
-      "A petty é a faca utilitária da cozinha japonesa: pequena, leve e de ponta fina. É a faca dos trabalhos pequenos e dos detalhes, aquela que entra onde a lâmina maior fica desajeitada.",
-      "Serve para frutas, ervas, descascar, limpar uma peça de carne, tirar sementes e fazer acabamentos. Por isso é chamada de companheira da gyuto: uma faz o trabalho grande na tábua, a outra cuida do que pede controle e delicadeza, às vezes até fora da tábua, na mão. As medidas mais comuns ficam entre 120 e 150 mm.",
+      "A petty é a faca de apoio da cozinha japonesa. Pequena, leve e de ponta fina, ela entra onde a faca grande fica desajeitada.",
+      "Serve para fruta, erva, descascar, limpar uma peça de carne e tirar semente. Por isso dizem que é a companheira da gyuto. Uma faz o trabalho pesado na tábua e a outra cuida dos detalhes, às vezes até na mão. Costumo fazer entre 120 e 150 mm.",
       ENCOMENDA,
       CUIDADO,
     ].join("\n\n"),
@@ -90,10 +90,10 @@ const FACTORY: Record<string, TypeContent> = {
   bunka: {
     titulo: "Faca Bunka artesanal",
     descricao:
-      "Faca japonesa versátil, de lâmina larga e ponta em ângulo, para cortar, picar e fatiar no dia a dia.",
+      "Faca japonesa de lâmina larga e ponta angulada, para cortar, picar e fatiar no dia a dia. Feita à mão.",
     intro: [
-      "A bunka é uma faca japonesa de uso geral, parente próxima da santoku. A lâmina é larga e o fio é quase reto, mas a ponta termina em ângulo, num corte reto e inclinado. Essa ponta deixa a faca mais precisa nos cortes finos e nos detalhes.",
-      "Corta, pica e fatia legumes, carnes e peixes, com o movimento para baixo e para a frente, e a lâmina larga ajuda a levar o que foi cortado da tábua para a panela. Para quem quer uma faca só para o dia a dia, mas com uma ponta mais útil que a da santoku, é uma escolha a considerar. O comprimento costuma ficar perto do de uma santoku.",
+      "A bunka é uma faca japonesa de uso geral. Tem lâmina larga e fio quase reto, mas a ponta termina num corte reto e inclinado, o que deixa a faca mais precisa nos cortes finos.",
+      "Corta, pica e fatia legume, carne e peixe, e a lâmina larga ajuda a levar tudo da tábua para a panela. Se você quer uma faca só para o dia a dia, mas com uma ponta que trabalha bem, é uma ótima escolha. Costumo fazer entre 165 e 180 mm.",
       ENCOMENDA,
       CUIDADO,
     ].join("\n\n"),
@@ -112,10 +112,10 @@ const FACTORY: Record<string, TypeContent> = {
   yanagiba: {
     titulo: "Faca Yanagiba artesanal",
     descricao:
-      "A faca de sushi e sashimi: lâmina longa e estreita para fatiar peixe cru num único movimento.",
+      "A faca de sushi e sashimi, longa e estreita, para fatiar peixe cru num movimento só. Feita à mão.",
     intro: [
-      "Yanagiba quer dizer “lâmina de folha de salgueiro”. É a faca de sushi e de sashimi: longa, estreita e de ponta fina, feita para fatiar peixe cru puxando a lâmina num único movimento, do calcanhar à ponta, sem serrar.",
-      "O corte limpo preserva a textura do peixe e deixa a superfície da fatia lisa e brilhante. O comprimento é o que faz isso possível, por isso a yanagiba costuma ser bem mais longa que uma faca de uso geral. Tradicionalmente o fio é de um lado só, o que pede atenção para quem é canhoto: vale combinar isso antes, na conversa da encomenda.",
+      "Yanagiba quer dizer “lâmina de folha de salgueiro”. É a faca de sushi e sashimi, longa, estreita e de ponta fina, feita para fatiar peixe cru puxando a lâmina num movimento só, sem serrar.",
+      "O corte limpo preserva a textura do peixe e deixa a fatia lisa e brilhante. O fio é de um lado só, como manda a tradição, então se você for canhoto, me avisa logo na conversa da encomenda. Costumo fazer entre 240 e 300 mm.",
       ENCOMENDA,
       CUIDADO,
     ].join("\n\n"),
@@ -123,10 +123,10 @@ const FACTORY: Record<string, TypeContent> = {
   sujihiki: {
     titulo: "Faca Sujihiki artesanal",
     descricao:
-      "A faca de fatiar japonesa: lâmina longa e estreita, fio dos dois lados, para carnes e peixes.",
+      "A faca de fatiar japonesa, longa e estreita, com fio dos dois lados, para carne e peixe. Feita à mão.",
     intro: [
-      "Sujihiki quer dizer, ao pé da letra, “puxar o músculo”: é a faca de fatiar da cozinha japonesa. A lâmina é longa, estreita e de ponta fina, pensada para atravessar a peça inteira num único movimento, puxando do calcanhar até a ponta, sem serrar e sem rasgar as fibras.",
-      "É parente próxima da yanagiba, mas tem fio dos dois lados, como uma faca ocidental, o que deixa o uso mais simples para destros e canhotos. Vai bem em rosbife, peito defumado, lombo, salmão e atum: a fatia sai lisa, do mesmo tamanho do começo ao fim, e o suco fica na carne. Os comprimentos mais comuns ficam entre 240 e 300 mm, porque é o comprimento da lâmina que permite o corte de uma vez só.",
+      "Sujihiki quer dizer, ao pé da letra, “puxar o músculo”. É a faca de fatiar dos japoneses, longa, estreita e de ponta fina, feita para atravessar a peça inteira num movimento só, puxando do calcanhar até a ponta, sem serrar.",
+      "É parente da yanagiba, mas tem fio dos dois lados, então funciona igual para destro e canhoto. Vai muito bem em rosbife, peito defumado, lombo, salmão e atum. A fatia sai lisa, do mesmo tamanho do começo ao fim, e o suco fica na carne. Costumo fazer entre 240 e 300 mm, porque é o comprimento que deixa cortar de uma vez só.",
       ENCOMENDA,
       CUIDADO,
     ].join("\n\n"),
@@ -134,10 +134,10 @@ const FACTORY: Record<string, TypeContent> = {
   churrasco: {
     titulo: "Faca de churrasco artesanal",
     descricao:
-      "Facas de churrasco robustas para desossar, porcionar e servir. Aço tenaz, que aguenta o tranco da tábua.",
+      "Faca de churrasco robusta, para desossar, porcionar e servir. Aço que aguenta o tranco da tábua. Feita à mão.",
     intro: [
-      "Fogo, brasa e campo: a faca de churrasco artesanal é feita para a tábua ao lado da churrasqueira. É robusta, para desossar, limpar, porcionar e servir, com um aço tenaz, que aguenta o tranco da tábua e do uso pesado.",
-      "O comprimento muda com o uso. Lâminas mais curtas dão controle para limpar e desossar; as mais longas fatiam peças grandes, como picanha, costela e fraldinha, num corte só. As medidas mais comuns ficam entre 150 e 250 mm. O cabo também conta: precisa firmar a mão mesmo com gordura e calor por perto. Uma faca de churrasco feita à mão também é um presente que acompanha muitos churrascos.",
+      "Faca de churrasco é para ficar na tábua do lado da churrasqueira. Faço robusta, para desossar, limpar, porcionar e servir, com um aço tenaz que aguenta o tranco do uso pesado.",
+      "O tamanho muda com o uso. Lâmina mais curta dá controle para limpar e desossar, e a mais longa fatia picanha, costela e fraldinha num corte só. Costumo fazer entre 150 e 250 mm. O cabo também importa, tem que firmar a mão mesmo com gordura e calor por perto. E uma faca de churrasco feita à mão é um baita presente.",
       ENCOMENDA,
       CUIDADO,
     ].join("\n\n"),

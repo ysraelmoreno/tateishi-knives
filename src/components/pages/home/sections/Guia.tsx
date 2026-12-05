@@ -3,10 +3,10 @@ import type { SectionProps } from "@/lib/pages/definition";
 
 // Cada item linka para a landing do tipo (SEO.md §2.2).
 const ITENS = [
-  { slug: "santoku", jp: "三徳" },
   { slug: "gyuto", jp: "牛刀" },
-  { slug: "nakiri", jp: "菜切" },
+  { slug: "bunka", jp: "文化" },
   { slug: "petty", jp: "ペティ" },
+  { slug: "sujihiki", jp: "筋引" },
   { slug: "churrasco", jp: "炎" },
 ];
 

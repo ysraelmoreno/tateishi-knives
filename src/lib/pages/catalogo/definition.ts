@@ -36,7 +36,7 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Facas japonesas artesanais e facas de churrasco prontas para envio, e modelos feitos sob encomenda. Os perfis japoneses vêm do washoku, a cozinha japonesa, e servem igual na cozinha brasileira. Cada faca é única: o desenho do aço, o cabo e o acabamento variam de uma para outra.",
+            "Aqui estão as facas que tenho prontas para enviar e os modelos que faço sob encomenda. Os formatos japoneses funcionam muito bem na cozinha brasileira. Como faço tudo à mão, cada faca é única, com aço, cabo e acabamento um pouco diferentes.",
         },
       ],
     },
@@ -50,14 +50,14 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
           key: "grade.vazio.titulo",
           label: "Sem resultados: título",
           tipo: "texto",
-          padrao: "Nenhuma faca com esses filtros",
+          padrao: "Nada com esses filtros",
         },
         {
           key: "grade.vazio.texto",
           label: "Sem resultados: texto",
           tipo: "textoLongo",
           padrao:
-            "Nada por aqui com esses filtros. Toda faca pode ser feita sob encomenda: você escolhe o perfil, o aço e o cabo.",
+            "Não tenho nenhuma pronta assim agora. Mas posso fazer sob encomenda, com o formato, o aço e o cabo que você escolher.",
         },
         {
           key: "grade.vazio.botao",
@@ -79,7 +79,7 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Conte como você cozinha. O Rafael desenha o perfil, escolhe o aço com você e forja a peça sob encomenda.",
+            "Me conta como você cozinha. Eu desenho o formato, a gente escolhe o aço junto e eu forjo a sua faca.",
         },
         { key: "cta.botao", label: "Botão", tipo: "texto", padrao: "Pedir um orçamento" },
         { key: "cta.link", label: "Link do botão", tipo: "link", padrao: "/orcamento" },

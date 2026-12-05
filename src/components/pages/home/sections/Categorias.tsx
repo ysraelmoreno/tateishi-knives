@@ -3,8 +3,8 @@ import type { SectionProps } from "@/lib/pages/definition";
 // Links das categorias: landing do tipo (SEO.md §2.2); "Japonesas" vai ao catálogo inteiro.
 const CATS = [
   { href: "/catalogo", k: "和" },
-  { href: "/catalogo/santoku", k: "三" },
   { href: "/catalogo/gyuto", k: "牛" },
+  { href: "/catalogo/bunka", k: "文" },
   { href: "/catalogo/churrasco", k: "炎" },
   { href: "/orcamento", k: "注" },
 ];

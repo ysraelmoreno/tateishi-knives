@@ -13,7 +13,7 @@ export const portfolioDefinition: PageDefinition<PortfolioData> = {
   seo: {
     title: "Portfólio: facas artesanais já entregues | R. Tateishi",
     description:
-      "Facas feitas sob medida para cozinheiros e churrasqueiros de todo o Brasil, com a história de cada peça. Encomende a sua.",
+      "Facas que já fiz sob medida para cozinheiros e churrasqueiros de todo o Brasil, com a história de cada uma. Encomende a sua.",
   },
   ordemPadrao: ["topo", "pecas", "cta"],
   sections: [
@@ -31,7 +31,7 @@ export const portfolioDefinition: PageDefinition<PortfolioData> = {
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Facas vendidas e encomendas especiais que saíram da oficina. Cada uma nasceu de uma conversa: para quem era, o que ia cortar, que madeira pedia o cabo. Os japoneses dizem ichigo ichie: cada encontro acontece uma vez só. Cada peça também.",
+            "Facas que já vendi e encomendas especiais que saíram daqui. Cada uma começou numa conversa: para quem era, o que ia cortar, que madeira a pessoa queria no cabo.",
         },
       ],
     },
@@ -46,7 +46,7 @@ export const portfolioDefinition: PageDefinition<PortfolioData> = {
           key: "pecas.semHistoria",
           label: "Texto da peça sem história",
           tipo: "textoLongo",
-          padrao: "Peça feita à mão na oficina, do aço bruto ao fio.",
+          padrao: "Feita à mão aqui na oficina, da barra de aço ao fio.",
         },
         { key: "pecas.botao", label: "Botão da peça", tipo: "texto", padrao: "Quero uma parecida" },
       ],
@@ -63,7 +63,7 @@ export const portfolioDefinition: PageDefinition<PortfolioData> = {
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Conte o que você cozinha, como segura a faca e que madeira te agrada. O Rafael responde pelo WhatsApp com as opções e um orçamento.",
+            "Me conta o que você cozinha, como segura a faca e que madeira te agrada. Eu respondo pelo WhatsApp com as opções e o orçamento.",
         },
         { key: "cta.botao", label: "Botão", tipo: "texto", padrao: "Pedir orçamento" },
         { key: "cta.link", label: "Link do botão", tipo: "link", padrao: "/orcamento" },

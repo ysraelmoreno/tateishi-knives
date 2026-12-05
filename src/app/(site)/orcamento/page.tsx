@@ -9,37 +9,37 @@ import "./orcamento.css";
 export const metadata = pageMetadata({
   title: "Faca artesanal sob encomenda: peça um orçamento",
   description:
-    "Escolha perfil, aço, comprimento, cabo e gravação. Conversa inicial e esboço sem custo, prazo médio de 30 a 60 dias. Peça um orçamento.",
+    "Escolha o formato, o aço, o tamanho, o cabo e a gravação. O orçamento é sem compromisso e o prazo médio é de 30 a 60 dias. Peça o seu.",
   path: "/orcamento",
 });
 
 const HOW = [
   [
     "一",
-    "Você conta a ideia",
-    "Tipo, uso, aço, cabo. O que souber — o resto a gente decide junto.",
+    "Você me conta a ideia",
+    "Tipo, uso, aço, cabo. Fala o que souber, o resto a gente decide junto.",
   ],
-  ["二", "Resposta em até 48h", "Rafael envia proposta com valor, esboço e prazo."],
-  ["三", "Sinal e produção", "Com o sinal, a faca entra na forja. Você acompanha por fotos."],
-  ["四", "Entrega", "Afiada, embalada e enviada para todo o Brasil."],
+  ["二", "Respondo em até 48h", "Mando a proposta com valor, desenho e prazo."],
+  ["三", "Sinal e produção", "Com o sinal pago, sua faca entra na forja. Vou te mandando fotos."],
+  ["四", "Entrega", "Sai daqui afiada e bem embalada, para qualquer lugar do Brasil."],
 ] as const;
 
 const FAQ = [
   [
     "Quanto tempo leva para ficar pronta?",
-    "O prazo médio de produção é de 30 a 60 dias após o sinal, conforme a fila da oficina e a complexidade da peça (damasco e gravações levam mais). O prazo exato vem na proposta.",
+    "Em média, de 30 a 60 dias depois do sinal. Depende da fila da oficina e de quanto trabalho a peça dá (damasco e gravação levam mais). O prazo certinho vai na proposta.",
   ],
   [
     "Como funciona o sinal?",
-    "Aprovada a proposta, você paga um sinal para reservar a produção e o restante na entrega. Se algo mudar no meio do caminho, a gente conversa antes de seguir.",
+    "Se você aprovar a proposta, paga um sinal para reservar a produção e o resto na entrega. Se alguma coisa mudar no meio do caminho, eu te aviso antes de seguir.",
   ],
   [
     "E a afiação e a manutenção?",
-    "A faca chega afiada e com instruções de cuidado. Aço carbono pede secar logo após o uso e um pouco de óleo de vez em quando.",
+    "A faca chega afiada e com as instruções de cuidado. Aço carbono pede para secar logo depois do uso e um pouco de óleo de vez em quando.",
   ],
   [
-    "Vocês enviam para todo o Brasil?",
-    "Sim. Envio com seguro e embalagem protegida para todo o país; o frete é calculado na proposta conforme a sua cidade.",
+    "Você envia para todo o Brasil?",
+    "Envio, sim. Vai com seguro e bem embalada, e o frete eu calculo na proposta, conforme a sua cidade.",
   ],
 ] as const;
 
@@ -66,11 +66,12 @@ export default async function OrcamentoPage() {
                 Sob encomenda · <span lang="ja">注文</span>
               </p>
               <h1 id="intro-t">
-                Conte a faca que <em>você imagina</em>.
+                Me conta a faca que <em>você imagina</em>.
               </h1>
               <p className="lede">
-                Três passos rápidos, sem compromisso. Rafael lê cada pedido pessoalmente e responde
-                com proposta, valor e prazo. Prazo médio de produção: <strong>30 a 60 dias</strong>.
+                São três passos rápidos e sem compromisso. Eu leio cada pedido e respondo com a
+                proposta, o valor e o prazo. Hoje o prazo médio de produção é de{" "}
+                <strong>30 a 60 dias</strong>.
               </p>
             </div>
             <figure className="intro-img">

@@ -24,11 +24,11 @@ export function OrderGrid({ tipos, fotos }: { tipos: TipoOrcamento[]; fotos: Rec
         </figure>
         <div className="note">
           <b>Sem compromisso</b>
-          <p>Pedir orçamento é grátis. Você só paga o sinal se aprovar a proposta.</p>
+          <p>Pedir orçamento não custa nada. Você só paga o sinal se gostar da proposta.</p>
         </div>
         <div className="note">
           <b>Uma de cada vez</b>
-          <p>Cada faca é forjada à mão por Rafael, do bloco de aço ao fio final.</p>
+          <p>Forjo cada faca à mão, da barra de aço até o fio.</p>
         </div>
         <a
           className="btn ghost wa-alt"
@@ -36,7 +36,7 @@ export function OrderGrid({ tipos, fotos }: { tipos: TipoOrcamento[]; fotos: Rec
           target="_blank"
           rel="noopener nofollow"
         >
-          Prefere conversar? WhatsApp
+          Prefere conversar? Me chama no WhatsApp
         </a>
       </aside>
     </div>

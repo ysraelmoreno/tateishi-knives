@@ -37,24 +37,24 @@ const btn = (
 ];
 
 const hero: FieldDef[] = [
-  f("hero.sobretitulo", "Sobretítulo", "texto", "Cutelaria artesanal · desde 2017"),
-  f("hero.titulo", "Título — linha 1", "texto", "Aço forjado,"),
-  f("hero.titulo2", "Título — linha 2", "texto", "fio feito"),
-  f("hero.destaque", "Título — palavra em vermelho", "texto", "à mão."),
+  f("hero.sobretitulo", "Sobretítulo", "texto", "Cutelaria artesanal · Sorocaba (SP)"),
+  f("hero.titulo", "Título — linha 1", "texto", "Forjo e afio"),
+  f("hero.titulo2", "Título — linha 2", "texto", "cada faca"),
+  f("hero.destaque", "Título — palavra em vermelho (o ponto final já entra sozinho)", "texto", "à mão"),
   f(
     "hero.texto",
     "Texto de apresentação",
     "textoLongo",
-    "Facas de cozinha de inspiração japonesa e facas de churrasco artesanais, feitas uma a uma por Rafael Tateishi. Do aço ao fio, as mesmas mãos: o que os japoneses chamam de shokunin, o artesão.",
+    "Faço facas de cozinha no estilo japonês e facas de churrasco na minha oficina em Sorocaba. Desde 2017 é assim: pego a barra de aço, levo para a forja e só largo quando a faca está afiada, com cabo e pronta para cortar.",
   ),
   ...btn("hero.botao1", "Botão 1", "#facas", "Ver as facas", "Botão 1 — texto"),
   ...btn("hero.botao2", "Botão 2", "/orcamento", "Encomendar a sua", "Botão 2 — texto"),
   ...(
     [
       // ponytail: 2017 = início da forja (bio do Instagram); a dureza sem confirmação do Rafael sai.
-      ["2017", "forjando desde"],
+      ["2017", "comecei a forjar"],
       ["100%", "feitas à mão"],
-      ["1/1", "cada peça é única"],
+      ["1/1", "nenhuma sai igual"],
     ] as const
   ).flatMap(([n, legenda], i) => [
     f(`hero.numero${i + 1}`, `Número ${i + 1}`, "texto", n),
@@ -69,19 +69,19 @@ const hero: FieldDef[] = [
 ];
 
 const CATS = [
-  ["Facas japonesas", "Hōchō: perfis clássicos, fio fino"],
-  ["Santoku", "“Três virtudes”: a faca do dia a dia"],
-  ["Gyuto", "A faca do chef japonesa"],
-  ["Facas de churrasco", "Para a brasa e a tábua de corte"],
-  ["Sob encomenda", "Desenhada para você →"],
+  ["Facas japonesas", "Gyuto, bunka, petty, sujihiki e yanagiba"],
+  ["Gyuto", "A faca de chef, a que mais fica na mão"],
+  ["Bunka", "Lâmina larga e ponta reta, para o dia a dia"],
+  ["Facas de churrasco", "Para limpar, porcionar e servir na tábua"],
+  ["Sob encomenda", "Do jeito que você imaginar →"],
 ];
 const categorias: FieldDef[] = [
-  f("categorias.titulo", "Título", "texto", "Escolha pelo uso"),
+  f("categorias.titulo", "Título", "texto", "Que faca você procura?"),
   f(
     "categorias.texto",
     "Texto",
     "textoLongo",
-    "Cada perfil de lâmina nasceu de um uso. Escolha pelo que vai à tábua ou à brasa, ou encomende a faca que ainda não existe.",
+    "Cada formato de lâmina nasceu para um trabalho. Comece pelo que você mais corta, na cozinha ou na churrasqueira. Se não achar o que quer, eu faço.",
   ),
   ...CATS.flatMap(([nome, texto], i) => [
     f(`categorias.cat${i + 1}.nome`, `Categoria ${i + 1} — nome`, "texto", nome),
@@ -95,32 +95,32 @@ const destaques: FieldDef[] = [
     "destaques.texto",
     "Texto",
     "textoLongo",
-    "Facas prontas para envio ou recém-terminadas. Cada uma é única: o desenho do aço e o acabamento variam de peça para peça.",
+    "Facas prontas para enviar ou que acabei de terminar. Como faço tudo à mão, nenhuma sai igual a outra. O desenho do aço e o acabamento sempre mudam um pouco.",
   ),
 ];
 
 const PASSOS = [
   [
     "Forja",
-    "O aço é aquecido e martelado até ganhar forma, alinhando a estrutura do metal ao longo da lâmina.",
+    "Aqueço o aço e vou martelando até chegar no formato da lâmina. É aqui que a faca começa a ter cara de faca.",
   ],
   [
     "Tratamento térmico",
-    "Têmpera e revenimento controlados para chegar à dureza certa: firme no fio, tenaz no corpo.",
+    "Faço a têmpera e o revenimento com a temperatura sob controle. É o que deixa o fio duro e a lâmina resistente, sem ficar quebradiça.",
   ],
   [
     "Afiação",
-    "Desbaste, afiação e polimento, até o fio cortar papel sem esforço.",
+    "Desbasto, afio e dou o polimento. Só considero pronta quando o fio corta papel sem forçar.",
   ],
-  ["Cabo e acabamento", "Cabo, ajuste fino do equilíbrio e a marca do cuteleiro."],
+  ["Cabo e acabamento", "Monto o cabo, acerto o equilíbrio na mão e coloco a minha marca."],
 ];
 const processo: FieldDef[] = [
-  f("processo.titulo", "Título", "texto", "Do aço ao fio"),
+  f("processo.titulo", "Título", "texto", "Como eu faço"),
   f(
     "processo.texto",
     "Texto",
     "textoLongo",
-    "Os japoneses chamam de monozukuri o fazer com orgulho, técnica e dedicação. Aqui são quatro etapas e as mesmas mãos: nada é estampado, nada é apressado.",
+    "São quatro etapas e passo por todas elas em cada faca. Nada sai de máquina pronto, e nenhuma faca vai embora daqui antes de estar do jeito que eu quero.",
   ),
   ...img(
     "processo.foto",
@@ -143,20 +143,20 @@ const sobre: FieldDef[] = [
     "/fotos/cuteleiro.jpg",
     "Ferreiro de avental de couro martelando aço incandescente na bigorna",
   ),
-  f("sobre.sobretitulo", "Sobretítulo", "texto", "O cuteleiro · shokunin"),
-  f("sobre.titulo", "Título", "texto", "Rafael Tateishi, cuteleiro."),
+  f("sobre.sobretitulo", "Sobretítulo", "texto", "O cuteleiro"),
+  f("sobre.titulo", "Título", "texto", "Prazer, sou o Rafael."),
   // ponytail: citação vazia até o Rafael confirmar uma frase dele (COPY.md #5); o Sobre esconde o bloco vazio.
   f("sobre.citacao", "Citação", "textoLongo", ""),
   f(
     "sobre.texto1",
     "Parágrafo 1",
     "textoLongo",
-    "Forjo facas à mão desde 2017: facas de churrasco e facas de cozinha de inspiração japonesa, com o mesmo rigor de geometria, equilíbrio e fio. Cada peça sai da oficina em Sorocaba (SP) uma de cada vez.",
+    "Comecei a forjar em 2017 e nunca mais parei. Faço facas de churrasco e facas de cozinha no estilo japonês, e levo o mesmo cuidado para as duas: geometria certa, equilíbrio na mão e um fio que dura. Trabalho na minha oficina em Sorocaba (SP), uma faca de cada vez.",
   ),
   f("sobre.link", "Link — conheça o cuteleiro", "link", "/cuteleiro"),
-  f("sobre.link.texto", "Texto do link", "texto", "Conheça o cuteleiro"),
+  f("sobre.link.texto", "Texto do link", "texto", "Mais sobre mim e a oficina"),
   f("sobre.assinatura", "Assinatura — nome", "texto", "Rafael Tateishi"),
-  f("sobre.cargo", "Assinatura — cargo", "texto", "Cuteleiro, fundador"),
+  f("sobre.cargo", "Assinatura — cargo", "texto", "Cuteleiro"),
 ];
 
 const FOTOS = [
@@ -173,7 +173,7 @@ const galeria: FieldDef[] = [
     "galeria.texto",
     "Texto",
     "textoLongo",
-    "Algumas facas que já foram para novas cozinhas e churrasqueiras. No portfólio, cada uma tem a sua história.",
+    "Algumas facas que já saíram daqui para a cozinha e a churrasqueira de outras pessoas. No portfólio eu conto a história de cada uma.",
   ),
   ...FOTOS.flatMap(([arquivo, texto], i) => {
     const label = i === 3 ? "Foto 4 (larga)" : `Foto ${i + 1}`;
@@ -188,33 +188,33 @@ const galeria: FieldDef[] = [
 
 const GUIA = [
   [
-    "Uma faca para tudo",
-    "Santoku",
-    "“Três virtudes” no nome: corta, pica e fatia legumes, carnes e peixes. Lâmina larga, ponta baixa. Ótima primeira faca.",
-    "165–180 mm",
-  ],
-  [
-    "Cozinho muito, gosto de precisão",
+    "Cozinho muito e gosto de precisão",
     "Gyuto",
-    "O nome quer dizer “faca de boi”: é a faca do chef no Japão. Perfil longo, aceita o movimento de balanço e cortes grandes.",
+    "É a faca de chef dos japoneses. Lâmina longa, que vai bem do picado fino ao corte grande. Se for para ter uma faca só, eu começaria por ela.",
     "210–240 mm",
   ],
   [
-    "Muito vegetal na tábua",
-    "Nakiri",
-    "“Cortador de verduras”: lâmina reta e retangular, em contato total com a tábua. Cortes limpos em folhas e raízes.",
-    "160–180 mm",
+    "Quero uma faca para o dia a dia",
+    "Bunka",
+    "Lâmina larga e ponta reta, angulada. Pica legume, corta carne e ainda ajuda a levar tudo da tábua para a panela.",
+    "165–180 mm",
   ],
   [
     "Trabalhos pequenos e detalhes",
     "Petty",
-    "Faca utilitária para frutas, ervas, descascar e acabamentos. A companheira da gyuto.",
+    "Pequena e leve, para fruta, erva, descascar e limpar uma peça. Faz par com a gyuto.",
     "120–150 mm",
   ],
   [
-    "Fogo, brasa e campo",
+    "Fatiar carne e peixe",
+    "Sujihiki",
+    "Lâmina longa e estreita, para atravessar a peça de uma vez, sem serrar. A fatia sai lisa e o suco fica na carne.",
+    "240–300 mm",
+  ],
+  [
+    "Fogo e brasa",
     "Churrasco",
-    "Facas de churrasco robustas para desossar, porcionar e servir. Aço tenaz, que aguenta o tranco da tábua.",
+    "Faca robusta para desossar, porcionar e servir. Faço com um aço que aguenta o tranco da tábua.",
     "150–250 mm",
   ],
 ];
@@ -224,7 +224,7 @@ const guia: FieldDef[] = [
     "guia.texto",
     "Texto",
     "textoLongo",
-    "Um guia rápido. Na dúvida, chame no WhatsApp: a gente conversa sobre como você cozinha.",
+    "Um guia rápido para ajudar. Se ficar na dúvida, me chama no WhatsApp e me conta como você cozinha, que eu te ajudo a escolher.",
   ),
   ...GUIA.flatMap(([pergunta, faca, texto, medida], i) => {
     const k = `guia.item${i + 1}`;
@@ -240,14 +240,14 @@ const guia: FieldDef[] = [
 
 const cta: FieldDef[] = [
   f("cta.sobretitulo", "Sobretítulo", "texto", "Sob encomenda"),
-  f("cta.titulo", "Título", "texto", "Uma faca desenhada para a sua mão."),
+  f("cta.titulo", "Título", "texto", "Vamos fazer a sua faca?"),
   f(
     "cta.texto",
     "Texto",
     "textoLongo",
-    "Escolha o perfil, o aço, o comprimento e o cabo. O Rafael conversa com você pelo WhatsApp do desenho à entrega.",
+    "Você escolhe o formato, o aço, o tamanho e o cabo. A gente conversa pelo WhatsApp desde o desenho até a faca chegar na sua casa.",
   ),
-  f("cta.item1", "Vantagem 1", "texto", "Conversa inicial sem custo"),
+  f("cta.item1", "Vantagem 1", "texto", "Orçamento sem compromisso"),
   f("cta.item2", "Vantagem 2", "texto", "Prazo combinado na conversa"),
   f("cta.item3", "Vantagem 3", "texto", "Envio para todo o Brasil"),
   ...btn(
@@ -297,6 +297,6 @@ export const homeDefinition: PageDefinition<HomeData> = {
   seo: {
     title: "Facas japonesas e de churrasco artesanais | R. Tateishi",
     description:
-      "Facas de cozinha de inspiração japonesa e de churrasco feitas uma a uma, à mão, por Rafael Tateishi. Peças prontas e sob encomenda.",
+      "Faço à mão, em Sorocaba (SP), facas de cozinha no estilo japonês e facas de churrasco. Peças prontas e sob encomenda, com envio para todo o Brasil.",
   },
 };

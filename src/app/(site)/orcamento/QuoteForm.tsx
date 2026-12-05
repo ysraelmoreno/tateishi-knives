@@ -275,8 +275,8 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
             <div aria-live="polite">
               <h2>Pedido recebido, {done.data.nome.split(" ")[0]}.</h2>
               <p>
-                Rafael responde por <b>{done.data.contato_pref}</b> com proposta e prazo. Confira o
-                resumo:
+                Vou te responder por <b>{done.data.contato_pref}</b> com a proposta e o prazo. Confere
+                o resumo:
               </p>
             </div>
           </div>
@@ -344,7 +344,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
 
         <fieldset className="step" hidden={step !== 0}>
           <legend>A faca</legend>
-          <p className="step-sub">Escolha o perfil e conte como ela vai ser usada.</p>
+          <p className="step-sub">Escolha o formato e me conta como você vai usar a faca.</p>
 
           <fieldset className="field" {...(errs.tipo ? { "aria-describedby": "e-tipo" } : {})}>
             <legend>Tipo de faca</legend>
@@ -395,7 +395,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
                     ？
                   </span>
                   <b>Não sei, me ajude</b>
-                  <small>Conte como cozinha e Rafael sugere o perfil</small>
+                  <small>Me conta como você cozinha que eu sugiro</small>
                 </span>
               </label>
             </div>
@@ -438,7 +438,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
                   <option key={a}>{a}</option>
                 ))}
               </select>
-              <p className="hint">Carbono: fio mais fácil, pede cuidado. Inox: menos manutenção.</p>
+              <p className="hint">Carbono pega fio fácil, mas pede cuidado. Inox dá menos trabalho.</p>
             </div>
           </div>
 
@@ -473,7 +473,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
         <fieldset className="step" hidden={step !== 1}>
           <legend>Orçamento e prazo</legend>
           <p className="step-sub">
-            Ajuda a propor algo que caiba no seu plano. Nada aqui é definitivo.
+            Assim consigo propor algo que caiba no seu bolso. Nada aqui é definitivo.
           </p>
 
           <fieldset className="field" {...(errs.faixa ? { "aria-describedby": "e-faixa" } : {})}>
@@ -508,7 +508,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
             <span className="lbl" id="fotosL">
               Fotos de referência <span className="opt">(opcional, até {QUOTE_PHOTOS_MAX})</span>
             </span>
-            <p className="hint">Facas que você gostou, cabos, gravações, o que ajudar a mostrar a ideia.</p>
+            <p className="hint">Facas que você curtiu, cabos, gravações. Qualquer coisa que me ajude a entender a ideia.</p>
             {fotos.length > 0 && (
               <ul className="fotos" aria-labelledby="fotosL">
                 {fotos.map((f, i) => (
@@ -563,7 +563,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
 
         <fieldset className="step" hidden={step !== 2}>
           <legend>Seu contato</legend>
-          <p className="step-sub">Para Rafael enviar a proposta. Sem spam, prometido.</p>
+          <p className="step-sub">É por aqui que eu te mando a proposta. Sem spam, prometo.</p>
 
           <div className="field">
             <label className="lbl" htmlFor="nome">

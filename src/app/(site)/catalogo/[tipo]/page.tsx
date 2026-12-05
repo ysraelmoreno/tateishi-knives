@@ -95,8 +95,8 @@ export default async function TypePage({ params }: Params) {
           </div>
         ) : (
           <p className="tipo-vazio">
-            Nenhuma faca {nome} pronta no
-            momento. Encomende a sua ou veja o <Link href="/catalogo">catálogo completo</Link>.
+            Não tenho nenhuma faca {nome} pronta agora. Posso fazer a sua sob encomenda, ou veja o{" "}
+            <Link href="/catalogo">catálogo completo</Link>.
           </p>
         )}
       </section>

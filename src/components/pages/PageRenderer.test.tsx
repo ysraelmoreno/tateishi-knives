@@ -132,14 +132,11 @@ describe("home", () => {
     const { container } = renderHome();
     const hrefs = (sel: string) =>
       [...container.querySelectorAll(sel)].map((a) => a.getAttribute("href"));
-    expect(hrefs(".cat")).toContain("/catalogo/gyuto");
-    expect(hrefs(".g-row")).toEqual([
-      "/catalogo/santoku",
-      "/catalogo/gyuto",
-      "/catalogo/nakiri",
-      "/catalogo/petty",
-      "/catalogo/churrasco",
-    ]);
+    // Só categorias que existem (0006 removeu santoku, nakiri, kiritsuke e campo: os links davam 404).
+    const reais = ["gyuto", "petty", "bunka", "sujihiki", "yanagiba", "churrasco"].map((s) => `/catalogo/${s}`);
+    expect(hrefs(".cat").filter((h) => h?.startsWith("/catalogo/"))).toEqual(["/catalogo/gyuto", "/catalogo/bunka", "/catalogo/churrasco"]);
+    expect(hrefs(".g-row")).toEqual(["/catalogo/gyuto", "/catalogo/bunka", "/catalogo/petty", "/catalogo/sujihiki", "/catalogo/churrasco"]);
+    for (const h of hrefs(".g-row")) expect(reais).toContain(h);
   });
 
   it("imagem do hero com width/height", () => {
