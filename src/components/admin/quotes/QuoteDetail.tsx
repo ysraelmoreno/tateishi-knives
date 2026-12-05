@@ -1,23 +1,21 @@
 import Link from "@/components/admin/Pending";
 import type { QuoteRow } from "@/lib/quotes/admin-repo";
 import { QUOTE_LABELS } from "@/lib/quotes/schema";
-import { digits, waLink } from "@/lib/whatsapp";
+import { waLink, withBrDdi } from "@/lib/whatsapp";
 import { quando, STATUS_LABEL } from "./labels";
 import { QuoteActions } from "./QuoteActions";
 import s from "./quotes.module.css";
 
 const WIDE = new Set(["personalizacao", "referencias", "mensagem"]);
 
-/** Número do cliente com DDI: o formulário grava "(11) 98765-4321", sem o 55. */
 function clienteWa(q: QuoteRow) {
-  const n = digits(q.whatsapp);
   const primeiro = q.nome.split(" ")[0];
   const msg =
     `Olá, ${primeiro}! Aqui é o Rafael, da R. Tateishi Cutelaria. Recebi seu pedido de orçamento de uma ${q.tipo || "faca"}` +
     (q.comprimento ? ` de ${q.comprimento}` : "") +
     (q.aco ? `, aço ${q.aco}` : "") +
     ". Obrigado pelo interesse! Posso te passar os detalhes e o valor por aqui?";
-  return waLink(n.length <= 11 ? `55${n}` : n, msg);
+  return waLink(withBrDdi(q.whatsapp), msg);
 }
 
 /** Detalhe do orçamento: os 16 campos em 2 colunas (QUOTE_LABELS), WhatsApp, situação e nota interna. */
