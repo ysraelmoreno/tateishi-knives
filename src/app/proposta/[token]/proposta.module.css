@@ -1,0 +1,243 @@
+/* Proposta pública (Washi): papel, tinta sumi, detalhe hanko. Não carrega globals.css do site. */
+:global(body) {
+  margin: 0;
+}
+.page {
+  min-height: 100vh;
+  background: var(--washi);
+  background-image: radial-gradient(rgba(26, 26, 26, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+  color: var(--sumi);
+  font: 400 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  padding: 24px 16px 48px;
+}
+.sheet {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 32px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--sumi);
+}
+.logo {
+  width: 84px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.num {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+.num b {
+  font: 600 34px/1.1 var(--serif);
+}
+.num small {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--hanko);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sumi-3);
+}
+h2.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--hanko);
+}
+.num .eyebrow {
+  margin: 0 0 6px;
+}
+.intro h1 {
+  font: 600 clamp(28px, 7vw, 40px) / 1.15 var(--serif);
+  margin: 0 0 12px;
+}
+.intro p {
+  margin: 0;
+  color: var(--sumi-2);
+  font-size: 17px;
+}
+.aviso,
+.ok {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--hanko);
+  color: var(--hanko);
+  font-weight: 600;
+}
+.ok {
+  border-color: var(--sumi);
+  background: var(--sumi);
+  color: var(--washi);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(26, 26, 26, 0.14);
+}
+.items li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 4px 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.14);
+}
+.n {
+  font: 400 15px/1.6 var(--serif);
+  color: var(--hanko);
+}
+.items h3 {
+  font: 600 19px/1.3 var(--serif);
+  margin: 0 0 6px;
+}
+.items dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+.items dl div {
+  display: flex;
+  gap: 6px;
+}
+.items dt {
+  color: var(--sumi-3);
+}
+.items dd {
+  margin: 0;
+  color: var(--sumi-2);
+}
+.items strong {
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+}
+@media (min-width: 560px) {
+  .items li {
+    grid-template-columns: 28px 1fr auto;
+  }
+  .items strong {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+.totais {
+  margin: 16px 0 0 auto;
+  max-width: 340px;
+  display: grid;
+}
+.totais div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+  color: var(--sumi-2);
+  font-size: 15px;
+}
+.totais dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.totais .total {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sumi);
+  color: var(--sumi);
+  align-items: baseline;
+}
+.totais .total dt {
+  font-weight: 700;
+}
+.totais .total dd {
+  font: 600 28px var(--serif);
+}
+.totais .sinal dd {
+  color: var(--hanko);
+  font-weight: 700;
+}
+
+.cond {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.cond dt {
+  font: 700 12px/1.3 var(--sans);
+  color: var(--sumi-3);
+}
+.cond dd {
+  margin: 2px 0 0;
+  white-space: pre-line;
+}
+
+.acts {
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .acts {
+    display: flex;
+  }
+}
+.btn,
+.wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  font: 600 13px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--sumi);
+  background: transparent;
+  color: var(--sumi);
+}
+.wa {
+  background: #1f6b43;
+  border-color: #1f6b43;
+  color: #fff;
+}
+.btn:focus-visible,
+.wa:focus-visible {
+  outline: 2px solid var(--hanko);
+  outline-offset: 3px;
+}
+
+.sign {
+  padding-top: 20px;
+  border-top: 1px solid rgba(26, 26, 26, 0.14);
+  display: grid;
+  gap: 6px;
+}
+.sign p {
+  margin: 0;
+  color: var(--sumi-2);
+}
+.sign b {
+  font: 600 22px var(--serif);
+}
+.sign small {
+  color: var(--sumi-3);
+  font-size: 12px;
+}

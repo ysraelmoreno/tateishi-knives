@@ -13,6 +13,17 @@ const nextConfig: NextConfig = {
   },
   // Orçamento com até 5 fotos de 1 MB (lib/quotes/photos.ts) + campos.
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
+  // Proposta pública (/proposta/<token>): fora do Google, sem cache e sem Referer (o token é a chave do link).
+  headers: async () => [
+    {
+      source: "/proposta/:path*",
+      headers: [
+        { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        { key: "Referrer-Policy", value: "no-referrer" },
+        { key: "Cache-Control", value: "private, no-store" },
+      ],
+    },
+  ],
   // T25: /catalogo?tipo=<Tipo> → 308 para a landing /catalogo/<slug>.
   redirects: async () => typeRedirects(),
 };
