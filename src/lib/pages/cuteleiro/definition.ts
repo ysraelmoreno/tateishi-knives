@@ -151,7 +151,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
             ["/fotos/forja.jpg", "Martelo batendo em aço incandescente", "O aço na forja"],
           ],
         ),
-        t("oficina.nota", "Nota", "Fotos ilustrativas de banco de imagens. Substituir por fotos da oficina real."),
+        t("oficina.nota", "Nota abaixo das fotos (vazia = escondida)", ""),
       ],
     },
     {
