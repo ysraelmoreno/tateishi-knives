@@ -1,5 +1,5 @@
 import type { QuoteRow } from "@/lib/quotes/admin-repo";
-import { centsToInput, parseBRL, type SinalTipo } from "./money";
+import { calcTotais, centsToInput, parseBRL, type SinalTipo } from "./money";
 import type { Proposal } from "./repo";
 import { addDays, type ProposalInput, todaySP } from "./schema";
 
@@ -147,5 +147,26 @@ export function toInput(f: ProposalForm): { input: ProposalInput; erros: Record<
       sinal,
     },
     erros,
+  };
+}
+
+/** Proposta montada a partir do formulário, para gerar o PDF no navegador (mesmos dados que acabaram de ser salvos). */
+export function localProposal(
+  input: ProposalInput,
+  meta: { id: string; numero: number; quoteId: string | null },
+): Proposal {
+  const agora = new Date().toISOString();
+  return {
+    ...input,
+    id: meta.id,
+    numero: meta.numero,
+    quote_id: meta.quoteId,
+    status: "rascunho",
+    total: calcTotais(input).total,
+    token: "",
+    enviada_em: null,
+    created_at: agora,
+    updated_at: agora,
+    locked: false,
   };
 }

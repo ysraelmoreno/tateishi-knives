@@ -4,7 +4,9 @@ import { first } from "@/lib/db";
 import { openTestEnv } from "@/test/d1";
 import { testQuotesKey } from "@/test/quotes-key";
 import { brl, calcTotais, parseBRL } from "./money";
-import { pdfSafe, proposalPdf } from "./pdf";
+import { readFileSync } from "node:fs";
+import { PDF_ASSET_FILES, type PdfAssets, pdfSafe, proposalPdf as gerar } from "./pdf";
+import { sendWithPdf } from "./send";
 import {
   countProposals,
   createProposal,
@@ -20,7 +22,13 @@ import {
   updateDraft,
 } from "./repo";
 import { addDays, isExpired, ProposalInputSchema, shownStatus, todaySP, type ProposalInput } from "./schema";
-import { proposalPdfBytes, proposalPdfKey } from "./storage";
+import { loadProposalPdf, PROPOSAL_PDF_MAX, proposalPdfKey, readProposalPdfUpload } from "./storage";
+
+// O gerador é puro: recebe fontes e logo em bytes (no painel, o navegador baixa de /pdf/).
+const assets = Object.fromEntries(
+  Object.entries(PDF_ASSET_FILES).map(([k, f]) => [k, new Uint8Array(readFileSync(`public/pdf/${f}`))]),
+) as PdfAssets;
+const proposalPdf = (p: Parameters<typeof gerar>[0], agora?: Date) => gerar(p, assets, agora);
 
 let t: Awaited<ReturnType<typeof openTestEnv>>;
 beforeAll(async () => {
@@ -226,17 +234,49 @@ describe("PDF", () => {
     expect(pdfSafe("ok 🔪 立石 ção")).toBe("ok   ção");
   });
 
-  it("enviada: guarda cifrado no R2 (fora de fotos/) e serve o mesmo arquivo depois", async () => {
+  it("o servidor não gera PDF: o código do Worker não importa o gerador", () => {
+    for (const f of ["storage.ts", "send.ts", "repo.ts"]) expect(readFileSync(`src/lib/proposals/${f}`, "utf8")).not.toMatch(/from "\.\/pdf"|pdf-lib/);
+  });
+});
+
+const pdfForm = (bytes: Uint8Array | string, name = "proposta.pdf") => {
+  const fd = new FormData();
+  fd.set("pdf", new File([bytes as BlobPart], name, { type: "application/pdf" }));
+  return fd;
+};
+
+describe("envio com o PDF do navegador", () => {
+  it("recusa sem arquivo, não-PDF e PDF grande demais", async () => {
+    expect(await readProposalPdfUpload(new FormData())).toMatchObject({ ok: false, status: 400 });
+    expect(await readProposalPdfUpload(pdfForm("<html>oi</html>"))).toMatchObject({ ok: false, status: 400 });
+    const grande = new Uint8Array(PROPOSAL_PDF_MAX + 1);
+    grande.set(new TextEncoder().encode("%PDF-1.7"));
+    expect(await readProposalPdfUpload(pdfForm(grande))).toMatchObject({ ok: false, status: 413 });
+    expect(await readProposalPdfUpload(pdfForm("%PDF-1.7 ok"))).toMatchObject({ ok: true });
+  });
+
+  it("guarda cifrado no R2 (fora de fotos/), marca enviada e o download devolve o mesmo arquivo", async () => {
     const key = await testQuotesKey();
     const { id } = await createProposal(t.db, key, input(), null);
-    await markSent(t.db, key, id);
     const p = (await getProposal(t.db, key, id))!;
-    const a = await proposalPdfBytes(t.env.MEDIA, key, p);
-    const obj = await t.env.MEDIA.get(proposalPdfKey(id));
+    const pdf = await proposalPdf(p);
+    expect(await sendWithPdf(t.db, t.env.MEDIA, key, id, pdfForm(pdf))).toEqual({ ok: true });
+    expect((await getProposal(t.db, key, id))?.status).toBe("enviada");
     expect(proposalPdfKey(id).startsWith("fotos/")).toBe(false);
-    const stored = new Uint8Array(await obj!.arrayBuffer());
+    const stored = new Uint8Array(await (await t.env.MEDIA.get(proposalPdfKey(id)))!.arrayBuffer());
     expect(new TextDecoder().decode(stored.slice(0, 5))).not.toBe("%PDF-");
-    const b = await proposalPdfBytes(t.env.MEDIA, key, p);
-    expect(b).toEqual(a);
+    expect(await loadProposalPdf(t.env.MEDIA, key, id)).toEqual(pdf);
+    // Reenviar quem já foi enviado: recusa.
+    expect(await sendWithPdf(t.db, t.env.MEDIA, key, id, pdfForm(pdf))).toMatchObject({ ok: false, status: 409 });
+  });
+
+  it("PDF inválido não muda nada; arquivo faltando → download null (rota responde 404)", async () => {
+    const key = await testQuotesKey();
+    const { id } = await createProposal(t.db, key, input(), null);
+    expect(await sendWithPdf(t.db, t.env.MEDIA, key, id, pdfForm("não é pdf"))).toMatchObject({ ok: false, status: 400 });
+    expect((await getProposal(t.db, key, id))?.status).toBe("rascunho");
+    await markSent(t.db, key, id); // enviada sem arquivo (ex.: R2 perdeu)
+    expect(await loadProposalPdf(t.env.MEDIA, key, id)).toBeNull();
+    expect(await sendWithPdf(t.db, t.env.MEDIA, key, crypto.randomUUID(), pdfForm("%PDF-1.7"))).toMatchObject({ status: 404 });
   });
 });

@@ -1,12 +1,12 @@
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, type PDFFont, type PDFImage, type PDFPage, rgb, setCharacterSpacing } from "pdf-lib";
 import { brl, calcTotais } from "./money";
-import * as A from "./pdf-assets";
 import type { Proposal } from "./repo";
 import { dataBR, numeroTxt, todaySP } from "./schema";
 
 // PDF da proposta com a identidade da Washi: papel washi, tinta sumi, detalhe hanko, logo 立石 (logo-tinta.png),
-// Shippori Mincho nos títulos e Manrope no texto (subset latino em pdf-assets.ts). pdf-lib é JS puro: roda no Worker.
+// Shippori Mincho nos títulos e Manrope no texto (subset latino, public/pdf/). Função pura: recebe as fontes e o logo
+// em bytes. Roda no NAVEGADOR do painel (pdf-browser.ts) e nos testes; nunca no Worker (CPU do plano Free).
 // Texto em primeira pessoa do Rafael (COPY.md §1).
 
 const C = {
@@ -31,7 +31,15 @@ const CHARS = new Set(
 export const pdfSafe = (s: string) =>
   [...s.normalize("NFC").replace(/\t/g, " ")].filter((c) => c === "\n" || CHARS.has(c)).join("");
 
-const bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+/** Fontes (TTF) e logo (PNG) do PDF, em bytes. */
+export type PdfAssets = { sans: Uint8Array; sansBold: Uint8Array; serif: Uint8Array; logo: Uint8Array };
+/** Arquivos em public/pdf/ (servidos em /pdf/…). */
+export const PDF_ASSET_FILES: Record<keyof PdfAssets, string> = {
+  sans: "Manrope-Regular.ttf",
+  sansBold: "Manrope-Bold.ttf",
+  serif: "ShipporiMincho-SemiBold.ttf",
+  logo: "logo.png",
+};
 
 type Fonts = { sans: PDFFont; bold: PDFFont; serif: PDFFont };
 
@@ -123,7 +131,7 @@ const SPECS: [keyof Proposal["itens"][number], string][] = [
 ];
 
 /** Gera o PDF (bytes começam com %PDF). `agora` = emissão impressa enquanto não foi enviada. */
-export async function proposalPdf(p: Proposal, agora = new Date()): Promise<Uint8Array> {
+export async function proposalPdf(p: Proposal, A: PdfAssets, agora = new Date()): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const titulo = `Proposta ${numeroTxt(p.numero)} — R. Tateishi`;
@@ -136,11 +144,11 @@ export async function proposalPdf(p: Proposal, agora = new Date()): Promise<Uint
   // Sem ligaduras/alternativas contextuais: o pdf-lib mede a largura sem elas e o texto saía com buracos ("ofi cina").
   const opts = { features: { liga: false, clig: false, calt: false, dlig: false } };
   const f: Fonts = {
-    sans: await doc.embedFont(bytes(A.sans), opts),
-    bold: await doc.embedFont(bytes(A.sansBold), opts),
-    serif: await doc.embedFont(bytes(A.serif), opts),
+    sans: await doc.embedFont(A.sans, opts),
+    bold: await doc.embedFont(A.sansBold, opts),
+    serif: await doc.embedFont(A.serif, opts),
   };
-  const logo: PDFImage = await doc.embedPng(bytes(A.logo));
+  const logo: PDFImage = await doc.embedPng(A.logo);
   const w = new Writer(doc, f);
   const t = calcTotais(p);
   // Data de Brasília (enviada às 22h do dia 4 é dia 4, não o dia 5 do UTC).
@@ -274,6 +282,3 @@ export async function proposalPdf(p: Proposal, agora = new Date()): Promise<Uint
 
   return doc.save();
 }
-
-/** Nome do arquivo para download: proposta-0007-r-tateishi.pdf */
-export const pdfFilename = (p: Pick<Proposal, "numero">) => `proposta-${String(p.numero).padStart(4, "0")}-r-tateishi.pdf`;
