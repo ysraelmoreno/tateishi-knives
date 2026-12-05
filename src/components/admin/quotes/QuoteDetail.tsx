@@ -1,4 +1,9 @@
 import Link from "@/components/admin/Pending";
+import { ProposalPill } from "@/components/admin/proposals/ProposalList";
+import ps from "@/components/admin/proposals/proposals.module.css";
+import { brl } from "@/lib/proposals/money";
+import type { ProposalListItem } from "@/lib/proposals/repo";
+import { numeroTxt, shownStatus } from "@/lib/proposals/schema";
 import type { QuoteRow } from "@/lib/quotes/admin-repo";
 import { QUOTE_LABELS } from "@/lib/quotes/schema";
 import { waLink, withBrDdi } from "@/lib/whatsapp";
@@ -19,7 +24,15 @@ function clienteWa(q: QuoteRow) {
 }
 
 /** Detalhe do orçamento: os 16 campos em 2 colunas (QUOTE_LABELS), WhatsApp, situação e nota interna. */
-export function QuoteDetail({ q, voltar }: { q: QuoteRow; voltar: string }) {
+export function QuoteDetail({
+  q,
+  voltar,
+  propostas = [],
+}: {
+  q: QuoteRow;
+  voltar: string;
+  propostas?: Omit<ProposalListItem, "nome">[];
+}) {
   const wa = clienteWa(q);
   return (
     <article className={s.qcard}>
@@ -77,6 +90,26 @@ export function QuoteDetail({ q, voltar }: { q: QuoteRow; voltar: string }) {
           </ul>
         </section>
       )}
+      <section className={ps.related} aria-label="Propostas deste pedido">
+        <h3>Propostas</h3>
+        {propostas.length > 0 && (
+          <ul>
+            {propostas.map((p) => (
+              <li key={p.id}>
+                <Link href={`/admin/propostas/${p.id}`}>
+                  <span>
+                    {numeroTxt(p.numero)} · {brl(p.total)}
+                  </span>
+                  <ProposalPill st={shownStatus(p)} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link className={ps.primary} href={`/admin/propostas/nova?orcamento=${q.id}`}>
+          Montar proposta
+        </Link>
+      </section>
       <QuoteActions key={q.id} id={q.id} status={q.status} nota={q.nota} wa={wa} />
     </article>
   );
