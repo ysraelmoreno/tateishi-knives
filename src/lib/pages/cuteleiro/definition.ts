@@ -33,7 +33,6 @@ export const cuteleiroDefinition: PageDefinition<null> = {
     "nome",
     "filosofia",
     "oficina",
-    "trajetoria",
     "materiais",
     "processo",
     "imprensa",
@@ -156,38 +155,11 @@ export const cuteleiroDefinition: PageDefinition<null> = {
       ],
     },
     {
-      id: "trajetoria",
-      label: "Linha do tempo",
-      Component: S.Trajetoria,
-      fields: [
-        t("trajetoria.numero", "Número", "伍 — 05"),
-        t("trajetoria.titulo", "Título", "Linha do tempo"),
-        tl("trajetoria.texto", "Texto", "Alguns marcos, de 2017 até hoje."),
-        ...items(
-          "trajetoria",
-          "Marco",
-          [
-            ["ano", "ano", "texto"],
-            ["titulo", "título", "texto"],
-            ["texto", "texto", "textoLongo"],
-          ],
-          // Marcos 2 a 4 vazios = escondidos (Trajetoria pula marco sem ano e título) até o Rafael confirmar (COPY.md #10).
-          [
-            ["2017", "A primeira forja", "Comecei a forjar facas à mão."],
-            ["", "", ""],
-            ["", "", ""],
-            ["", "", ""],
-            ["2026", "Hoje", "Lancei o site, com facas prontas e sob encomenda e envio para todo o Brasil."],
-          ],
-        ),
-      ],
-    },
-    {
       id: "materiais",
       label: "Aços e materiais",
       Component: S.Materiais,
       fields: [
-        t("materiais.numero", "Número", "陸 — 06"),
+        t("materiais.numero", "Número", "伍 — 05"),
         t("materiais.titulo", "Título", "Aços e materiais"),
         tl(
           "materiais.texto",
@@ -225,7 +197,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
       label: "O processo, em detalhe",
       Component: S.Processo,
       fields: [
-        t("processo.numero", "Número", "漆 — 07"),
+        t("processo.numero", "Número", "陸 — 06"),
         t("processo.titulo", "Título", "O processo, em detalhe"),
         tl(
           "processo.texto",
@@ -289,7 +261,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
       label: "Imprensa, eventos e feiras",
       Component: S.Imprensa,
       fields: [
-        t("imprensa.numero", "Número", "捌 — 08"),
+        t("imprensa.numero", "Número", "漆 — 07"),
         t("imprensa.titulo", "Título", "Imprensa, eventos e feiras"),
         tl("imprensa.texto", "Texto", "Onde já estive e onde vou estar."),
         ...items(

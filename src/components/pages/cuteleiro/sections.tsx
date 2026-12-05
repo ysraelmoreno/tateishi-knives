@@ -162,30 +162,6 @@ export function Oficina({ v }: P) {
   );
 }
 
-export function Trajetoria({ v }: P) {
-  return (
-    <section data-section="trajetoria" id="trajetoria" className="pt0" aria-labelledby="tl-t">
-      <div className="wrap">
-        <SecHead v={v} id="tl-t" prefix="trajetoria" />
-        <ol className="c-timeline">
-          {/* Marco sem ano nem título fica de fora (os de fábrica 2 a 4 vêm vazios até o Rafael confirmar). */}
-          {range(5)
-            .filter((n) => v(`trajetoria.${n}.ano`).trim() || v(`trajetoria.${n}.titulo`).trim())
-            .map((n) => (
-              <li className="rv" key={n}>
-                <time>{v(`trajetoria.${n}.ano`)}</time>
-                <div>
-                  <h3>{v(`trajetoria.${n}.titulo`)}</h3>
-                  <p>{v(`trajetoria.${n}.texto`)}</p>
-                </div>
-              </li>
-            ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 export function Materiais({ v }: P) {
   return (
     <section data-section="materiais" id="materiais" className="ruled" aria-labelledby="mat-t">

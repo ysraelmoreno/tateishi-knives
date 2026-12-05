@@ -40,15 +40,6 @@
 .c-oficina figcaption{position:absolute;left:12px;bottom:12px;background:var(--washi);font-size:11px;letter-spacing:.08em;padding:6px 9px}
 @media(min-width:900px){.c-oficina{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;height:560px}.c-oficina figure,.c-oficina .big{aspect-ratio:auto}.c-oficina .big{grid-column:auto;grid-row:span 2}}
 .c-nota{margin-top:16px;font-size:12px;color:var(--sumi-3)}
-.c-timeline{list-style:none;margin:0;padding:0;position:relative}
-.c-timeline::before{content:"";position:absolute;left:64px;top:8px;bottom:8px;width:1px;background:var(--line)}
-.c-timeline li{display:grid;grid-template-columns:64px 1fr;gap:32px;padding:20px 0;position:relative}
-.c-timeline li::after{content:"";position:absolute;left:60px;top:30px;width:9px;height:9px;border-radius:50%;background:var(--washi);border:1px solid var(--sumi)}
-.c-timeline li:last-child::after{background:var(--hanko);border-color:var(--hanko)}
-.c-timeline time{font:600 15px/1.6 var(--serif);color:var(--hanko);padding-top:4px}
-.c-timeline h3{font-size:22px}
-.c-timeline p{color:var(--sumi-2);margin-top:6px;max-width:52ch}
-@media(min-width:900px){.c-timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}.c-timeline::before{left:0;right:0;top:36px;bottom:auto;width:auto;height:1px}.c-timeline li{grid-template-columns:1fr;gap:28px;padding:0}.c-timeline li::after{left:0;top:32px}}
 .c-mat{display:grid;gap:28px}
 .c-mat article{border-top:1px solid var(--sumi);padding-top:20px}
 .c-mat h3{font-size:22px}
