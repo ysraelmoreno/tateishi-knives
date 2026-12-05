@@ -6,6 +6,12 @@ export type InterestOrigin = (typeof INTEREST_ORIGINS)[number];
 /** Só dígitos (DDI + DDD + número). */
 export const digits = (numero: string) => numero.replace(/\D/g, "");
 
+/** Celular do Brasil com DDI: o formulário de orçamento grava "(11) 98765-4321", sem o 55. */
+export function withBrDdi(numero: string): string {
+  const n = digits(numero);
+  return n.length <= 11 ? `55${n}` : n;
+}
+
 /** https://wa.me/<numero>[?text=<texto codificado>] */
 export function waLink(numero: string, texto?: string): string {
   const base = `https://wa.me/${digits(numero)}`;

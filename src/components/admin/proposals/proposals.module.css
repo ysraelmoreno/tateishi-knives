@@ -1,0 +1,416 @@
+/* Propostas do painel. Lista/abas/pílulas reaproveitam quotes.module.css; aqui o formulário e o detalhe. */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 720px;
+  margin-bottom: 16px;
+}
+.head h2 {
+  font: 600 22px/1.2 var(--serif);
+  margin: 0;
+}
+.head p {
+  margin: 4px 0 0;
+  color: var(--sumi-3);
+  font-size: 13px;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  padding-bottom: 88px; /* barra fixa */
+}
+.card {
+  display: grid;
+  gap: 16px;
+  padding: 18px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.card h2 {
+  font: 600 20px/1.2 var(--serif);
+  margin: 0;
+}
+.card p {
+  margin: 0;
+  color: var(--sumi-2);
+  font-size: 14px;
+}
+.f {
+  display: block;
+  min-width: 0;
+}
+.f > span:first-child,
+.flabel {
+  display: block;
+  font: 700 11px/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sumi-2);
+  margin-bottom: 8px;
+}
+.f em,
+.flabel em {
+  font-style: normal;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--sumi-3);
+}
+.in {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  border-radius: 0;
+  font: inherit;
+  font-size: 16px; /* sem zoom no iPhone */
+  color: inherit;
+}
+textarea.in {
+  resize: vertical;
+}
+.in:focus {
+  outline: none;
+  border-color: var(--sumi);
+  box-shadow: 0 0 0 1px var(--sumi);
+}
+.in[aria-invalid="true"] {
+  border-color: var(--hanko);
+}
+.err {
+  display: block;
+  margin-top: 6px;
+  color: var(--hanko);
+  font-size: 13px;
+  font-weight: 600;
+}
+.hint {
+  font-size: 13px;
+  color: var(--sumi-3);
+  align-self: center;
+}
+.pre {
+  position: relative;
+  display: block;
+}
+.pre i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 15px;
+  color: var(--sumi-3);
+  pointer-events: none;
+}
+.pre .in {
+  padding-left: 40px;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 520px) {
+  .grid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.item {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 14px 12px 16px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--sumi);
+  min-width: 0;
+}
+.item legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px;
+  font: 600 16px var(--serif);
+}
+
+.seg {
+  display: grid;
+  grid-auto-flow: column;
+  border: 1px solid var(--line-2);
+}
+.seg button,
+.chips button {
+  min-height: 48px;
+  min-width: 52px;
+  border: 0;
+  background: var(--paper);
+  font: 700 15px var(--sans);
+  color: inherit;
+  cursor: pointer;
+}
+.seg button + button {
+  border-left: 1px solid var(--line-2);
+}
+.seg button[aria-pressed="true"],
+.chips button[aria-pressed="true"] {
+  background: var(--sumi);
+  color: var(--washi);
+}
+.sinal {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.chips button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  font-size: 14px;
+}
+
+.resumo {
+  margin: 0;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.resumo > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.resumo dt {
+  color: var(--sumi-2);
+}
+.resumo dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.resumo .total {
+  font-size: 18px;
+}
+.resumo .total dd {
+  font: 600 22px var(--serif);
+}
+
+.primary,
+.ghost,
+.danger,
+.wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  font: 700 13px/1.1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  border: 1px solid var(--sumi);
+  background: var(--sumi);
+  color: var(--washi);
+  cursor: pointer;
+}
+.ghost {
+  background: var(--paper);
+  color: var(--sumi);
+}
+.danger {
+  background: var(--paper);
+  color: var(--hanko);
+  border-color: var(--hanko);
+}
+.wa {
+  background: #1f6b43;
+  border-color: #1f6b43;
+}
+.wa:hover {
+  background: #17553a;
+}
+.primary:disabled,
+.danger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.linkBtn {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--hanko);
+  font: 600 14px var(--sans);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.acts {
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 520px) {
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+.send {
+  border-color: var(--sumi);
+}
+
+/* Barra fixa: total à vista e Salvar, acima da barra de navegação do celular. */
+.bar {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bnav) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(26, 26, 26, 0.08);
+}
+.bar b {
+  display: block;
+  font: 600 20px/1.1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.bar small {
+  font-size: 12px;
+  color: var(--sumi-3);
+}
+.bar .primary {
+  min-width: 132px;
+}
+@media (min-width: 900px) {
+  .bar {
+    left: var(--side);
+    bottom: 0;
+    padding: 12px 32px;
+  }
+}
+
+/* Detalhe de proposta enviada */
+.link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.link input {
+  min-width: 0;
+  font-size: 14px;
+  color: var(--sumi-2);
+}
+.status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.items li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.items b {
+  font: 600 16px var(--serif);
+}
+.items span {
+  grid-column: 1;
+  font-size: 13px;
+  color: var(--sumi-2);
+}
+.items strong {
+  grid-row: 1;
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+}
+.related {
+  margin-top: 16px;
+}
+.related h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+.related ul {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.related li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* Pílulas de status das propostas (somam às de quotes.module.css .pill) */
+.rascunho {
+  border-style: dashed;
+  color: var(--sumi-2);
+}
+.enviada {
+  border-color: var(--sumi);
+}
+.aceita {
+  background: var(--sumi);
+  border-color: var(--sumi);
+  color: var(--washi);
+}
+.recusada {
+  color: var(--sumi-3);
+  border-color: var(--line);
+}
+.expirada {
+  color: var(--hanko);
+  border-color: var(--hanko);
+}
+
+.primary:focus-visible,
+.ghost:focus-visible,
+.danger:focus-visible,
+.wa:focus-visible,
+.linkBtn:focus-visible,
+.seg button:focus-visible,
+.chips button:focus-visible,
+.related li a:focus-visible {
+  outline: 2px solid var(--hanko);
+  outline-offset: 2px;
+}

@@ -8,6 +8,7 @@ const ICONS = {
   inicio: "M3 11 12 4l9 7v9h-6v-6H9v6H3z",
   catalogo: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   orcamentos: "M3 13h5l1 3h6l1-3h5M3 13l3-8h12l3 8v6H3z",
+  propostas: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5",
   pagina: "M3 4h18v16H3zM3 9h18M9 9v11",
 };
 
@@ -15,6 +16,7 @@ export const NAV = [
   { href: "/admin", label: "Início", icon: ICONS.inicio },
   { href: "/admin/catalogo", label: "Catálogo", icon: ICONS.catalogo },
   { href: "/admin/orcamentos", label: "Orçamentos", icon: ICONS.orcamentos },
+  { href: "/admin/propostas", label: "Propostas", icon: ICONS.propostas },
   { href: "/admin/pagina", label: "Página", icon: ICONS.pagina },
 ] as const;
 
