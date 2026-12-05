@@ -3,7 +3,7 @@ import { PDFDocument, type PDFFont, type PDFImage, type PDFPage, rgb, setCharact
 import { brl, calcTotais } from "./money";
 import * as A from "./pdf-assets";
 import type { Proposal } from "./repo";
-import { dataBR, numeroTxt } from "./schema";
+import { dataBR, numeroTxt, todaySP } from "./schema";
 
 // PDF da proposta com a identidade da Washi: papel washi, tinta sumi, detalhe hanko, logo 立石 (logo-tinta.png),
 // Shippori Mincho nos títulos e Manrope no texto (subset latino em pdf-assets.ts). pdf-lib é JS puro: roda no Worker.
@@ -122,8 +122,8 @@ const SPECS: [keyof Proposal["itens"][number], string][] = [
   ["gravacao", "Gravação"],
 ];
 
-/** Gera o PDF (bytes começam com %PDF). `hoje` = data impressa como emissão quando ainda não foi enviada. */
-export async function proposalPdf(p: Proposal, hoje = new Date().toISOString()): Promise<Uint8Array> {
+/** Gera o PDF (bytes começam com %PDF). `agora` = emissão impressa enquanto não foi enviada. */
+export async function proposalPdf(p: Proposal, agora = new Date()): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const titulo = `Proposta ${numeroTxt(p.numero)} — R. Tateishi`;
@@ -143,7 +143,8 @@ export async function proposalPdf(p: Proposal, hoje = new Date().toISOString()):
   const logo: PDFImage = await doc.embedPng(bytes(A.logo));
   const w = new Writer(doc, f);
   const t = calcTotais(p);
-  const emissao = dataBR((p.enviada_em ?? hoje).slice(0, 10));
+  // Data de Brasília (enviada às 22h do dia 4 é dia 4, não o dia 5 do UTC).
+  const emissao = dataBR(todaySP(p.enviada_em ? new Date(p.enviada_em) : agora));
 
   // Cabeçalho: logo à esquerda, número e datas à direita.
   const lw = 66;

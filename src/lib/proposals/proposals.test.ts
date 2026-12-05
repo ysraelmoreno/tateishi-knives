@@ -197,6 +197,14 @@ describe("PDF", () => {
     if (process.env.PROPOSTA_PDF_OUT) (await import("node:fs")).writeFileSync(process.env.PROPOSTA_PDF_OUT, pdf);
   });
 
+  it("data de emissão em Brasília (22h do dia 4 não vira dia 5)", async () => {
+    const key = await testQuotesKey();
+    const { id } = await createProposal(t.db, key, input(), null);
+    const p = (await getProposal(t.db, key, id))!;
+    const { text } = await pdfText(await proposalPdf({ ...p, enviada_em: "2026-12-05T00:50:00.000Z" }));
+    expect(text).toContain("Feita em 04/12/2026");
+  });
+
   it("quebra página com muitas facas e ignora caracteres que a fonte não tem", async () => {
     const key = await testQuotesKey();
     const muitas = Array.from({ length: 10 }, (_, i) => ({
