@@ -13,7 +13,8 @@ import {
   type HomeValue,
 } from "@/lib/home/types";
 import { isBlockType, TIPOS, videoEmbed, type BlockField, type FieldType } from "./blocks";
-import { FORBIDDEN_KEY_RE, sanitizeStyles } from "./styles";
+import { childIds, MAX_FILHOS, repairTree, treeErrors } from "./layout";
+import { cssValue, FORBIDDEN_KEY_RE, sanitizeStyles } from "./styles";
 
 export const PAGE_IDS = ["home", "catalogo", "portfolio", "cuteleiro"] as const;
 export const PageIdSchema = z.enum(PAGE_IDS);
@@ -22,7 +23,7 @@ export type PageId = z.infer<typeof PageIdSchema>;
 /** Tamanho máximo do JSON de uma página (bytes UTF-8). */
 export const MAX_PAGE_BYTES = 256 * 1024;
 const MAX_IDS = 200; // ordem / ocultas
-const MAX_BLOCKS = 100;
+export const MAX_BLOCKS = 100;
 const MAX_LIST = 50; // listas em `valores` de seções (as de bloco usam o máximo do tipo)
 const MAX_INDEX = 99; // índice numérico em keys de bloco (`b-x.fotos.3.imagem`)
 
@@ -56,7 +57,13 @@ const KeySchema = z
   .refine((k) => !FORBIDDEN_KEY_RE.test(k));
 const ListItemSchema = z.record(KeySchema, z.string());
 const ValueSchema = z.union([z.string(), z.array(ListItemSchema)]);
-const DeclsSchema = z.record(z.string(), z.string());
+/** Declarações CSS: só propriedade e valor da lista branca (styles.ts). */
+const DeclsSchema = z
+  .record(z.string(), z.string())
+  .refine(
+    (d) => Object.entries(d).every(([p, v]) => cssValue(p, v) !== null),
+    "estilo fora da lista branca",
+  );
 
 export const PageContentSchema = z
   .object({
@@ -75,12 +82,23 @@ export const PageContentSchema = z
             id: z.string().regex(BLOCK_ID_RE),
             tipo: z.string().refine(isBlockType),
             campos: z.record(KeySchema, ValueSchema),
+            filhos: z.array(z.string().regex(BLOCK_ID_RE)).max(MAX_FILHOS).optional(),
           })
           .strict(),
       )
       .max(MAX_BLOCKS),
   })
-  .strict();
+  .strict()
+  .superRefine((c, ctx) => {
+    // Aninhamento (layout.ts): tipos que cada contêiner aceita, profundidade, filhos por contêiner.
+    for (const message of treeErrors(c.blocos))
+      ctx.addIssue({ code: "custom", path: ["blocos"], message });
+    const filhos = childIds(c.blocos);
+    c.ordem.forEach((id, i) => {
+      if (filhos.has(id))
+        ctx.addIssue({ code: "custom", path: ["ordem", i], message: "filho na ordem" });
+    });
+  });
 
 // ---------- sanitize ----------
 export type SanitizeOptions = {
@@ -214,7 +232,12 @@ function sanitizeBlock(
     descartados.push(`blocos[${i}]`); // cópia sem seção de origem válida não renderiza
     return null;
   }
-  return { id: raw.id as string, tipo, campos };
+  return {
+    id: raw.id as string,
+    tipo,
+    campos,
+    ...(Array.isArray(raw.filhos) && { filhos: raw.filhos as string[] }),
+  };
 }
 
 /**
@@ -252,6 +275,16 @@ export function sanitizePage(input: unknown, opts: SanitizeOptions = {}): Saniti
         id: b.id,
         tipo: b.tipo,
         campos: isObj(b.campos) ? structuredClone(b.campos) : {},
+        // Filhos de layout: só lista de ids; quem vale (tipo, pai único, profundidade) é o repairTree.
+        ...(b.filhos !== undefined && {
+          filhos: Array.isArray(b.filhos)
+            ? b.filhos.filter(
+                (f, j) =>
+                  (typeof f === "string" && BLOCK_ID_RE.test(f)) ||
+                  !descartados.push(`blocos[${i}].filhos[${j}]`),
+              )
+            : (descartados.push(`blocos[${i}].filhos`), []),
+        }),
       });
     } else descartados.push(`blocos[${i}]`);
   });
@@ -298,14 +331,21 @@ export function sanitizePage(input: unknown, opts: SanitizeOptions = {}): Saniti
     else valores[key] = limpo;
   }
 
-  const blocos = brutos
-    .map((b, i) => sanitizeBlock(b, i, opts, descartados))
-    .filter((b): b is HomeBlock => b !== null);
+  const blocos = repairTree(
+    brutos
+      .map((b, i) => sanitizeBlock(b, i, opts, descartados))
+      .filter((b): b is HomeBlock => b !== null),
+    descartados,
+  );
+  // Filho é desenhado dentro do pai: não entra na ordem da página.
+  const filhos = childIds(blocos);
 
   return {
     content: {
       versao: 2,
-      ordem: idList(input.ordem, "ordem", descartados),
+      ordem: idList(input.ordem, "ordem", descartados).filter(
+        (id) => !filhos.has(id) || !descartados.push(`ordem.${id}`),
+      ),
       ocultas: idList(input.ocultas, "ocultas", descartados),
       valores,
       estilos: sanitizeStyles(input.estilos, descartados),

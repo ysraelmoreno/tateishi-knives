@@ -118,3 +118,62 @@
   outline: 2px solid var(--hanko);
   outline-offset: 2px;
 }
+.tabs button[aria-checked="true"] {
+  background: var(--sumi);
+  color: var(--washi);
+}
+.kids {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kids li {
+  display: flex;
+  gap: 4px;
+}
+.kid {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  background: var(--washi);
+  color: var(--sumi);
+  font: 500 13px var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.prontos {
+  display: grid;
+  gap: 6px;
+}
+.pronto {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--line-2);
+  background: var(--washi);
+  color: var(--sumi);
+  text-align: left;
+  cursor: pointer;
+}
+.pronto span {
+  grid-row: span 2;
+  font: 20px var(--serif);
+  color: var(--hanko);
+  text-align: center;
+}
+.pronto b {
+  font: 600 14px var(--sans);
+}
+.pronto small {
+  font: 12px/1.4 var(--sans);
+  color: var(--sumi-3);
+}
+.pronto:hover,
+.kid:hover {
+  border-color: var(--sumi);
+}

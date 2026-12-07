@@ -108,6 +108,10 @@ describe("blocks", () => {
       "video",
       "espaco",
       "divisor",
+      "secao",
+      "linha",
+      "colunas",
+      "coluna",
       "copia",
     ]);
     const copia = tiposDeBloco(["hero", "cta"]).find((t) => t.tipo === "copia");

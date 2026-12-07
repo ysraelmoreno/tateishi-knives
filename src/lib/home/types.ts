@@ -19,6 +19,8 @@ export type HomeBlock = {
   id: string; // BLOCK_ID_RE
   tipo: string; // um dos tipos de blocks.ts
   campos: Record<string, HomeValue>;
+  /** Só em blocos de layout (secao, linha, colunas, coluna): ids dos blocos de dentro, na ordem. */
+  filhos?: string[];
 };
 
 export type HomeContent = {

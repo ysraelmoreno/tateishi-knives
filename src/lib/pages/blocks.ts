@@ -1,6 +1,7 @@
 // Tipos de bloco do page builder: porte de TIPOS/videoEmbed/tiposDeBloco do RT_HOME v2
 // (docs/pages/opcao-2-washi/index.html). Fotos de fábrica apontam para /fotos/ (seed em public/fotos).
 import type { HomeBlock, HomeValue } from "@/lib/home/types";
+import { PROPORCOES } from "./layout";
 
 export type FieldType = "texto" | "textoLongo" | "link" | "imagem" | "opcao" | "lista";
 
@@ -127,6 +128,50 @@ export const TIPOS: Record<string, BlockType> = {
   },
   espaco: { label: "Espaço", icone: "↕", campos: [F_("altura", "Altura (px)", "texto", "64")] },
   divisor: { label: "Divisor", icone: "—", campos: [] },
+  // Layout (lib/pages/layout.ts): contêm outros blocos em `filhos`. Opções só de lista fechada (viram
+  // data-atributos no render); estilo livre continua só pela lista branca de styles.ts.
+  secao: {
+    label: "Seção",
+    icone: "▭",
+    campos: [
+      F_("fundo", "Fundo", "opcao", "claro", { opcoes: ["claro", "papel", "escuro"] }),
+      F_("espacamento", "Espaço em cima e embaixo", "opcao", "médio", {
+        opcoes: ["pequeno", "médio", "grande"],
+      }),
+      F_("alinhar", "Alinhar o texto", "opcao", "esquerda", { opcoes: ["esquerda", "centro"] }),
+    ],
+  },
+  linha: {
+    label: "Linha",
+    icone: "⇹",
+    campos: [
+      F_("distribuir", "Distribuir", "opcao", "início", {
+        opcoes: ["início", "centro", "fim", "espalhado"],
+      }),
+      F_("alinhar", "Alinhar na vertical", "opcao", "centro", {
+        opcoes: ["topo", "centro", "base"],
+      }),
+      F_("espaco", "Espaço entre itens", "opcao", "médio", {
+        opcoes: ["pequeno", "médio", "grande"],
+      }),
+    ],
+  },
+  colunas: {
+    label: "Colunas",
+    icone: "▥",
+    campos: [
+      F_("proporcao", "Colunas e proporção", "opcao", "1:1", { opcoes: Object.keys(PROPORCOES) }),
+      F_("alinhar", "Alinhar na vertical", "opcao", "topo", { opcoes: ["topo", "centro", "base"] }),
+      F_("espaco", "Espaço entre colunas", "opcao", "médio", {
+        opcoes: ["pequeno", "médio", "grande"],
+      }),
+    ],
+  },
+  coluna: {
+    label: "Coluna",
+    icone: "▯",
+    campos: [F_("fundo", "Fundo", "opcao", "nenhum", { opcoes: ["nenhum", "papel", "escuro"] })],
+  },
   copia: {
     label: "Cópia de seção",
     icone: "⧉",
@@ -159,11 +204,13 @@ export function blockValue(b: HomeBlock, key: string): HomeValue {
 
 /** Biblioteca de blocos para o editor; `secoes` = opções da "cópia de seção" (seções da página). */
 export const tiposDeBloco = (secoes: readonly string[]) =>
-  Object.entries(TIPOS).map(([tipo, t]) => ({
-    tipo,
-    label: t.label,
-    icone: t.icone,
-    campos: structuredClone(t.campos).map((c) =>
-      tipo === "copia" ? { ...c, opcoes: [...secoes] } : c,
-    ),
-  }));
+  Object.entries(TIPOS)
+    .filter(([tipo]) => tipo !== "coluna") // coluna nasce e some junto com o bloco Colunas
+    .map(([tipo, t]) => ({
+      tipo,
+      label: t.label,
+      icone: t.icone,
+      campos: structuredClone(t.campos).map((c) =>
+        tipo === "copia" ? { ...c, opcoes: [...secoes] } : c,
+      ),
+    }));

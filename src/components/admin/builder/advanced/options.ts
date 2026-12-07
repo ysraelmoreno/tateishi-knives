@@ -1,12 +1,7 @@
 // Modo Avançado (T21): funções puras sobre o HomeContent v2 (estilos por tela, blocos). Sem React.
-import {
-  BLOCK_ID_RE,
-  KEY_RE,
-  type Breakpoint,
-  type HomeContent,
-  type HomeValue,
-} from "@/lib/home/types";
-import { isBlockType, TIPOS } from "@/lib/pages/blocks";
+import { KEY_RE, type Breakpoint, type HomeContent, type HomeValue } from "@/lib/home/types";
+import { isBlockType } from "@/lib/pages/blocks";
+import { insertTree, setProporcao } from "@/lib/pages/layout-edit";
 import { cssValue, FONT_NAMES, FORBIDDEN_KEY_RE, STYLE_PROPS } from "@/lib/pages/styles";
 
 export type StyleControl = { prop: string; label: string; opcoes?: string[] };
@@ -86,37 +81,22 @@ export function applyStyle(
   return { ...content, estilos };
 }
 
-function newBlockId(content: HomeContent): string {
-  const usados = new Set(content.blocos.map((b) => b.id));
-  for (;;) {
-    const id = `b-${crypto.randomUUID().slice(0, 8)}`;
-    if (!usados.has(id) && BLOCK_ID_RE.test(id)) return id;
-  }
-}
-
 /**
- * Bloco novo com os campos de fábrica do tipo, logo depois de `depoisDe` na ordem (ou no fim).
- * Campos vazios de fábrica ficam de fora (o render usa o padrão; link vazio não passaria no sanitize).
- * Cópia de seção: origem = 1ª de `secoes` (as da página), se dada.
+ * Bloco novo com os campos de fábrica do tipo, logo depois de `depoisDe` (no mesmo contêiner, se ele aceitar)
+ * ou no fim; com `dentro`, no fim desse contêiner. Colunas já nascem com uma Coluna por fração.
+ * Cópia de seção: origem = 1ª de `secoes` (as da página), se dada. Não coube → `content` igual.
  */
 export function insertBlock(
   content: HomeContent,
   tipo: string,
   depoisDe?: string,
   secoes?: readonly string[],
+  dentro?: string,
 ): HomeContent {
   if (!isBlockType(tipo)) return content;
-  const id = newBlockId(content);
   const campos: Record<string, HomeValue> = {};
-  for (const c of TIPOS[tipo].campos)
-    if (c.padrao !== "") campos[c.key] = structuredClone(c.padrao);
   if (tipo === "copia" && secoes?.length) campos.origem = secoes[0];
-  const i = depoisDe ? content.ordem.indexOf(depoisDe) : -1;
-  const ordem =
-    i < 0
-      ? [...content.ordem, id]
-      : [...content.ordem.slice(0, i + 1), id, ...content.ordem.slice(i + 1)];
-  return { ...content, ordem, blocos: [...content.blocos, { id, tipo, campos }] };
+  return insertTree(content, { tipo, campos }, { depoisDe, dentro })?.content ?? content;
 }
 
 /** Grava um campo do bloco (`campo` de 1º nível). Bloco inexistente → `content` igual. */
@@ -126,7 +106,10 @@ export function setBlockField(
   campo: string,
   value: HomeValue,
 ): HomeContent {
-  if (!content.blocos.some((b) => b.id === id)) return content;
+  const b = content.blocos.find((x) => x.id === id);
+  if (!b) return content;
+  if (b.tipo === "colunas" && campo === "proporcao" && typeof value === "string")
+    return setProporcao(content, id, value);
   return {
     ...content,
     blocos: content.blocos.map((b) =>

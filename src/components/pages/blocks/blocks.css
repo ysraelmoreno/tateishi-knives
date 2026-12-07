@@ -24,3 +24,32 @@
 .blk-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .blk-hr{border:0;border-top:1px solid var(--line);margin:0}
 [data-page]>[data-bloco="copia"]>section{padding-block:clamp(72px,11vw,140px)}
+/* Layout (Seção, Linha, Colunas, Coluna): opções do tipo viram data-atributos; celular empilha tudo. */
+[data-page]>section.blk-linha-sec,[data-page]>section.blk-colunas-sec{padding-block:clamp(32px,5vw,56px)}
+.blk-secao[data-esp="pequeno"]{padding-block:clamp(24px,4vw,40px)}
+.blk-secao[data-esp="grande"]{padding-block:clamp(72px,11vw,140px)}
+.blk-secao[data-fundo="papel"],.blk-col[data-fundo="papel"]{background:var(--paper)}
+.blk-secao[data-fundo="escuro"],.blk-col[data-fundo="escuro"]{background:var(--sumi);color:var(--washi)}
+.blk-secao[data-fundo="escuro"] .blk-p,.blk-col[data-fundo="escuro"] .blk-p,.blk-secao[data-fundo="escuro"] .blk-fig figcaption{color:var(--washi)}
+.blk-secao[data-alinhar="centro"]{text-align:center}
+.blk-secao[data-alinhar="centro"] .blk-p,.blk-secao[data-alinhar="centro"] .blk-quote{margin-inline:auto}
+.blk-secao[data-alinhar="centro"] .blk-cta{justify-items:center}
+.blk-stack{display:grid;gap:clamp(24px,4vw,40px)}
+.blk-colunas{display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:clamp(20px,3vw,40px)}
+.blk-linha{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(16px,2.4vw,28px)}
+.blk-linha>*{flex:1 1 220px}
+.blk-linha[data-distribuir="centro"]{justify-content:center}
+.blk-linha[data-distribuir="fim"]{justify-content:flex-end}
+.blk-linha[data-distribuir="espalhado"]{justify-content:space-between}
+[data-alinhar="topo"]:is(.blk-linha,.blk-colunas){align-items:start}
+[data-alinhar="centro"]:is(.blk-linha,.blk-colunas){align-items:center}
+[data-alinhar="base"]:is(.blk-linha,.blk-colunas){align-items:end}
+[data-espaco="pequeno"]:is(.blk-linha,.blk-colunas){gap:12px}
+[data-espaco="grande"]:is(.blk-linha,.blk-colunas){gap:clamp(32px,5vw,72px)}
+.blk-col{display:grid;gap:20px;align-content:start;min-width:0}
+.blk-col[data-fundo]:not([data-fundo="nenhum"]){padding:clamp(20px,3vw,32px)}
+.blk-col .blk-t,.blk-secao .blk-box .blk-t{font-size:clamp(22px,2.6vw,30px);margin-bottom:12px}
+@media(max-width:640px){.blk-colunas{grid-template-columns:1fr}.blk-linha{flex-direction:column;align-items:stretch}}
+/* Modo de edição: contêiner vazio aparece (dá para clicar e adicionar dentro). */
+.rt-edit .blk-col:empty,.rt-edit .blk-stack:empty,.rt-edit .blk-linha:empty{min-height:96px;outline:1px dashed var(--line-2,#bbb);display:grid;place-items:center}
+.rt-edit .blk-col:empty::before,.rt-edit .blk-stack:empty::before,.rt-edit .blk-linha:empty::before{content:"Vazio: selecione e adicione um bloco aqui dentro";font:13px var(--sans);color:var(--sumi-3,#777)}
