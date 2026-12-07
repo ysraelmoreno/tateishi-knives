@@ -1,8 +1,11 @@
 import Image from "next/image";
 import { TextLines } from "@/components/pages/PageRenderer";
 import type { SectionProps } from "@/lib/pages/definition";
+import type { HomeData } from "@/lib/pages/home/definition";
+import { PRAZO_PADRAO, prazoCurto } from "@/lib/prazo";
 
-export function Hero({ v }: SectionProps) {
+export function Hero({ v, data }: SectionProps<HomeData>) {
+  const prazo = data?.prazo ?? prazoCurto(PRAZO_PADRAO);
   return (
     <section className="hero" data-section="hero" aria-labelledby="hero-t">
       <span className="brush" aria-hidden="true" />
@@ -36,7 +39,7 @@ export function Hero({ v }: SectionProps) {
           <div className="hero-meta">
             {[1, 2, 3].map((n) => (
               <div key={n}>
-                <b>{v(`hero.numero${n}`)}</b>
+                <b>{v(`hero.numero${n}`).replaceAll("{prazo}", prazo)}</b>
                 <span>{v(`hero.numero${n}.legenda`)}</span>
               </div>
             ))}

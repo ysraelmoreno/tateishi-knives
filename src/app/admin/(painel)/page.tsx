@@ -2,7 +2,8 @@ import Link from "@/components/admin/Pending";
 import { getDashboard } from "@/lib/admin/dashboard";
 import { quotesKey } from "@/lib/quotes/key";
 import { getDb } from "@/lib/env";
-import { getWhatsapp, WHATSAPP_FALLBACK } from "@/lib/settings";
+import { getPrazo, getWhatsapp, WHATSAPP_FALLBACK } from "@/lib/settings";
+import { PrazoForm } from "./PrazoForm";
 import { WhatsappForm } from "./WhatsappForm";
 import s from "./inicio.module.css";
 
@@ -25,7 +26,7 @@ const quando = (iso: string) =>
 
 export default async function InicioPage() {
   const db = getDb();
-  const [d, whatsapp] = await Promise.all([getDashboard(db, await quotesKey()), getWhatsapp(db)]);
+  const [d, whatsapp, prazo] = await Promise.all([getDashboard(db, await quotesKey()), getWhatsapp(db), getPrazo(db)]);
   const now = new Date();
   const totalInteresses = d.interessesPorOrigem.reduce((a, o) => a + o.total, 0);
   return (
@@ -130,6 +131,13 @@ export default async function InicioPage() {
               <h2 className={s.h2}>WhatsApp da oficina</h2>
             </div>
             <WhatsappForm atual={whatsapp === WHATSAPP_FALLBACK ? "" : whatsapp} />
+          </section>
+
+          <section>
+            <div className={s.sechead}>
+              <h2 className={s.h2}>Prazo das encomendas</h2>
+            </div>
+            <PrazoForm min={prazo.min} max={prazo.max} />
           </section>
         </div>
       </div>

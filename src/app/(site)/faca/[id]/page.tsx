@@ -24,6 +24,7 @@ import { getKnife, listCatalog, listPortfolio } from "@/lib/catalog/queries";
 import type { Knife } from "@/lib/catalog/schema";
 import { product } from "@/lib/seo/jsonld";
 import { knifeDescription, knifeTitle, pageMetadata, SITE_URL } from "@/lib/seo/meta";
+import { getPrazo, prazoTexto } from "@/lib/settings";
 import { interestHref } from "@/lib/whatsapp";
 import "@/components/catalog/catalog.css";
 
@@ -67,7 +68,8 @@ export default async function KnifePage({ params }: Params) {
   const d = await db();
   const k = await getKnife(d, (await params).id);
   if (!k) notFound();
-  const rel = related(k, await listCatalog(d));
+  const [catalogo, prazo] = await Promise.all([listCatalog(d), getPrazo(d)]);
+  const rel = related(k, catalogo);
 
   const sold = k.status === "vendida";
   const fotos = k.fotos;
@@ -118,7 +120,7 @@ export default async function KnifePage({ params }: Params) {
             </div>
             {k.status === "encomenda" && (
               <p className="prazo">
-                Faço sob encomenda. Leva em média de 30 a 60 dias, e a gente combina no orçamento.
+                Faço sob encomenda. Leva em média {prazoTexto(prazo)}, e a gente combina no orçamento.
               </p>
             )}
             {k.status === "disponivel" && (

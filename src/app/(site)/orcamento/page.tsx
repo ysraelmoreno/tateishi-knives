@@ -2,16 +2,21 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { photoUrl } from "@/components/catalog/format";
 import { listCategorias, tipoEfetivo } from "@/lib/catalog/categorias";
 import { pageMetadata } from "@/lib/seo/meta";
+import { getPrazo, prazoTexto } from "@/lib/settings";
 import { OrderGrid } from "./OrderGrid";
 import "./orcamento.css";
 
 // Canonical sempre "/orcamento" (?faca= é lido no cliente; a página continua estática). SEO.md §4.2.
-export const metadata = pageMetadata({
-  title: "Faca artesanal sob encomenda: peça um orçamento",
-  description:
-    "Me conta a faca que você quer: formato, aço, tamanho, cabo e gravação. O orçamento não custa nada e hoje entrego em 30 a 60 dias.",
-  path: "/orcamento",
-});
+// Prazo médio vem do painel (settings 'prazo'); salvar revalida o site.
+export async function generateMetadata() {
+  const { env } = await getCloudflareContext({ async: true });
+  const prazo = prazoTexto(await getPrazo(env.DB));
+  return pageMetadata({
+    title: "Faca artesanal sob encomenda: peça um orçamento",
+    description: `Me conta a faca que você quer: formato, aço, tamanho, cabo e gravação. O orçamento não custa nada e hoje entrego em ${prazo}.`,
+    path: "/orcamento",
+  });
+}
 
 const HOW = [
   [
@@ -24,10 +29,10 @@ const HOW = [
   ["四", "Entrega", "Sai daqui afiada e bem embalada, pra qualquer lugar do Brasil."],
 ] as const;
 
-const FAQ = [
+const FAQ = (prazo: string) => [
   [
     "Quanto tempo leva para ficar pronta?",
-    "Em média, de 30 a 60 dias depois do sinal. Depende de quantas facas estão na fila e de quanto trabalho a sua dá (damasco e gravação levam mais). O prazo certinho vai na proposta.",
+    `Em média, ${prazo} depois do sinal. Depende de quantas facas estão na fila e de quanto trabalho a sua dá (damasco e gravação levam mais). O prazo certinho vai na proposta.`,
   ],
   [
     "Como funciona o sinal?",
@@ -41,11 +46,13 @@ const FAQ = [
     "Você envia para todo o Brasil?",
     "Envio, sim. Vai com seguro e bem embalada, e o frete eu já coloco na proposta, conforme a sua cidade.",
   ],
-] as const;
+];
 
 export default async function OrcamentoPage() {
   const { env } = await getCloudflareContext({ async: true });
-  const cats = (await listCategorias(env.DB)).filter((c) => c.orcamento);
+  const [todas, prazoCfg] = await Promise.all([listCategorias(env.DB), getPrazo(env.DB)]);
+  const cats = todas.filter((c) => c.orcamento);
+  const prazo = prazoTexto(prazoCfg);
   const tipos = cats.map(({ nome, kanji, resumo, variacoes }) => ({ nome, kanji, resumo, variacoes }));
   // Foto da lateral por valor de tipo: a da variação, senão a da categoria.
   const fotos: Record<string, string> = {};
@@ -71,7 +78,7 @@ export default async function OrcamentoPage() {
               <p className="lede">
                 Preenche o que souber, o resto a gente acerta na conversa. Eu mesmo leio cada
                 pedido e te respondo com valor, desenho e prazo. Hoje estou entregando em{" "}
-                <strong>30 a 60 dias</strong>.
+                <strong>{prazo}</strong>.
               </p>
             </div>
             <figure className="intro-img">
@@ -112,7 +119,7 @@ export default async function OrcamentoPage() {
             <h2 id="faq-t">O que mais me perguntam</h2>
           </div>
           <div className="faq">
-            {FAQ.map(([q, a]) => (
+            {FAQ(prazo).map(([q, a]) => (
               <details key={q}>
                 <summary>{q}</summary>
                 <p>{a}</p>

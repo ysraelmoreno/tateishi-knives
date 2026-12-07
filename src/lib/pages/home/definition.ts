@@ -13,7 +13,8 @@ import type { KnifeCardData } from "@/components/site/KnifeCard";
 import type { FieldType } from "@/lib/pages/blocks";
 import type { FieldDef, PageDefinition } from "@/lib/pages/definition";
 
-export type HomeData = { featured: KnifeCardData[] };
+/** prazo = prazo médio do painel, curto ("30–60"): entra no lugar de {prazo} nos números do hero. */
+export type HomeData = { featured: KnifeCardData[]; prazo?: string };
 
 const f = (key: string, label: string, tipo: FieldType, padrao: string): FieldDef => ({
   key,
@@ -54,10 +55,10 @@ const hero: FieldDef[] = [
       // ponytail: 2017 = início da forja (bio do Instagram); a dureza sem confirmação do Rafael sai.
       ["2017", "comecei a forjar"],
       ["1/1", "nenhuma sai igual"],
-      ["30–60", "dias pra uma encomenda"],
+      ["{prazo}", "dias pra uma encomenda"],
     ] as const
   ).flatMap(([n, legenda], i) => [
-    f(`hero.numero${i + 1}`, `Número ${i + 1}`, "texto", n),
+    f(`hero.numero${i + 1}`, `Número ${i + 1} ({prazo} = prazo médio do painel)`, "texto", n),
     f(`hero.numero${i + 1}.legenda`, `Número ${i + 1} — legenda`, "texto", legenda),
   ]),
   ...img(

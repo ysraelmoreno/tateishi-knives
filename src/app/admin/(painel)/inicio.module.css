@@ -201,3 +201,16 @@
   opacity: 0.6;
   cursor: default;
 }
+.prazo {
+  display: flex;
+  gap: 12px;
+}
+.prazo label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.prazo .inp {
+  width: 88px;
+}
