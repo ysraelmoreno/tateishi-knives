@@ -1,4 +1,5 @@
 import type { QuoteRow } from "@/lib/quotes/admin-repo";
+import { DEIXO } from "@/lib/quotes/schema";
 import { calcTotais, centsToInput, parseBRL, type SinalTipo } from "./money";
 import type { Proposal } from "./repo";
 import { addDays, type ProposalInput, todaySP } from "./schema";
@@ -68,7 +69,8 @@ export const blankForm = (hoje = todaySP()): ProposalForm => ({
 });
 
 // Respostas do orçamento que querem dizer "o cuteleiro escolhe": não viram especificação.
-const VAGO = new Set(["Deixar com o cuteleiro", "Não sei", ""]);
+// "Deixar com o cuteleiro" = valor antigo de DEIXO, em orçamentos já gravados.
+const VAGO = new Set([DEIXO, "Deixar com o cuteleiro", "Não sei", ""]);
 const firme = (v: string) => (VAGO.has(v.trim()) ? "" : v.trim());
 
 /** Pré-preenche com o orçamento: cliente e a faca pedida (sem valor: quem dá o preço é o cuteleiro). */

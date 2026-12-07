@@ -31,7 +31,7 @@ export const portfolioDefinition: PageDefinition<PortfolioData> = {
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Facas que já vendi e encomendas especiais que saíram daqui. Cada uma começou numa conversa: para quem era, o que ia cortar, que madeira a pessoa queria no cabo.",
+            "Facas que já vendi e encomendas que saíram daqui. Quase todas começaram com uma conversa no WhatsApp: pra quem era, o que ia cortar, que madeira a pessoa queria no cabo.",
         },
       ],
     },
@@ -46,7 +46,7 @@ export const portfolioDefinition: PageDefinition<PortfolioData> = {
           key: "pecas.semHistoria",
           label: "Texto da peça sem história",
           tipo: "textoLongo",
-          padrao: "Feita à mão aqui na oficina, da barra de aço ao fio.",
+          padrao: "Saiu da minha bancada em Sorocaba.",
         },
         { key: "pecas.botao", label: "Botão da peça", tipo: "texto", padrao: "Quero uma parecida" },
       ],
@@ -57,13 +57,13 @@ export const portfolioDefinition: PageDefinition<PortfolioData> = {
       Component: PortfolioCta,
       fields: [
         { key: "cta.sobretitulo", label: "Sobretítulo", tipo: "texto", padrao: "Sob encomenda" },
-        { key: "cta.titulo", label: "Título", tipo: "texto", padrao: "Sua peça pode ser a próxima." },
+        { key: "cta.titulo", label: "Título", tipo: "texto", padrao: "Gostou de alguma?" },
         {
           key: "cta.texto",
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Me conta o que você cozinha, como segura a faca e que madeira te agrada. Eu respondo pelo WhatsApp com as opções e o orçamento.",
+            "Dá pra fazer uma parecida ou partir dela pra algo seu. Me conta o que você tem em mente que eu respondo pelo WhatsApp com as opções e o valor.",
         },
         { key: "cta.botao", label: "Botão", tipo: "texto", padrao: "Pedir orçamento" },
         { key: "cta.link", label: "Link do botão", tipo: "link", padrao: "/orcamento" },

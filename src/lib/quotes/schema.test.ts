@@ -22,8 +22,8 @@ describe("QuoteInputSchema", () => {
     const r = QuoteInputSchema.parse(valid);
     expect(r).toMatchObject({
       comprimento: "",
-      aco: "Deixar com o cuteleiro",
-      cabo: "Deixar com o cuteleiro",
+      aco: "Deixo com você",
+      cabo: "Deixo com você",
       prazo: "Sem pressa",
       contato_pref: "WhatsApp",
       email: "",

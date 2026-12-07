@@ -13,7 +13,7 @@ describe("quoteFromForm", () => {
     tipo: "Gyuto",
     uso: "Doméstico",
     comprimento: "",
-    aco: "Deixar com o cuteleiro",
+    aco: "Deixo com você",
     faixa: "Até R$ 800",
     prazo: "Sem pressa",
     nome: "Ana Souza",

@@ -52,7 +52,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "abertura.texto",
           "Apresentação",
-          "Sou cuteleiro em Sorocaba (SP) e forjo facas à mão desde 2017. Faço facas de cozinha no estilo japonês e facas de churrasco, uma de cada vez. Não pego atalho para entregar mais rápido nem para sair mais barato.",
+          "Sou o Rafael. Forjo facas desde 2017 numa oficina pequena em Sorocaba, no interior de São Paulo. Faço faca de cozinha no estilo japonês e faca de churrasco, e cada uma passa inteira pela minha mão.",
         ),
         t("abertura.botao", "Botão", "Encomendar uma faca"),
         t("abertura.botao2", "Botão 2", "Ver o processo"),
@@ -66,11 +66,11 @@ export const cuteleiroDefinition: PageDefinition<null> = {
       Component: S.Historia,
       fields: [
         t("historia.numero", "Número", "壱 — 01"),
-        t("historia.titulo", "Título", "Como começou"),
+        t("historia.titulo", "Título", "Desde 2017"),
         tl(
           "historia.texto",
           "Texto (parágrafos separados por linha em branco)",
-          "Comecei a forjar facas em 2017. Seja faca de churrasco ou faca japonesa, sempre cuidei das mesmas coisas: a geometria da lâmina, o equilíbrio na mão e um fio que dure.\n\nA oficina continua pequena, e é de propósito. Cada faca é desenhada, forjada, temperada, afiada e encabada na mesma bancada.",
+          "Forjei minha primeira faca em 2017. De lá pra cá fui aprendendo, errando e ajustando, e ainda aprendo alguma coisa a cada faca.\n\nA oficina continua pequena, e eu gosto assim. Dá pra conversar com quem vai usar a faca e fazer do jeito que a pessoa precisa, sem linha de produção no meio.",
         ),
       ],
     },
@@ -88,7 +88,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "nome.texto",
           "Texto",
-          "Tateishi é o sobrenome da minha família e se escreve 立石. O primeiro kanji quer dizer erguer-se, ficar de pé. O segundo quer dizer pedra. Eu gosto da imagem que os dois formam juntos, uma pedra de pé, firme no lugar. É esse nome que vai gravado nas minhas facas.",
+          "Tateishi é o sobrenome da minha família. Em japonês se escreve 立石: o primeiro kanji é erguer-se, ficar de pé, e o segundo é pedra. Eu gosto da imagem de uma pedra de pé, parada no lugar. É o que vai gravado em toda faca que eu faço.",
         ),
       ],
     },
@@ -108,14 +108,14 @@ export const cuteleiroDefinition: PageDefinition<null> = {
             ["texto", "texto", "textoLongo"],
           ],
           [
-            ["Uma de cada vez", "Não faço em série. Começo uma faca e só parto para a próxima quando ela está pronta."],
+            ["Uma de cada vez", "Não faço em série. Começo uma faca e só pego a próxima quando ela está pronta."],
             [
               "Primeiro, cortar bem",
-              "Antes de pensar em enfeite, penso na geometria, no equilíbrio e em quanto tempo o fio vai durar. Faca bonita é faca que corta bem.",
+              "Acabamento bonito é bom, mas o que eu quero é que você pegue a faca e ela corte como tem que cortar. Por isso geometria e equilíbrio vêm antes de qualquer detalhe.",
             ],
             [
               "Feita para durar",
-              "Escolho o aço pelo uso e penso o cabo para aguentar a água da cozinha. Bem cuidada, a faca vai te acompanhar por muitos anos.",
+              "Escolho o aço pensando no uso e faço o cabo pra aguentar pia e água. Cuidando direitinho, a faca te acompanha por muitos anos.",
             ],
           ],
         ),
@@ -131,7 +131,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "oficina.texto",
           "Texto",
-          "É em Sorocaba (SP) que o aço vira faca. Forja, tratamento térmico, afiação e cabo, faço tudo na mesma oficina. Não recebo visitas, mas atendo Sorocaba, Votorantim e região pelo WhatsApp e envio para todo o Brasil.",
+          "Fica em Sorocaba (SP). É lá que eu forjo, tempero, afio e encabo tudo. Não recebo visita, mas atendo pelo WhatsApp quem é de Sorocaba, Votorantim e região, e mando faca pra qualquer canto do Brasil.",
         ),
         ...items(
           "oficina",
@@ -164,7 +164,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "materiais.texto",
           "Texto",
-          "Cada aço tem seu temperamento. Escolho junto com você, pensando em como a faca vai ser usada e cuidada.",
+          "Na hora do orçamento a gente escolhe o aço junto. Depende de como você vai usar a faca e de quanto cuidado quer ter com ela.",
         ),
         ...items(
           "materiais",
@@ -177,12 +177,12 @@ export const cuteleiroDefinition: PageDefinition<null> = {
           [
             [
               "Aços carbono",
-              "Pegam um fio muito fino e são fáceis de afiar. Pedem para secar logo depois do uso e vão escurecendo com o tempo, ganhando pátina. Eu acho bonito, é a marca do uso.",
+              "Pegam um fio muito fino e são fáceis de afiar. Pedem pra secar logo depois de usar e vão escurecendo com o tempo, a tal da pátina. Eu acho bonito, mostra que a faca é usada.",
               // Listas de aços e cabos vazias até o Rafael confirmar (COPY.md #3, #11).
               "",
             ],
-            ["Aços inox", "Dão menos trabalho para cuidar. Bons para quem quer usar todo dia sem preocupação.", ""],
-            ["Damasco", "Camadas de dois aços soldadas na forja. O desenho nunca sai igual.", ""],
+            ["Aços inox", "Dão menos trabalho. Bons pra quem quer usar todo dia sem ficar se preocupando.", ""],
+            ["Damasco", "Camadas de dois aços soldadas na forja. O desenho que aparece na lâmina nunca sai igual.", ""],
             [
               "Cabos",
               "Uso madeira estabilizada, que não racha nem incha com a água.",
@@ -202,7 +202,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "processo.texto",
           "Texto",
-          "Da barra de aço à faca pronta são seis etapas, e não pulo nenhuma.",
+          "O passo a passo completo, do jeito que acontece na bancada.",
         ),
         f("processo.foto", "Foto", "imagem", "/fotos/forja.jpg"),
         t("processo.alt", "Descrição da foto (alt)", "Martelo batendo em aço incandescente sobre a bigorna, com faíscas"),
@@ -219,37 +219,37 @@ export const cuteleiroDefinition: PageDefinition<null> = {
             [
               "図",
               "Desenho e escolha do aço",
-              "Primeiro a gente conversa sobre o uso, a sua mão e o seu jeito de cozinhar. Daí sai um desenho em escala e a escolha do aço.",
+              "Primeiro a gente conversa: o que você cozinha, o tamanho da sua mão, se gosta de faca leve ou pesada. Daí eu faço um desenho em escala e escolho o aço.",
               "",
             ],
             [
               "鍛",
               "Forja",
-              "Aqueço o aço e martelo até chegar no formato da lâmina.",
+              "Aqueço o aço até ficar laranja e martelo até aparecer o formato da lâmina.",
               "",
             ],
             [
               "", // 焼 sem fonte confirmada (COPY.md §2): etapa sem kanji
               "Têmpera e revenimento",
-              "Faço a normalização, a têmpera e o revenimento com a temperatura controlada, até chegar na dureza certa. Fio firme e lâmina resistente.",
+              "Normalização, têmpera e revenimento, com a temperatura controlada. É aqui que a faca ganha a dureza que vai segurar o fio sem lascar.",
               "",
             ],
             [
               "削",
               "Desbaste e geometria",
-              "Vou afinando a lâmina até a espessura certa e acerto o chanfro e a curva. É isso que define como ela corta.",
+              "Vou afinando a lâmina e acertando o chanfro e a curva. É o que decide se ela entra no alimento ou empurra.",
               "",
             ],
             [
               "研",
               "Afiação",
-              "Afio com calma até o fio cortar papel sem esforço. Depois vem o polimento.",
+              "Afio sem pressa, testo o fio e só depois dou o polimento.",
               "",
             ],
             [
               "", // 仕 sozinho não quer dizer acabamento (seria 仕上げ, shiage): etapa sem kanji
               "Cabo e acabamento",
-              "Monto o cabo, acerto o equilíbrio e coloco a minha assinatura.",
+              "Monto o cabo, acerto o equilíbrio na mão e gravo o 立石 na lâmina.",
               "",
             ],
           ],
@@ -290,7 +290,7 @@ export const cuteleiroDefinition: PageDefinition<null> = {
         tl(
           "cta.texto",
           "Texto",
-          "Me conta como você cozinha. A gente escolhe junto o formato, o aço e o cabo, e eu vou te mostrando a faca pelo WhatsApp até ela chegar.",
+          "Me conta como você cozinha. A gente escolhe junto o formato, o aço e o cabo, e eu vou te mandando foto pelo WhatsApp enquanto ela fica pronta.",
         ),
         t("cta.botao", "Botão", "Pedir orçamento"),
         t("cta.botao2", "Botão 2", "Ver facas prontas"),

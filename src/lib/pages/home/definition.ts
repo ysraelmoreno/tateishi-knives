@@ -45,7 +45,7 @@ const hero: FieldDef[] = [
     "hero.texto",
     "Texto de apresentação",
     "textoLongo",
-    "Faço facas de cozinha no estilo japonês e facas de churrasco na minha oficina em Sorocaba. Desde 2017 é assim: pego a barra de aço, levo para a forja e só largo quando a faca está afiada, com cabo e pronta para cortar.",
+    "Faço faca de cozinha no estilo japonês e faca de churrasco numa oficina pequena em Sorocaba. Pego a barra de aço, levo pra forja e só largo quando ela está afiada, com cabo, pronta pra ir pra sua tábua.",
   ),
   ...btn("hero.botao1", "Botão 1", "#facas", "Ver as facas", "Botão 1 — texto"),
   ...btn("hero.botao2", "Botão 2", "/orcamento", "Encomendar a sua", "Botão 2 — texto"),
@@ -53,8 +53,8 @@ const hero: FieldDef[] = [
     [
       // ponytail: 2017 = início da forja (bio do Instagram); a dureza sem confirmação do Rafael sai.
       ["2017", "comecei a forjar"],
-      ["100%", "feitas à mão"],
       ["1/1", "nenhuma sai igual"],
+      ["30–60", "dias pra uma encomenda"],
     ] as const
   ).flatMap(([n, legenda], i) => [
     f(`hero.numero${i + 1}`, `Número ${i + 1}`, "texto", n),
@@ -81,7 +81,7 @@ const categorias: FieldDef[] = [
     "categorias.texto",
     "Texto",
     "textoLongo",
-    "Cada formato de lâmina nasceu para um trabalho. Comece pelo que você mais corta, na cozinha ou na churrasqueira. Se não achar o que quer, eu faço.",
+    "Pensa no que você mais corta no dia a dia e começa por aí. Não achou o que queria? Me chama que eu faço.",
   ),
   ...CATS.flatMap(([nome, texto], i) => [
     f(`categorias.cat${i + 1}.nome`, `Categoria ${i + 1} — nome`, "texto", nome),
@@ -95,24 +95,24 @@ const destaques: FieldDef[] = [
     "destaques.texto",
     "Texto",
     "textoLongo",
-    "Facas prontas para enviar ou que acabei de terminar. Como faço tudo à mão, nenhuma sai igual a outra. O desenho do aço e o acabamento sempre mudam um pouco.",
+    "Estas estão prontas pra enviar. Como cada uma é feita à mão, a faca da foto é a mesma que vai chegar na sua casa.",
   ),
 ];
 
 const PASSOS = [
   [
     "Forja",
-    "Aqueço o aço e vou martelando até chegar no formato da lâmina. É aqui que a faca começa a ter cara de faca.",
+    "Aqueço o aço até ficar laranja e vou martelando até aparecer o formato da lâmina.",
   ],
   [
     "Tratamento térmico",
-    "Faço a têmpera e o revenimento com a temperatura sob controle. É o que deixa o fio duro e a lâmina resistente, sem ficar quebradiça.",
+    "Têmpera e revenimento. Ninguém vê essa parte, mas é a que mais pesa: se errar aqui, a faca perde o fio rápido ou lasca.",
   ],
   [
     "Afiação",
-    "Desbasto, afio e dou o polimento. Só considero pronta quando o fio corta papel sem forçar.",
+    "Desbasto, afio e dou o polimento. Testo o fio antes de seguir.",
   ],
-  ["Cabo e acabamento", "Monto o cabo, acerto o equilíbrio na mão e coloco a minha marca."],
+  ["Cabo e acabamento", "Monto o cabo, seguro a faca na mão pra acertar o equilíbrio e por último gravo o 立石 na lâmina."],
 ];
 const processo: FieldDef[] = [
   f("processo.titulo", "Título", "texto", "Como eu faço"),
@@ -120,7 +120,7 @@ const processo: FieldDef[] = [
     "processo.texto",
     "Texto",
     "textoLongo",
-    "São quatro etapas e passo por todas elas em cada faca. Nada sai de máquina pronto, e nenhuma faca vai embora daqui antes de estar do jeito que eu quero.",
+    "Escrito assim parece pouco, mas cada etapa tem seu tempo e nenhuma dá pra apressar.",
   ),
   ...img(
     "processo.foto",
@@ -151,7 +151,7 @@ const sobre: FieldDef[] = [
     "sobre.texto1",
     "Parágrafo 1",
     "textoLongo",
-    "Comecei a forjar em 2017 e nunca mais parei. Faço facas de churrasco e facas de cozinha no estilo japonês, e levo o mesmo cuidado para as duas: geometria certa, equilíbrio na mão e um fio que dura. Trabalho na minha oficina em Sorocaba (SP), uma faca de cada vez.",
+    "Forjo desde 2017, aqui em Sorocaba. Faço faca de churrasco e faca de cozinha no estilo japonês, e não acho que uma mereça menos capricho que a outra. Se bater dúvida sobre aço, tamanho ou cabo, pode me chamar. Gosto de falar disso.",
   ),
   f("sobre.link", "Link — conheça o cuteleiro", "link", "/cuteleiro"),
   f("sobre.link.texto", "Texto do link", "texto", "Mais sobre mim e a oficina"),
@@ -173,7 +173,7 @@ const galeria: FieldDef[] = [
     "galeria.texto",
     "Texto",
     "textoLongo",
-    "Algumas facas que já saíram daqui para a cozinha e a churrasqueira de outras pessoas. No portfólio eu conto a história de cada uma.",
+    "Algumas que já saíram daqui. No portfólio tem mais, e de várias eu conto pra quem foi e por quê.",
   ),
   ...FOTOS.flatMap(([arquivo, texto], i) => {
     const label = i === 3 ? "Foto 4 (larga)" : `Foto ${i + 1}`;
@@ -224,7 +224,7 @@ const guia: FieldDef[] = [
     "guia.texto",
     "Texto",
     "textoLongo",
-    "Um guia rápido para ajudar. Se ficar na dúvida, me chama no WhatsApp e me conta como você cozinha, que eu te ajudo a escolher.",
+    "Depende muito do que você cozinha. Isto aqui é o que eu costumo indicar. Ficou na dúvida, me chama no WhatsApp.",
   ),
   ...GUIA.flatMap(([pergunta, faca, texto, medida], i) => {
     const k = `guia.item${i + 1}`;
@@ -245,10 +245,10 @@ const cta: FieldDef[] = [
     "cta.texto",
     "Texto",
     "textoLongo",
-    "Você escolhe o formato, o aço, o tamanho e o cabo. A gente conversa pelo WhatsApp desde o desenho até a faca chegar na sua casa.",
+    "Você me conta o que quer, eu dou meu palpite e a gente fecha os detalhes pelo WhatsApp. Enquanto faço, vou te mandando foto.",
   ),
-  f("cta.item1", "Vantagem 1", "texto", "Orçamento sem compromisso"),
-  f("cta.item2", "Vantagem 2", "texto", "Prazo combinado na conversa"),
+  f("cta.item1", "Vantagem 1", "texto", "Orçamento não custa nada"),
+  f("cta.item2", "Vantagem 2", "texto", "Prazo combinado antes de começar"),
   f("cta.item3", "Vantagem 3", "texto", "Envio para todo o Brasil"),
   ...btn(
     "cta.botao1",

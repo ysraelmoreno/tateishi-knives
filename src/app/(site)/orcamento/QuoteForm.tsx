@@ -133,8 +133,8 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
     setErrs((e) => {
       const rest = { ...e };
       delete rest.fotos;
-      if (falhou) rest.fotos = "Não conseguimos abrir alguma foto. Tente outra (JPG ou PNG).";
-      else if (sobra > 0) rest.fotos = `Até ${QUOTE_PHOTOS_MAX} fotos.`;
+      if (falhou) rest.fotos = "Não consegui abrir uma das fotos. Tenta outra (JPG ou PNG).";
+      else if (sobra > 0) rest.fotos = `Cabem até ${QUOTE_PHOTOS_MAX} fotos.`;
       return rest;
     });
   }
@@ -215,7 +215,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
       try {
         r = await submitQuote(fd);
       } catch {
-        setAlert("Não foi possível enviar agora. Verifique a conexão e tente de novo.");
+        setAlert("Não deu pra enviar agora. Confere a internet e tenta de novo.");
         return;
       }
       if (r.ok) {
@@ -275,8 +275,8 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
             <div aria-live="polite">
               <h2>Pedido recebido, {done.data.nome.split(" ")[0]}.</h2>
               <p>
-                Vou te responder por <b>{done.data.contato_pref}</b> com a proposta e o prazo. Confere
-                o resumo:
+                Vou te responder por <b>{done.data.contato_pref}</b> com a proposta e o prazo. Dá uma
+                olhada no resumo:
               </p>
             </div>
           </div>
@@ -337,7 +337,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
               注
             </span>
             <span>
-              Pedido baseado na peça <b>{faca}</b>. Ajuste o que quiser.
+              Partindo da <b>{faca}</b>. Muda o que quiser.
             </span>
           </p>
         ) : null}
@@ -404,7 +404,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
 
 
           <fieldset className="field" {...(errs.uso ? { "aria-describedby": "e-uso" } : {})}>
-            <legend>Uso principal</legend>
+            <legend>Pra que vai usar</legend>
             <div className="chips">
               {QUOTE_USOS.map((u) => (
                 <label className="choice" key={u}>
@@ -424,7 +424,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
               <select id="comprimento" name="comprimento" defaultValue="">
                 {QUOTE_COMPRIMENTOS.map((c) => (
                   <option key={c} value={c}>
-                    {c || "Não sei / o padrão do tipo"}
+                    {c || "Não sei, me sugere"}
                   </option>
                 ))}
               </select>
@@ -477,7 +477,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
           </p>
 
           <fieldset className="field" {...(errs.faixa ? { "aria-describedby": "e-faixa" } : {})}>
-            <legend>Faixa de investimento</legend>
+            <legend>Quanto pensa em gastar</legend>
             <div className="chips">
               {QUOTE_FAIXAS.map((f) => (
                 <label className="choice" key={f}>
@@ -508,7 +508,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
             <span className="lbl" id="fotosL">
               Fotos de referência <span className="opt">(opcional, até {QUOTE_PHOTOS_MAX})</span>
             </span>
-            <p className="hint">Facas que você curtiu, cabos, gravações. Qualquer coisa que me ajude a entender a ideia.</p>
+            <p className="hint">Facas que você curtiu, cabos, gravações. Qualquer coisa que me ajude a enxergar a ideia.</p>
             {fotos.length > 0 && (
               <ul className="fotos" aria-labelledby="fotosL">
                 {fotos.map((f, i) => (
@@ -563,7 +563,7 @@ export function QuoteForm({ tipos, onTipo }: { tipos: TipoOrcamento[]; onTipo?: 
 
         <fieldset className="step" hidden={step !== 2}>
           <legend>Seu contato</legend>
-          <p className="step-sub">É por aqui que eu te mando a proposta. Sem spam, prometo.</p>
+          <p className="step-sub">É por aqui que eu te mando a proposta. Não mando propaganda, prometo.</p>
 
           <div className="field">
             <label className="lbl" htmlFor="nome">

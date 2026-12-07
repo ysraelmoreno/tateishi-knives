@@ -13,7 +13,7 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
   seo: {
     title: "Catálogo de facas japonesas artesanais | R. Tateishi",
     description:
-      "Gyuto, santoku, nakiri, petty e facas de churrasco artesanais, prontas para entrega. Veja aço, medidas e preço e fale no WhatsApp.",
+      "Gyuto, bunka, petty, sujihiki e facas de churrasco feitas à mão, prontas pra enviar. Veja aço, medidas e preço e me chame no WhatsApp.",
   },
   ordemPadrao: ["topo", "grade", "cta"],
   sections: [
@@ -36,7 +36,7 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Aqui estão as facas que tenho prontas para enviar e os modelos que faço sob encomenda. Os formatos japoneses funcionam muito bem na cozinha brasileira. Como faço tudo à mão, cada faca é única, com aço, cabo e acabamento um pouco diferentes.",
+            "Aqui estão as facas que tenho prontas e os modelos que faço sob encomenda. Em cada uma você vê o aço, as medidas e o cabo. Se quiser mais foto ou tiver dúvida, me chama.",
         },
       ],
     },
@@ -57,7 +57,7 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
           label: "Sem resultados: texto",
           tipo: "textoLongo",
           padrao:
-            "Não tenho nenhuma pronta assim agora. Mas posso fazer sob encomenda, com o formato, o aço e o cabo que você escolher.",
+            "Agora não tenho nenhuma pronta assim. Mas faço sob encomenda, do formato, aço e cabo que você quiser.",
         },
         {
           key: "grade.vazio.botao",
@@ -73,13 +73,13 @@ export const catalogoDefinition: PageDefinition<CatalogData> = {
       Component: CatalogCta,
       fields: [
         { key: "cta.sobretitulo", label: "Sobretítulo", tipo: "texto", padrao: "Sob encomenda" },
-        { key: "cta.titulo", label: "Título", tipo: "texto", padrao: "A faca que ainda não existe." },
+        { key: "cta.titulo", label: "Título", tipo: "texto", padrao: "Não achou o que queria?" },
         {
           key: "cta.texto",
           label: "Texto",
           tipo: "textoLongo",
           padrao:
-            "Me conta como você cozinha. Eu desenho o formato, a gente escolhe o aço junto e eu forjo a sua faca.",
+            "Me conta como você cozinha. Eu desenho, a gente escolhe o aço junto e eu forjo a sua.",
         },
         { key: "cta.botao", label: "Botão", tipo: "texto", padrao: "Pedir um orçamento" },
         { key: "cta.link", label: "Link do botão", tipo: "link", padrao: "/orcamento" },

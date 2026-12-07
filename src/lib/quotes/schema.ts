@@ -12,14 +12,16 @@ export const QUOTE_COMPRIMENTOS = [
   "210–240 mm",
   "Acima de 240 mm",
 ] as const;
+/** Resposta "você escolhe por mim" de aço e cabo (antes: "Deixar com o cuteleiro"). */
+export const DEIXO = "Deixo com você";
 export const QUOTE_ACOS = [
-  "Deixar com o cuteleiro",
+  DEIXO,
   "Carbono (52100, 1095)",
   "Inox (AEB-L, VG-10)",
   "Damasco",
 ] as const;
 export const QUOTE_CABOS = [
-  "Deixar com o cuteleiro",
+  DEIXO,
   "Jacarandá",
   "Pau-ferro",
   "Ipê",
@@ -70,17 +72,17 @@ export const WHATSAPP_BR_RE = /^\(\d{2}\) 9\d{4}-\d{4}$/;
 
 // Mensagens do protótipo (MSG), usadas por campo no formulário.
 export const QUOTE_MESSAGES = {
-  tipo: "Escolha um tipo de faca — ou “Não sei, me ajude”.",
-  uso: "Conte para que a faca vai ser usada.",
-  faixa: "Escolha uma faixa de investimento — pode ser “Quero uma sugestão”.",
-  nome: "Informe seu nome.",
-  whatsapp: "Informe o WhatsApp com DDD, ex.: (11) 98765-4321.",
-  email: "Informe um e-mail válido, ex.: nome@email.com.",
-  cidade: "Informe sua cidade.",
-  uf: "Selecione o estado.",
-  lgpd: "Marque a autorização para podermos responder ao seu pedido.",
-  personalizacao: "Use no máximo 60 caracteres.",
-  mensagem: "Use no máximo 1000 caracteres.",
+  tipo: "Escolhe um tipo de faca, ou “Não sei, me ajude”.",
+  uso: "Me conta pra que vai usar a faca.",
+  faixa: "Escolhe uma faixa de valor. Se preferir, marca “Quero uma sugestão”.",
+  nome: "Faltou o seu nome.",
+  whatsapp: "Coloca o WhatsApp com DDD, tipo (11) 98765-4321.",
+  email: "Esse e-mail não parece certo. Confere, tipo nome@email.com.",
+  cidade: "Faltou a sua cidade.",
+  uf: "Escolhe o estado.",
+  lgpd: "Preciso que você marque a autorização pra eu poder te responder.",
+  personalizacao: "Cabem até 60 caracteres.",
+  mensagem: "Cabem até 1000 caracteres.",
   invalido: "Valor inválido.",
 } as const;
 
@@ -95,8 +97,8 @@ export const QuoteInputSchema = z
     tipo: z.string({ error: M.tipo }).trim().min(1, M.tipo).max(80, M.tipo),
     uso: choice(QUOTE_USOS, M.uso),
     comprimento: choice(QUOTE_COMPRIMENTOS).default(""),
-    aco: choice(QUOTE_ACOS).default("Deixar com o cuteleiro"),
-    cabo: choice(QUOTE_CABOS).default("Deixar com o cuteleiro"),
+    aco: choice(QUOTE_ACOS).default(DEIXO),
+    cabo: choice(QUOTE_CABOS).default(DEIXO),
     personalizacao: z.string().trim().max(60, M.personalizacao).default(""),
     faixa: choice(QUOTE_FAIXAS, M.faixa),
     prazo: choice(QUOTE_PRAZOS).default("Sem pressa"),
@@ -129,7 +131,7 @@ export const QUOTE_LABELS = {
   aco: "Aço",
   cabo: "Cabo",
   personalizacao: "Gravação",
-  faixa: "Investimento",
+  faixa: "Valor",
   prazo: "Prazo",
   referencias: "Referências",
   mensagem: "Mensagem",

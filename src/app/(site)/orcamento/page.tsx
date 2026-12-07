@@ -9,7 +9,7 @@ import "./orcamento.css";
 export const metadata = pageMetadata({
   title: "Faca artesanal sob encomenda: peça um orçamento",
   description:
-    "Escolha o formato, o aço, o tamanho, o cabo e a gravação. O orçamento é sem compromisso e o prazo médio é de 30 a 60 dias. Peça o seu.",
+    "Me conta a faca que você quer: formato, aço, tamanho, cabo e gravação. O orçamento não custa nada e hoje entrego em 30 a 60 dias.",
   path: "/orcamento",
 });
 
@@ -17,29 +17,29 @@ const HOW = [
   [
     "一",
     "Você me conta a ideia",
-    "Tipo, uso, aço, cabo. Fala o que souber, o resto a gente decide junto.",
+    "Tipo, uso, aço, cabo. Preenche o que souber, o resto a gente decide junto.",
   ],
-  ["二", "Respondo em até 48h", "Mando a proposta com valor, desenho e prazo."],
-  ["三", "Sinal e produção", "Com o sinal pago, sua faca entra na forja. Vou te mandando fotos."],
-  ["四", "Entrega", "Sai daqui afiada e bem embalada, para qualquer lugar do Brasil."],
+  ["二", "Respondo em até 48h", "Te mando a proposta com valor, desenho e prazo."],
+  ["三", "Sinal e produção", "Pagou o sinal, sua faca entra na fila da forja. Vou te mandando foto do andamento."],
+  ["四", "Entrega", "Sai daqui afiada e bem embalada, pra qualquer lugar do Brasil."],
 ] as const;
 
 const FAQ = [
   [
     "Quanto tempo leva para ficar pronta?",
-    "Em média, de 30 a 60 dias depois do sinal. Depende da fila da oficina e de quanto trabalho a peça dá (damasco e gravação levam mais). O prazo certinho vai na proposta.",
+    "Em média, de 30 a 60 dias depois do sinal. Depende de quantas facas estão na fila e de quanto trabalho a sua dá (damasco e gravação levam mais). O prazo certinho vai na proposta.",
   ],
   [
     "Como funciona o sinal?",
-    "Se você aprovar a proposta, paga um sinal para reservar a produção e o resto na entrega. Se alguma coisa mudar no meio do caminho, eu te aviso antes de seguir.",
+    "Gostou da proposta, você paga um sinal pra eu reservar a produção e o resto quando a faca fica pronta. Se precisar mudar alguma coisa no meio do caminho, eu te aviso antes de seguir.",
   ],
   [
     "E a afiação e a manutenção?",
-    "A faca chega afiada e com as instruções de cuidado. Aço carbono pede para secar logo depois do uso e um pouco de óleo de vez em quando.",
+    "A faca chega afiada e com as instruções de cuidado. Aço carbono pede pra secar logo depois de usar e uma gota de óleo de vez em quando. Qualquer dúvida depois, é só me chamar.",
   ],
   [
     "Você envia para todo o Brasil?",
-    "Envio, sim. Vai com seguro e bem embalada, e o frete eu calculo na proposta, conforme a sua cidade.",
+    "Envio, sim. Vai com seguro e bem embalada, e o frete eu já coloco na proposta, conforme a sua cidade.",
   ],
 ] as const;
 
@@ -69,8 +69,8 @@ export default async function OrcamentoPage() {
                 Me conta a faca que <em>você imagina</em>.
               </h1>
               <p className="lede">
-                São três passos rápidos e sem compromisso. Eu leio cada pedido e respondo com a
-                proposta, o valor e o prazo. Hoje o prazo médio de produção é de{" "}
+                Preenche o que souber, o resto a gente acerta na conversa. Eu mesmo leio cada
+                pedido e te respondo com valor, desenho e prazo. Hoje estou entregando em{" "}
                 <strong>30 a 60 dias</strong>.
               </p>
             </div>
@@ -109,7 +109,7 @@ export default async function OrcamentoPage() {
         <div className="wrap">
           <div className="faq-head">
             <span className="sec-num">問 — FAQ</span>
-            <h2 id="faq-t">Dúvidas frequentes</h2>
+            <h2 id="faq-t">O que mais me perguntam</h2>
           </div>
           <div className="faq">
             {FAQ.map(([q, a]) => (

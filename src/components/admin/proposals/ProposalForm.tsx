@@ -8,15 +8,15 @@ import { useToast } from "@/components/admin/Toast";
 import { blankItem, type ItemForm, localProposal, type ProposalForm as Form, toInput } from "@/lib/proposals/form";
 import { brl, calcTotais } from "@/lib/proposals/money";
 import { addDays, ITENS_MAX, todaySP } from "@/lib/proposals/schema";
-import { QUOTE_ACOS, QUOTE_CABOS, QUOTE_COMPRIMENTOS, UFS } from "@/lib/quotes/schema";
+import { DEIXO, QUOTE_ACOS, QUOTE_CABOS, QUOTE_COMPRIMENTOS, UFS } from "@/lib/quotes/schema";
 import type { BuildPdf } from "./PdfEngine";
 import s from "./proposals.module.css";
 
 // Gerador de PDF só no navegador e só quando pedido (ver PdfEngine).
 const PdfEngine = dynamic(() => import("./PdfEngine"), { ssr: false });
 
-const ACOS = QUOTE_ACOS.filter((a) => a !== "Deixar com o cuteleiro");
-const CABOS = QUOTE_CABOS.filter((a) => a !== "Deixar com o cuteleiro");
+const ACOS = QUOTE_ACOS.filter((a) => a !== DEIXO);
+const CABOS = QUOTE_CABOS.filter((a) => a !== DEIXO);
 const COMPRIMENTOS = QUOTE_COMPRIMENTOS.filter(Boolean);
 const VALIDADES = [7, 15, 30];
 
