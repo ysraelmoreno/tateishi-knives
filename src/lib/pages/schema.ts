@@ -58,10 +58,12 @@ const KeySchema = z
 const ListItemSchema = z.record(KeySchema, z.string());
 const ValueSchema = z.union([z.string(), z.array(ListItemSchema)]);
 /** Declarações CSS: só propriedade e valor da lista branca (styles.ts). */
-const DeclsSchema = z.record(z.string(), z.string()).refine(
-  (d) => Object.entries(d).every(([p, v]) => cssValue(p, v) !== null),
-  "estilo fora da lista branca",
-);
+const DeclsSchema = z
+  .record(z.string(), z.string())
+  .refine(
+    (d) => Object.entries(d).every(([p, v]) => cssValue(p, v) !== null),
+    "estilo fora da lista branca",
+  );
 
 export const PageContentSchema = z
   .object({
@@ -89,10 +91,12 @@ export const PageContentSchema = z
   .strict()
   .superRefine((c, ctx) => {
     // Aninhamento (layout.ts): tipos que cada contêiner aceita, profundidade, filhos por contêiner.
-    for (const message of treeErrors(c.blocos)) ctx.addIssue({ code: "custom", path: ["blocos"], message });
+    for (const message of treeErrors(c.blocos))
+      ctx.addIssue({ code: "custom", path: ["blocos"], message });
     const filhos = childIds(c.blocos);
     c.ordem.forEach((id, i) => {
-      if (filhos.has(id)) ctx.addIssue({ code: "custom", path: ["ordem", i], message: "filho na ordem" });
+      if (filhos.has(id))
+        ctx.addIssue({ code: "custom", path: ["ordem", i], message: "filho na ordem" });
     });
   });
 

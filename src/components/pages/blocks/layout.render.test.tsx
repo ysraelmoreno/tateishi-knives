@@ -27,8 +27,10 @@ const def: PageDefinition = {
   ordemPadrao: ["a"],
   seo: { title: "t", description: "d" },
 };
-const draw = (c: HomeContent) => render(<PageRenderer def={def} content={c} data={null} />).container;
-const ids = (el: Element) => [...el.querySelectorAll("[data-section]")].map((s) => s.getAttribute("data-section"));
+const draw = (c: HomeContent) =>
+  render(<PageRenderer def={def} content={c} data={null} />).container;
+const ids = (el: Element) =>
+  [...el.querySelectorAll("[data-section]")].map((s) => s.getAttribute("data-section"));
 
 const colunas = (): HomeContent => ({
   ...structuredClone(EMPTY_HOME),
@@ -65,7 +67,10 @@ describe("render de layout", () => {
   });
 
   it("estilo de bloco de dentro sai pelo buildCss (lista branca)", () => {
-    const c = { ...colunas(), estilos: { "b-c1": { desktop: { "background-color": "#f5f1e8", position: "fixed" } } } };
+    const c = {
+      ...colunas(),
+      estilos: { "b-c1": { desktop: { "background-color": "#f5f1e8", position: "fixed" } } },
+    };
     const el = draw(sanitizePage(c, { sections: ["a"] }).content);
     const css = el.querySelector("#rt-estilos")?.textContent ?? "";
     expect(css).toContain('[data-section="b-c1"]{background-color:#f5f1e8 !important}');
@@ -74,7 +79,9 @@ describe("render de layout", () => {
 
   it("pré-pronto inserido aparece na página com o texto de fábrica", () => {
     const passos = PRONTOS.find((p) => p.id === "passos")!;
-    const r = insertTree({ ...structuredClone(EMPTY_HOME), ordem: ["a"] }, passos.molde, { depoisDe: "a" })!;
+    const r = insertTree({ ...structuredClone(EMPTY_HOME), ordem: ["a"] }, passos.molde, {
+      depoisDe: "a",
+    })!;
     const el = draw(sanitizePage(r.content, { sections: ["a"] }).content);
     expect(ids(el)[1]).toBe(r.id);
     expect(el.querySelectorAll(".blk-col")).toHaveLength(3);

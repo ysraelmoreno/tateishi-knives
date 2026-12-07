@@ -67,18 +67,35 @@ describe("schema: aninhamento", () => {
     expect(valid(page([blk("b-s", "secao", ["b-x"]), blk("b-x", "script")]))).toBe(false);
     expect(valid(page([blk("b-s", "secao", ["b-nada"])]))).toBe(false);
     expect(
-      valid(page([blk("b-a", "secao", ["b-t"]), blk("b-b", "secao", ["b-t"]), blk("b-t", "texto")], ["b-a", "b-b"])),
+      valid(
+        page(
+          [blk("b-a", "secao", ["b-t"]), blk("b-b", "secao", ["b-t"]), blk("b-t", "texto")],
+          ["b-a", "b-b"],
+        ),
+      ),
     ).toBe(false);
     expect(valid(page([blk("b-a", "linha", ["b-a"])]))).toBe(false);
     // sanitize: tipo desconhecido some; referência a ele também
-    const r = sanitizePage(page([blk("b-s", "secao", ["b-x", "b-t"]), blk("b-x", "script"), blk("b-t", "texto")], ["b-s"]), opts);
+    const r = sanitizePage(
+      page(
+        [blk("b-s", "secao", ["b-x", "b-t"]), blk("b-x", "script"), blk("b-t", "texto")],
+        ["b-s"],
+      ),
+      opts,
+    );
     expect(r.content.blocos.map((b) => b.id)).toEqual(["b-s", "b-t"]);
     expect(r.content.blocos[0].filhos).toEqual(["b-t"]);
   });
 
   it("recusa coluna solta, colunas com coluna a mais, filhos em bloco comum e filho na ordem", () => {
     expect(valid(page([blk("b-c", "coluna", [])]))).toBe(false);
-    const tres = page([blk("b-k", "colunas", ["b-1", "b-2", "b-3"], { proporcao: "1:1" }), ...["b-1", "b-2", "b-3"].map((id) => blk(id, "coluna", []))], ["b-k"]);
+    const tres = page(
+      [
+        blk("b-k", "colunas", ["b-1", "b-2", "b-3"], { proporcao: "1:1" }),
+        ...["b-1", "b-2", "b-3"].map((id) => blk(id, "coluna", [])),
+      ],
+      ["b-k"],
+    );
     expect(valid(tres)).toBe(false);
     expect(sanitizePage(tres, opts).content.blocos.map((b) => b.id)).toEqual(["b-k", "b-1", "b-2"]);
     expect(valid(page([blk("b-t", "texto", ["b-u"]), blk("b-u", "texto")]))).toBe(false);
@@ -89,10 +106,30 @@ describe("schema: aninhamento", () => {
   });
 
   it("cópia de seção não entra em contêiner; filhos fora do formato são descartados", () => {
-    expect(valid(page([blk("b-s", "secao", ["b-c"]), blk("b-c", "copia", undefined, { origem: "cta" })], ["b-s"]))).toBe(false);
-    const r = sanitizePage({ ...page([blk("b-s", "secao")]), blocos: [{ id: "b-s", tipo: "secao", campos: {}, filhos: "b-t" }] }, opts);
+    expect(
+      valid(
+        page(
+          [blk("b-s", "secao", ["b-c"]), blk("b-c", "copia", undefined, { origem: "cta" })],
+          ["b-s"],
+        ),
+      ),
+    ).toBe(false);
+    const r = sanitizePage(
+      {
+        ...page([blk("b-s", "secao")]),
+        blocos: [{ id: "b-s", tipo: "secao", campos: {}, filhos: "b-t" }],
+      },
+      opts,
+    );
     expect(r.descartados).toContain("blocos[0].filhos");
-    const r2 = sanitizePage({ ...page([]), blocos: [{ id: "b-s", tipo: "secao", campos: {}, filhos: ["<x>", 3] }], ordem: ["b-s"] }, opts);
+    const r2 = sanitizePage(
+      {
+        ...page([]),
+        blocos: [{ id: "b-s", tipo: "secao", campos: {}, filhos: ["<x>", 3] }],
+        ordem: ["b-s"],
+      },
+      opts,
+    );
     expect(r2.content.blocos[0].filhos).toEqual([]);
   });
 
@@ -101,7 +138,9 @@ describe("schema: aninhamento", () => {
     c.blocos[1].campos.proporcao = "1:9";
     c.blocos[0].campos.fundo = "url(javascript:x)";
     const r = sanitizePage(c, opts);
-    expect(r.descartados).toEqual(expect.arrayContaining(["blocos[1].campos.proporcao", "blocos[0].campos.fundo"]));
+    expect(r.descartados).toEqual(
+      expect.arrayContaining(["blocos[1].campos.proporcao", "blocos[0].campos.fundo"]),
+    );
     const estilo = { ...arvore(), estilos: { "b-c1": { desktop: { position: "fixed" } } } };
     expect(valid(estilo)).toBe(false);
     expect(sanitizePage(estilo, opts).content.estilos).toEqual({});
@@ -180,15 +219,18 @@ describe("editor: árvore", () => {
 });
 
 describe("componentes prontos", () => {
-  it.each(PRONTOS.map((p) => [p.label, p] as const))("%s: insere com 1 clique e passa no sanitize", (_, p) => {
-    const r = insertTree(structuredClone(EMPTY_HOME), p.molde)!;
-    expect(r).not.toBeNull();
-    expect(r.content.ordem).toEqual([r.id]);
-    const s = sanitizePage(r.content, opts);
-    expect(s.descartados).toEqual([]);
-    expect(valid(s.content)).toBe(true);
-    expect(childIds(s.content.blocos).size).toBe(s.content.blocos.length - 1);
-  });
+  it.each(PRONTOS.map((p) => [p.label, p] as const))(
+    "%s: insere com 1 clique e passa no sanitize",
+    (_, p) => {
+      const r = insertTree(structuredClone(EMPTY_HOME), p.molde)!;
+      expect(r).not.toBeNull();
+      expect(r.content.ordem).toEqual([r.id]);
+      const s = sanitizePage(r.content, opts);
+      expect(s.descartados).toEqual([]);
+      expect(valid(s.content)).toBe(true);
+      expect(childIds(s.content.blocos).size).toBe(s.content.blocos.length - 1);
+    },
+  );
 
   it("dentro de uma coluna, um pronto que não cabe vai para o nível que aceita", () => {
     const numeros = PRONTOS.find((p) => p.id === "numeros")!;

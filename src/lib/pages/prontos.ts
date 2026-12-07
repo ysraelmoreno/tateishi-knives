@@ -16,7 +16,10 @@ export type Pronto = {
   molde: Molde;
 };
 
-const texto = (titulo: string, t: string): Molde => ({ tipo: "texto", campos: { titulo, texto: t } });
+const texto = (titulo: string, t: string): Molde => ({
+  tipo: "texto",
+  campos: { titulo, texto: t },
+});
 const coluna = (...filhos: Molde[]): Molde => ({ tipo: "coluna", filhos });
 
 export const PRONTOS: Pronto[] = [
@@ -113,7 +116,11 @@ export const PRONTOS: Pronto[] = [
           { imagem: "/fotos/petty-conjunto-1.jpg", alt: "Conjunto de pettys", legenda: "" },
           { imagem: "/fotos/sujihiki-com-saya-1.jpg", alt: "Sujihiki com saya", legenda: "" },
           { imagem: "/fotos/yanagiba-conjunto-1.jpg", alt: "Conjunto de yanagibas", legenda: "" },
-          { imagem: "/fotos/gyuto-k-tip-com-saya-1.jpg", alt: "Gyuto de ponta k-tip com saya", legenda: "" },
+          {
+            imagem: "/fotos/gyuto-k-tip-com-saya-1.jpg",
+            alt: "Gyuto de ponta k-tip com saya",
+            legenda: "",
+          },
         ],
       },
     },
@@ -207,7 +214,11 @@ export const PRONTOS: Pronto[] = [
       filhos: [
         coluna({
           tipo: "imagem",
-          campos: { imagem: "/fotos/gyuto-com-saya-1.jpg", alt: "Gyuto com saya de madeira", legenda: "" },
+          campos: {
+            imagem: "/fotos/gyuto-com-saya-1.jpg",
+            alt: "Gyuto com saya de madeira",
+            legenda: "",
+          },
         }),
         coluna({
           tipo: "cta",

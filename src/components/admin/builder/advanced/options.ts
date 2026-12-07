@@ -1,10 +1,5 @@
 // Modo Avançado (T21): funções puras sobre o HomeContent v2 (estilos por tela, blocos). Sem React.
-import {
-  KEY_RE,
-  type Breakpoint,
-  type HomeContent,
-  type HomeValue,
-} from "@/lib/home/types";
+import { KEY_RE, type Breakpoint, type HomeContent, type HomeValue } from "@/lib/home/types";
 import { isBlockType } from "@/lib/pages/blocks";
 import { insertTree, setProporcao } from "@/lib/pages/layout-edit";
 import { cssValue, FONT_NAMES, FORBIDDEN_KEY_RE, STYLE_PROPS } from "@/lib/pages/styles";

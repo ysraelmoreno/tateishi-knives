@@ -19,8 +19,7 @@ export const PROPORCOES: Record<string, number[]> = {
   "1:2:1": [1, 2, 1],
   "1:1:1:1": [1, 1, 1, 1],
 };
-export const nColunas = (proporcao: unknown) =>
-  PROPORCOES[String(proporcao ?? "")]?.length ?? 2;
+export const nColunas = (proporcao: unknown) => PROPORCOES[String(proporcao ?? "")]?.length ?? 2;
 
 export const isContainer = (tipo: string) => (LAYOUT_TIPOS as readonly string[]).includes(tipo);
 
@@ -103,7 +102,8 @@ export function treeErrors(blocos: readonly HomeBlock[]): string[] {
       const filho = byId.get(f);
       if (!filho) erros.push(`${b.id}: filho ${f} não existe`);
       else if (pai.has(f) || f === b.id) erros.push(`${b.id}: ${f} já tem pai`);
-      else if (!canContain(b.tipo, filho.tipo)) erros.push(`${b.id}: ${b.tipo} não aceita ${filho.tipo}`);
+      else if (!canContain(b.tipo, filho.tipo))
+        erros.push(`${b.id}: ${b.tipo} não aceita ${filho.tipo}`);
       pai.set(f, b.id);
     }
   }
@@ -136,7 +136,13 @@ export function repairTree(blocos: readonly HomeBlock[], descartados: string[]):
     const ok: string[] = [];
     filhos.forEach((f, j) => {
       const filho = byId.get(f);
-      if (filho && f !== b.id && !pai.has(f) && canContain(b.tipo, filho.tipo) && ok.length < maxFilhos(b)) {
+      if (
+        filho &&
+        f !== b.id &&
+        !pai.has(f) &&
+        canContain(b.tipo, filho.tipo) &&
+        ok.length < maxFilhos(b)
+      ) {
         ok.push(f);
         pai.set(f, b.id);
       } else descartados.push(`blocos[${i}].filhos[${j}]`);

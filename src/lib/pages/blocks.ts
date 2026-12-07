@@ -148,8 +148,12 @@ export const TIPOS: Record<string, BlockType> = {
       F_("distribuir", "Distribuir", "opcao", "início", {
         opcoes: ["início", "centro", "fim", "espalhado"],
       }),
-      F_("alinhar", "Alinhar na vertical", "opcao", "centro", { opcoes: ["topo", "centro", "base"] }),
-      F_("espaco", "Espaço entre itens", "opcao", "médio", { opcoes: ["pequeno", "médio", "grande"] }),
+      F_("alinhar", "Alinhar na vertical", "opcao", "centro", {
+        opcoes: ["topo", "centro", "base"],
+      }),
+      F_("espaco", "Espaço entre itens", "opcao", "médio", {
+        opcoes: ["pequeno", "médio", "grande"],
+      }),
     ],
   },
   colunas: {
@@ -158,7 +162,9 @@ export const TIPOS: Record<string, BlockType> = {
     campos: [
       F_("proporcao", "Colunas e proporção", "opcao", "1:1", { opcoes: Object.keys(PROPORCOES) }),
       F_("alinhar", "Alinhar na vertical", "opcao", "topo", { opcoes: ["topo", "centro", "base"] }),
-      F_("espaco", "Espaço entre colunas", "opcao", "médio", { opcoes: ["pequeno", "médio", "grande"] }),
+      F_("espaco", "Espaço entre colunas", "opcao", "médio", {
+        opcoes: ["pequeno", "médio", "grande"],
+      }),
     ],
   },
   coluna: {
@@ -201,10 +207,10 @@ export const tiposDeBloco = (secoes: readonly string[]) =>
   Object.entries(TIPOS)
     .filter(([tipo]) => tipo !== "coluna") // coluna nasce e some junto com o bloco Colunas
     .map(([tipo, t]) => ({
-    tipo,
-    label: t.label,
-    icone: t.icone,
-    campos: structuredClone(t.campos).map((c) =>
-      tipo === "copia" ? { ...c, opcoes: [...secoes] } : c,
-    ),
-  }));
+      tipo,
+      label: t.label,
+      icone: t.icone,
+      campos: structuredClone(t.campos).map((c) =>
+        tipo === "copia" ? { ...c, opcoes: [...secoes] } : c,
+      ),
+    }));

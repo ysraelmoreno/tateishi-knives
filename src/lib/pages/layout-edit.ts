@@ -48,8 +48,7 @@ function moldeCompleto(m: Molde): Molde {
   return { ...m, filhos };
 }
 
-const alturaMolde = (m: Molde): number =>
-  1 + Math.max(0, ...(m.filhos ?? []).map(alturaMolde));
+const alturaMolde = (m: Molde): number => 1 + Math.max(0, ...(m.filhos ?? []).map(alturaMolde));
 const tiposOk = (m: Molde): boolean => isBlockType(m.tipo) && (m.filhos ?? []).every(tiposOk);
 
 /** Cria os blocos do modelo (raiz por último em `out`). */
@@ -112,7 +111,10 @@ export function insertTree(
   const todos = [
     ...blocos.map((b) =>
       b === pai
-        ? { ...b, filhos: depois ? inserirDepois(b.filhos ?? [], depois, id) : [...(b.filhos ?? []), id] }
+        ? {
+            ...b,
+            filhos: depois ? inserirDepois(b.filhos ?? [], depois, id) : [...(b.filhos ?? []), id],
+          }
         : b,
     ),
     ...novos,
@@ -135,7 +137,9 @@ export function removeTree(content: HomeContent, id: string): HomeContent {
     ...content,
     blocos: content.blocos
       .filter((b) => !fora.has(b.id))
-      .map((b) => (b.filhos?.includes(id) ? { ...b, filhos: b.filhos.filter((f) => f !== id) } : b)),
+      .map((b) =>
+        b.filhos?.includes(id) ? { ...b, filhos: b.filhos.filter((f) => f !== id) } : b,
+      ),
     ordem: content.ordem.filter((x) => !fora.has(x)),
     ocultas: content.ocultas.filter((x) => !fora.has(x)),
     estilos,
@@ -168,7 +172,8 @@ export function duplicateTree(content: HomeContent, id: string): HomeContent {
     b === pai ? { ...b, filhos: inserirDepois(b.filhos ?? [], id, novo) } : b,
   );
   const estilos = { ...content.estilos };
-  for (const [velho, nv] of mapa) if (content.estilos[velho]) estilos[nv] = structuredClone(content.estilos[velho]);
+  for (const [velho, nv] of mapa)
+    if (content.estilos[velho]) estilos[nv] = structuredClone(content.estilos[velho]);
   return {
     ...content,
     blocos: todos,
@@ -227,7 +232,9 @@ export function setProporcao(content: HomeContent, id: string, proporcao: string
   const soltos = new Set(movidos.filter((f) => !blocos.some((x) => x.filhos?.includes(f))));
   let out: HomeContent = { ...content, blocos };
   for (const f of soltos) out = removeTreeLoose(out, f);
-  const estilos = Object.fromEntries(Object.entries(out.estilos).filter(([k]) => !sobra.includes(k)));
+  const estilos = Object.fromEntries(
+    Object.entries(out.estilos).filter(([k]) => !sobra.includes(k)),
+  );
   return { ...out, estilos };
 }
 

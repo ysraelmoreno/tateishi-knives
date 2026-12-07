@@ -54,7 +54,8 @@ export function AdvancedPanel({
   const def = PAGES[page].def;
   const [alvo, setAlvo] = useState<string>(content.ordem[0] ?? "");
   const [tela, setTela] = useState<Breakpoint>("desktop");
-  const [dentro, setDentro] = useState(true);
+  // Escolha "dentro/depois" do contêiner selecionado; null = padrão (dentro só se ele estiver vazio).
+  const [escolha, setEscolha] = useState<{ alvo: string; dentro: boolean } | null>(null);
   const [busca, setBusca] = useState("");
   const toast = useToast();
   const latest = useRef({ content, onChange });
@@ -117,8 +118,14 @@ export function AdvancedPanel({
         d.type === "rt-home-acao" &&
         typeof d.alvo === "string" &&
         (Object.keys(ACAO_LABEL) as unknown[]).includes(d.acao)
-      )
-        set(applyAction(c, def, { acao: d.acao as Acao, alvo: d.alvo }));
+      ) {
+        const alvoMsg = d.alvo;
+        const nc = applyAction(c, def, { acao: d.acao as Acao, alvo: alvoMsg });
+        set(nc);
+        // Bloco excluído pela barra da prévia: a seleção vai para o pai (ou a 1ª seção).
+        if (c.blocos.some((b) => b.id === alvoMsg) && !nc.blocos.some((b) => b.id === alvoMsg))
+          setAlvo(parentOf(c.blocos, alvoMsg)?.id ?? nc.ordem[0] ?? "");
+      }
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
@@ -145,6 +152,8 @@ export function AdvancedPanel({
   const pai = bloco ? parentOf(content.blocos, bloco.id) : undefined;
   // Contêiner que recebe blocos (Colunas recebe só Coluna, que nasce sozinha): dá para inserir dentro.
   const podeDentro = !!bloco && isContainer(bloco.tipo) && bloco.tipo !== "colunas";
+  const dentro = escolha?.alvo === alvo ? escolha.dentro : (bloco?.filhos?.length ?? 0) === 0;
+  const setDentro = (d: boolean) => setEscolha({ alvo, dentro: d });
   const inserirDentro = podeDentro && dentro;
   const pos = inserirDentro ? { dentro: alvo } : { depoisDe: naOrdem ? alvo : undefined };
 
@@ -300,7 +309,9 @@ export function AdvancedPanel({
           <details open className={s.box}>
             <summary>Dentro de {label(bloco.id)}</summary>
             {(bloco.filhos ?? []).length === 0 && (
-              <p className={s.help}>Vazio. Escolha um bloco ou componente pronto abaixo para pôr aqui.</p>
+              <p className={s.help}>
+                Vazio. Escolha um bloco ou componente pronto abaixo para pôr aqui.
+              </p>
             )}
             <ol className={s.kids}>
               {(bloco.filhos ?? []).map((id, i, all) => (
@@ -350,6 +361,73 @@ export function AdvancedPanel({
           </details>
         )}
 
+        {podeDentro && (
+          <div className={s.tabs} role="radiogroup" aria-label="Onde inserir">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={dentro}
+              onClick={() => setDentro(true)}
+            >
+              Inserir dentro de {label(alvo)}
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={!dentro}
+              onClick={() => setDentro(false)}
+            >
+              Inserir depois
+            </button>
+          </div>
+        )}
+
+        <details open className={s.box}>
+          <summary>Componentes prontos</summary>
+          <p className={s.help}>Seções já montadas, com texto e foto. Tudo continua editável.</p>
+          <label className={s.field}>
+            <span>Buscar</span>
+            <input
+              type="search"
+              value={busca}
+              placeholder="ex.: perguntas, fotos, WhatsApp"
+              onChange={(e) => setBusca(e.target.value)}
+            />
+          </label>
+          <div className={s.prontos}>
+            {buscarProntos(busca).map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className={s.pronto}
+                onClick={() => inserir(p.molde, p.label)}
+              >
+                <span aria-hidden="true">{p.icone}</span>
+                <b>{p.label}</b>
+                <small>{p.descricao}</small>
+              </button>
+            ))}
+            {buscarProntos(busca).length === 0 && <p className={s.help}>Nada com “{busca}”.</p>}
+          </div>
+        </details>
+
+        <details open className={s.box}>
+          <summary>Adicionar bloco</summary>
+          <div className={s.lib}>
+            {tiposDeBloco(secoes)
+              .filter((t) => (inserirDentro ? canContain(bloco!.tipo, t.tipo) : true))
+              .map((t) => (
+                <button
+                  key={t.tipo}
+                  type="button"
+                  onClick={() => add(t.tipo)}
+                  title={`Inserir ${t.label}`}
+                >
+                  <span aria-hidden="true">{t.icone}</span> {t.label}
+                </button>
+              ))}
+          </div>
+        </details>
         {alvo && (
           <details open className={s.box}>
             <summary>Estilo</summary>
@@ -414,59 +492,6 @@ export function AdvancedPanel({
             })}
           </details>
         )}
-
-        {podeDentro && (
-          <div className={s.tabs} role="radiogroup" aria-label="Onde inserir">
-            <button type="button" role="radio" aria-checked={dentro} onClick={() => setDentro(true)}>
-              Inserir dentro de {label(alvo)}
-            </button>
-            <button type="button" role="radio" aria-checked={!dentro} onClick={() => setDentro(false)}>
-              Inserir depois
-            </button>
-          </div>
-        )}
-
-        <details open className={s.box}>
-          <summary>Componentes prontos</summary>
-          <p className={s.help}>Seções já montadas, com texto e foto. Tudo continua editável.</p>
-          <label className={s.field}>
-            <span>Buscar</span>
-            <input
-              type="search"
-              value={busca}
-              placeholder="ex.: perguntas, fotos, WhatsApp"
-              onChange={(e) => setBusca(e.target.value)}
-            />
-          </label>
-          <div className={s.prontos}>
-            {buscarProntos(busca).map((p) => (
-              <button key={p.id} type="button" className={s.pronto} onClick={() => inserir(p.molde, p.label)}>
-                <span aria-hidden="true">{p.icone}</span>
-                <b>{p.label}</b>
-                <small>{p.descricao}</small>
-              </button>
-            ))}
-            {buscarProntos(busca).length === 0 && <p className={s.help}>Nada com “{busca}”.</p>}
-          </div>
-        </details>
-
-        <details open className={s.box}>
-          <summary>Adicionar bloco</summary>
-          <div className={s.lib}>
-            {tiposDeBloco(secoes)
-              .filter((t) => (inserirDentro ? canContain(bloco!.tipo, t.tipo) : true))
-              .map((t) => (
-              <button
-                key={t.tipo}
-                type="button"
-                onClick={() => add(t.tipo)}
-                title={`Inserir ${t.label}`}
-              >
-                <span aria-hidden="true">{t.icone}</span> {t.label}
-              </button>
-              ))}
-          </div>
-        </details>
       </div>
     </>
   );
