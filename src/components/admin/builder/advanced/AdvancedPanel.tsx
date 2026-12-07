@@ -3,12 +3,16 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { applyAction, availableActions, type Acao } from "@/components/pages/edit-mode/rules";
 import { KEY_RE, type Breakpoint, type HomeContent, type HomeListItem } from "@/lib/home/types";
+import { useToast } from "@/components/admin/Toast";
 import { blockValue, tiposDeBloco, TIPOS, type BlockField } from "@/lib/pages/blocks";
+import { canContain, isContainer, parentOf } from "@/lib/pages/layout";
+import { flattenTree, insertTree, type Molde } from "@/lib/pages/layout-edit";
+import { buscarProntos } from "@/lib/pages/prontos";
 import { PAGES } from "@/lib/pages/registry";
 import type { PageId } from "@/lib/pages/schema";
 import { cssValue } from "@/lib/pages/styles";
 import { setValue } from "../basic/state";
-import { applyStyle, insertBlock, setBlockField, styleControls } from "./options";
+import { applyStyle, setBlockField, styleControls } from "./options";
 import s from "./advanced.module.css";
 
 const CONTROLS = styleControls();
@@ -50,6 +54,9 @@ export function AdvancedPanel({
   const def = PAGES[page].def;
   const [alvo, setAlvo] = useState<string>(content.ordem[0] ?? "");
   const [tela, setTela] = useState<Breakpoint>("desktop");
+  const [dentro, setDentro] = useState(true);
+  const [busca, setBusca] = useState("");
+  const toast = useToast();
   const latest = useRef({ content, onChange });
   useEffect(() => {
     latest.current = { content, onChange };
@@ -118,28 +125,49 @@ export function AdvancedPanel({
   }, [def, frame]);
 
   const secoes = def.sections.filter((x) => x.Component).map((x) => x.id);
-  const label = (id: string) =>
-    def.sections.find((x) => x.id === id)?.label ??
-    TIPOS[content.blocos.find((b) => b.id === id)?.tipo ?? ""]?.label ??
-    id;
+  const label = (id: string) => {
+    const sec = def.sections.find((x) => x.id === id);
+    if (sec) return sec.label;
+    const b = content.blocos.find((x) => x.id === id);
+    if (!b) return id;
+    if (b.tipo === "coluna") {
+      const i = parentOf(content.blocos, id)?.filhos?.indexOf(id) ?? -1;
+      return `Coluna ${i + 1}`;
+    }
+    // Título ajuda a achar o bloco na lista (vários "Texto" na mesma seção).
+    const t = blockValue(b, "titulo");
+    return `${TIPOS[b.tipo]?.label ?? id}${typeof t === "string" && t ? ` · ${t.slice(0, 28)}` : ""}`;
+  };
+  const arvore = flattenTree(content);
   const bloco = content.blocos.find((b) => b.id === alvo);
-  const naOrdem = content.ordem.includes(alvo);
+  const naOrdem = arvore.some((x) => x.id === alvo);
   const decls = content.estilos[alvo]?.[tela] ?? {};
+  const pai = bloco ? parentOf(content.blocos, bloco.id) : undefined;
+  // Contêiner que recebe blocos (Colunas recebe só Coluna, que nasce sozinha): dá para inserir dentro.
+  const podeDentro = !!bloco && isContainer(bloco.tipo) && bloco.tipo !== "colunas";
+  const inserirDentro = podeDentro && dentro;
+  const pos = inserirDentro ? { dentro: alvo } : { depoisDe: naOrdem ? alvo : undefined };
 
   const select = (id: string) => {
     setAlvo(id);
     post({ type: "rt-home-selecionar", alvo: id });
   };
-  const add = (tipo: string) => {
-    const c = insertBlock(content, tipo, naOrdem ? alvo : undefined, secoes);
-    onChange(c);
-    const novo = c.blocos[c.blocos.length - 1];
-    if (novo) setTimeout(() => select(novo.id), 300);
+  const inserir = (molde: Molde, nome: string) => {
+    const r = insertTree(content, molde, pos);
+    if (!r) return toast(`${nome} não cabe aqui. Selecione outro lugar da página e tente de novo.`);
+    onChange(r.content);
+    setTimeout(() => select(r.id), 300);
   };
-  const act = (acao: Acao) => {
-    const c = applyAction(content, def, { acao, alvo });
+  const add = (tipo: string) =>
+    inserir(
+      { tipo, campos: tipo === "copia" && secoes.length ? { origem: secoes[0] } : {} },
+      TIPOS[tipo]?.label ?? "O bloco",
+    );
+  const act = (acao: Acao, id = alvo) => {
+    const c = applyAction(content, def, { acao, alvo: id });
     onChange(c);
-    if (!c.ordem.includes(alvo)) setAlvo(c.ordem[0] ?? "");
+    if (id === alvo && !flattenTree(c).some((x) => x.id === alvo))
+      setAlvo(pai?.id ?? c.ordem[0] ?? "");
   };
 
   function field(f: BlockField) {
@@ -238,8 +266,10 @@ export function AdvancedPanel({
           <span>Editando</span>
           <select value={alvo} onChange={(e) => select(e.target.value)}>
             {!naOrdem && alvo && <option value={alvo}>{alvo}</option>}
-            {content.ordem.map((id) => (
+            {arvore.map(({ id, nivel }) => (
               <option key={id} value={id}>
+                {"\u00a0\u00a0\u00a0".repeat(nivel - 1)}
+                {nivel > 1 ? "└ " : ""}
                 {label(id)}
                 {content.ocultas.includes(id) ? " (oculta)" : ""}
               </option>
@@ -258,6 +288,59 @@ export function AdvancedPanel({
               </button>
             ))}
           </div>
+        )}
+
+        {pai && (
+          <button type="button" className={s.small} onClick={() => select(pai.id)}>
+            ↖ Selecionar {label(pai.id)}
+          </button>
+        )}
+
+        {bloco && isContainer(bloco.tipo) && (
+          <details open className={s.box}>
+            <summary>Dentro de {label(bloco.id)}</summary>
+            {(bloco.filhos ?? []).length === 0 && (
+              <p className={s.help}>Vazio. Escolha um bloco ou componente pronto abaixo para pôr aqui.</p>
+            )}
+            <ol className={s.kids}>
+              {(bloco.filhos ?? []).map((id, i, all) => (
+                <li key={id}>
+                  <button type="button" className={s.kid} onClick={() => select(id)}>
+                    {label(id)}
+                    {content.ocultas.includes(id) ? " (oculto)" : ""}
+                  </button>
+                  <button
+                    type="button"
+                    className={s.small}
+                    aria-label={`Subir ${label(id)}`}
+                    disabled={i === 0}
+                    onClick={() => act("subir", id)}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    className={s.small}
+                    aria-label={`Descer ${label(id)}`}
+                    disabled={i === all.length - 1}
+                    onClick={() => act("descer", id)}
+                  >
+                    ↓
+                  </button>
+                  {bloco.tipo !== "colunas" && (
+                    <button
+                      type="button"
+                      className={s.small}
+                      aria-label={`Excluir ${label(id)}`}
+                      onClick={() => act("excluir", id)}
+                    >
+                      ✕
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </details>
         )}
 
         {bloco && TIPOS[bloco.tipo].campos.length > 0 && (
@@ -332,10 +415,47 @@ export function AdvancedPanel({
           </details>
         )}
 
+        {podeDentro && (
+          <div className={s.tabs} role="radiogroup" aria-label="Onde inserir">
+            <button type="button" role="radio" aria-checked={dentro} onClick={() => setDentro(true)}>
+              Inserir dentro de {label(alvo)}
+            </button>
+            <button type="button" role="radio" aria-checked={!dentro} onClick={() => setDentro(false)}>
+              Inserir depois
+            </button>
+          </div>
+        )}
+
+        <details open className={s.box}>
+          <summary>Componentes prontos</summary>
+          <p className={s.help}>Seções já montadas, com texto e foto. Tudo continua editável.</p>
+          <label className={s.field}>
+            <span>Buscar</span>
+            <input
+              type="search"
+              value={busca}
+              placeholder="ex.: perguntas, fotos, WhatsApp"
+              onChange={(e) => setBusca(e.target.value)}
+            />
+          </label>
+          <div className={s.prontos}>
+            {buscarProntos(busca).map((p) => (
+              <button key={p.id} type="button" className={s.pronto} onClick={() => inserir(p.molde, p.label)}>
+                <span aria-hidden="true">{p.icone}</span>
+                <b>{p.label}</b>
+                <small>{p.descricao}</small>
+              </button>
+            ))}
+            {buscarProntos(busca).length === 0 && <p className={s.help}>Nada com “{busca}”.</p>}
+          </div>
+        </details>
+
         <details open className={s.box}>
           <summary>Adicionar bloco</summary>
           <div className={s.lib}>
-            {tiposDeBloco(secoes).map((t) => (
+            {tiposDeBloco(secoes)
+              .filter((t) => (inserirDentro ? canContain(bloco!.tipo, t.tipo) : true))
+              .map((t) => (
               <button
                 key={t.tipo}
                 type="button"
@@ -344,7 +464,7 @@ export function AdvancedPanel({
               >
                 <span aria-hidden="true">{t.icone}</span> {t.label}
               </button>
-            ))}
+              ))}
           </div>
         </details>
       </div>

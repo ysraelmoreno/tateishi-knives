@@ -151,7 +151,11 @@ export function mountEditMode(def: Def, getContent: () => HomeContent | undefine
     tag.textContent = label;
     tag.style.top = r.top < 96 ? "2px" : "-24px"; // perto do topo: etiqueta por dentro (header fixo)
   };
-  const labelDe = (s: Selecao) => labels.get(s.secao) ?? (s.tipo === "bloco" ? "Bloco" : "");
+  const labelDe = (s: Selecao) => {
+    if (labels.has(s.secao)) return labels.get(s.secao)!;
+    const tipo = document.querySelector<HTMLElement>(`[data-section="${CSS.escape(s.secao)}"]`)?.dataset.bloco;
+    return (tipo && TIPOS[tipo]?.label) || (s.tipo === "bloco" ? "Bloco" : "");
+  };
 
   function reposicionar() {
     if (selecionado && !selecionado.el.isConnected) selecionar(selecionado.alvo, false); // re-render trocou o nó
