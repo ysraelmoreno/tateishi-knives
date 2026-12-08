@@ -41,7 +41,9 @@ p{margin:0}
 .nav-cta{display:none}
 .burger{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
 .burger span{display:block;width:22px;height:1px;background:var(--sumi);box-shadow:0 -6px 0 var(--sumi),0 6px 0 var(--sumi);transition:.3s}
-.burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+.burger .santoku{width:30px;height:auto;color:var(--sumi);transform:rotate(-40deg);animation:santoku .3s ease-out}
+@keyframes santoku{from{opacity:0;transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.burger .santoku{animation:none}}
 .drawer{position:fixed;inset:var(--header-h) 0 0;background:var(--washi);padding:32px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
 .drawer.open{opacity:1;visibility:visible;transform:none}
 /* backdrop-filter no header vira containing block do .drawer fixo (altura ~0, fundo some no celular): desliga com o menu aberto. */

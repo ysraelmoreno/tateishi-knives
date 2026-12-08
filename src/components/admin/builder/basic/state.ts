@@ -51,3 +51,28 @@ export const setValue = (content: HomeContent, key: string, value: string): Home
   ...content,
   valores: { ...content.valores, [key]: value },
 });
+
+/** "Botão 1 — link" → grupo "Botão 1", campo "link". Sem " — ", fica sozinho. */
+const SEP = " — ";
+export type FieldGroup<F extends { label: string }> = { titulo: string | null; campos: F[] };
+
+/** Junta campos vizinhos de mesmo prefixo ("Botão 1 — texto" + "Botão 1 — link") num grupo. */
+export function groupFields<F extends { label: string }>(fields: F[]): FieldGroup<F>[] {
+  const out: FieldGroup<F>[] = [];
+  for (const f of fields) {
+    const i = f.label.indexOf(SEP);
+    const titulo = i > 0 ? f.label.slice(0, i) : null;
+    const last = out[out.length - 1];
+    if (titulo && last?.titulo === titulo) last.campos.push(f);
+    else out.push({ titulo, campos: [f] });
+  }
+  // Grupo de um campo só não ganha moldura.
+  return out.map((g) => (g.campos.length > 1 ? g : { titulo: null, campos: g.campos }));
+}
+
+/** Rótulo dentro do grupo: o que vem depois do prefixo, com inicial maiúscula. */
+export function labelInGroup(label: string, titulo: string | null): string {
+  if (!titulo) return label;
+  const rest = label.slice(titulo.length + SEP.length);
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+}

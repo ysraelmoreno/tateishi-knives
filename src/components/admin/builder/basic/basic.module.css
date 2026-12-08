@@ -209,3 +209,16 @@
   border: 1px solid var(--line-2);
   background: #fff;
 }
+.group {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--sumi-2);
+}
+.group legend {
+  padding: 0 6px;
+  font: 700 12px var(--sans);
+  color: var(--sumi);
+}

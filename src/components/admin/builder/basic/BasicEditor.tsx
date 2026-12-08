@@ -16,7 +16,15 @@ import { AdvancedPanel } from "../advanced/AdvancedPanel";
 import { usePreview } from "../usePreview";
 import { ImageField } from "./ImageField";
 import { SeoPanel } from "./SeoPanel";
-import { factoryContent, initialEditorContent, moveSection, setValue, toggleHidden } from "./state";
+import {
+  factoryContent,
+  groupFields,
+  initialEditorContent,
+  labelInGroup,
+  moveSection,
+  setValue,
+  toggleHidden,
+} from "./state";
 import s from "./basic.module.css";
 
 type Status = "salvo" | "naoSalvo" | "rascunho" | "publicada";
@@ -266,8 +274,16 @@ export function BasicEditor({
                       {sec.fixa && <small> (fixa)</small>}
                     </summary>
                     <div className={s.fields}>
-                      {sec.fields.map((f) => {
-                        if (alts.has(f.key)) return null; // editado junto da imagem
+                      {groupFields(
+                        sec.fields.filter(
+                          (f) =>
+                            !alts.has(f.key) && // alt é editado junto da imagem
+                            // ponytail: opcao/lista (galeria, FAQ) ficam no modo Avançado (T21).
+                            ["imagem", "texto", "textoLongo", "link"].includes(f.tipo),
+                        ),
+                      ).map((g, gi) => {
+                        const fields = g.campos.map((f) => {
+                        const label = labelInGroup(f.label, g.titulo);
                         const id = `f-${f.key}`;
                         if (f.tipo === "imagem") {
                           const ak = altKeyOf(sec, f.key);
@@ -276,7 +292,7 @@ export function BasicEditor({
                             <ImageField
                               key={f.key}
                               id={id}
-                              label={f.label}
+                              label={label}
                               src={value(f)}
                               alt={altDef ? value(altDef) : String(content.valores[ak] ?? "")}
                               onSrc={(v) => setField(f.key, v)}
@@ -284,12 +300,9 @@ export function BasicEditor({
                             />
                           );
                         }
-                        // ponytail: opcao/lista (galeria, FAQ) ficam no modo Avançado (T21).
-                        if (f.tipo !== "texto" && f.tipo !== "textoLongo" && f.tipo !== "link")
-                          return null;
                         return (
                           <label key={f.key} className={s.field} htmlFor={id}>
-                            <span>{f.label}</span>
+                            <span>{label}</span>
                             {f.tipo === "textoLongo" ? (
                               <textarea
                                 id={id}
@@ -306,6 +319,15 @@ export function BasicEditor({
                               />
                             )}
                           </label>
+                        );
+                        });
+                        return g.titulo ? (
+                          <fieldset key={`g${gi}`} className={s.group}>
+                            <legend>{g.titulo}</legend>
+                            {fields}
+                          </fieldset>
+                        ) : (
+                          fields
                         );
                       })}
                     </div>

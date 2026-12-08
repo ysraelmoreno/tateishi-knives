@@ -21,3 +21,22 @@ describe("builder-basic state", () => {
     expect(c.valores).toEqual({});
   });
 });
+
+describe("groupFields", () => {
+  it("junta vizinhos de mesmo prefixo e deixa solto o resto", async () => {
+    const { groupFields, labelInGroup } = await import("./state");
+    const g = groupFields([
+      { label: "Texto" },
+      { label: "Botão 1 — link" },
+      { label: "Botão 1 — texto" },
+      { label: "Botão 2 — link" },
+    ]);
+    expect(g.map((x) => [x.titulo, x.campos.length])).toEqual([
+      [null, 1],
+      ["Botão 1", 2],
+      [null, 1],
+    ]);
+    expect(labelInGroup("Botão 1 — link", "Botão 1")).toBe("Link");
+    expect(labelInGroup("Texto", null)).toBe("Texto");
+  });
+});
