@@ -66,14 +66,12 @@ export const quoteTipos = (cats: Categoria[]) => [
   NAO_SEI,
 ];
 
-/** Valores aceitos em knives.tipo. */
-export const knifeTipos = (cats: Categoria[]) => [...cats.map((c) => c.nome), SOB_ENCOMENDA];
+/** Valores aceitos em knives.tipo: só categorias. "Sob encomenda" é status, não tipo. */
+export const knifeTipos = (cats: Categoria[]) => cats.map((c) => c.nome);
 
-/** Tipos do wizard da faca: categorias e "Sob encomenda". */
-export const wizardTipos = async (db: D1Database) => [
-  ...(await listCategorias(db)).map((c) => ({ nome: c.nome, kanji: c.kanji })),
-  { nome: SOB_ENCOMENDA, kanji: "注文" },
-];
+/** Tipos do wizard da faca: as categorias do painel. */
+export const wizardTipos = async (db: D1Database) =>
+  (await listCategorias(db)).map((c) => ({ nome: c.nome, kanji: c.kanji }));
 
 /** tipo → kanji, para os cards das facas. */
 export const kanjiMap = (cats: Categoria[]): Record<string, string> =>

@@ -15,7 +15,7 @@ import s from "./wizard.module.css";
 // Fotos: resizeInBrowser + POST /api/admin/upload; só as que subiram entram em `fotos`.
 // Alt padrão de cada foto (photoAlt): "{nome}, faca {tipo} artesanal — foto {n}".
 
-/** Tipos do passo 1: categorias do painel (nome e kanji) + "Sob encomenda". */
+/** Tipos do passo 1: categorias do painel (nome e kanji). */
 export type WizardTipo = { nome: string; kanji: string };
 const ACOS = ["VG10", "Aogami #2", "Shirogami #2", "AUS-10", "52100", "Damasco"];
 const OUTRO = "Outro";

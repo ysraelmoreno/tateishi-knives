@@ -34,7 +34,8 @@ describe("categorias", () => {
     const q = quoteTipos(cats);
     expect(q).toEqual(expect.arrayContaining(["Gyuto", "Gyuto K-tip", "Churrasco Picanheira", "Não sei"]));
     expect(q).not.toContain("Santoku"); // removida em 0006
-    expect(knifeTipos(cats)).toEqual(expect.arrayContaining(["Yanagiba", "Sob encomenda"]));
+    expect(knifeTipos(cats)).toContain("Yanagiba");
+    expect(knifeTipos(cats)).not.toContain("Sob encomenda");
   });
 
   it("cria com slug do nome; recusa nome repetido e reservado", async () => {
